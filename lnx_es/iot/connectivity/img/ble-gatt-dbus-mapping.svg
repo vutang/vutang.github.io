@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 402" role="img" font-family="DejaVu Sans, sans-serif" font-size="13">
+  <rect x="0" y="0" width="760" height="380" rx="8" fill="#ffffff"/>
+  <title>A GATT service, characteristic and descriptor on a BLE peripheral, and the BlueZ D-Bus objects that represent the adapter, the device and each GATT attribute on the Linux host.</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2c3a42"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="36" font-size="14" font-weight="bold" fill="#1f2d3d">GATT server on the peripheral</text>
+  <text x="400" y="36" font-size="14" font-weight="bold" fill="#1f2d3d">BlueZ D-Bus objects on the Linux host</text>
+
+  <!-- GATT hierarchy -->
+  <rect x="20" y="60" width="340" height="300" rx="6" fill="#eef3fa" stroke="#2f5d9e" stroke-width="1.5"/>
+  <text x="34" y="84" font-weight="bold" fill="#1f2d3d">Service: Battery Service</text>
+  <text x="34" y="102" fill="#2c3a42">UUID 0x180F</text>
+
+  <rect x="40" y="118" width="300" height="226" rx="6" fill="#ffffff" stroke="#2f5d9e" stroke-width="1.5"/>
+  <text x="54" y="142" font-weight="bold" fill="#1f2d3d">Characteristic: Battery Level</text>
+  <text x="54" y="160" fill="#2c3a42">UUID 0x2A19, properties: read, notify</text>
+
+  <rect x="60" y="178" width="260" height="46" rx="5" fill="#f4f6f8" stroke="#2c3a42" stroke-width="1"/>
+  <text x="74" y="206" fill="#1f2d3d">Characteristic value</text>
+
+  <rect x="60" y="240" width="260" height="88" rx="5" fill="#f4f6f8" stroke="#2c3a42" stroke-width="1"/>
+  <text x="74" y="264" font-weight="bold" fill="#1f2d3d">Descriptor: CCCD</text>
+  <text x="74" y="282" fill="#2c3a42">UUID 0x2902</text>
+  <text x="74" y="300" fill="#2c3a42">client writes it to turn</text>
+  <text x="74" y="316" fill="#2c3a42">notify / indicate on or off</text>
+
+  <!-- D-Bus objects -->
+  <g fill="#ffffff" stroke="#2f5d9e" stroke-width="1.5">
+    <rect x="400" y="60" width="340" height="46" rx="5"/>
+    <rect x="400" y="116" width="340" height="46" rx="5"/>
+    <rect x="400" y="172" width="340" height="46" rx="5"/>
+    <rect x="400" y="228" width="340" height="46" rx="5"/>
+    <rect x="400" y="284" width="340" height="46" rx="5"/>
+  </g>
+  <g font-family="DejaVu Sans Mono, monospace" fill="#1f2d3d">
+    <text x="412" y="79">/org/bluez/hci0</text>
+    <text x="412" y="135">.../hci0/dev_AA_BB_CC_DD_EE_FF</text>
+    <text x="412" y="191">.../dev_.../service#</text>
+    <text x="412" y="247">.../service#/char#</text>
+    <text x="412" y="303">.../char#/descriptor#</text>
+  </g>
+  <g font-family="DejaVu Sans Mono, monospace" fill="#2f5d9e">
+    <text x="412" y="97">org.bluez.Adapter1</text>
+    <text x="412" y="153">org.bluez.Device1</text>
+    <text x="412" y="209">org.bluez.GattService1</text>
+    <text x="412" y="265">org.bluez.GattCharacteristic1</text>
+    <text x="412" y="321">org.bluez.GattDescriptor1</text>
+  </g>
+
+  <g stroke="#2c3a42" stroke-width="1.5" fill="none">
+    <line x1="360" y1="84" x2="397" y2="190" marker-end="url(#arr)"/>
+    <line x1="340" y1="140" x2="397" y2="246" marker-end="url(#arr)"/>
+    <line x1="320" y1="290" x2="397" y2="303" marker-end="url(#arr)"/>
+  </g>
+<text id="wm" x="751.2" y="395.4" text-anchor="end" font-size="11" font-family="DejaVu Sans, sans-serif" style="fill:#888;fill-opacity:0.55">note.vutang.dev</text>
+</svg>

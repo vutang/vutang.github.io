@@ -26,7 +26,7 @@
     
     
       
-        <title>BLE trên Linux (WIP) - Vu Tang's Docs</title>
+        <title>BLE trên Linux - Vu Tang's Docs</title>
       
     
     
@@ -72,7 +72,7 @@
     
   
 <meta property="og:type" content="website">
-<meta property="og:title" content="BLE trên Linux (WIP) - Vu Tang's Docs">
+<meta property="og:title" content="BLE trên Linux - Vu Tang's Docs">
 <meta property="og:description" content="Technical notes on embedded Linux, kernel drivers, FPGA and programming.">
 <meta property="og:image" content="https://note.vutang.dev/assets/images/social/lnx_es/iot/connectivity/ble.png">
 <meta property="og:image:type" content="image/png">
@@ -80,7 +80,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://note.vutang.dev/lnx_es/iot/connectivity/ble/">
 <meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:title" content="BLE trên Linux (WIP) - Vu Tang's Docs">
+<meta property="twitter:title" content="BLE trên Linux - Vu Tang's Docs">
 <meta property="twitter:description" content="Technical notes on embedded Linux, kernel drivers, FPGA and programming.">
 <meta property="twitter:image" content="https://note.vutang.dev/assets/images/social/lnx_es/iot/connectivity/ble.png">
 <link href="../../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
@@ -145,7 +145,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              BLE trên Linux (WIP)
+              BLE trên Linux
             
           </span>
         </div>
@@ -3640,6 +3640,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BLE trên Linux
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -3647,7 +3665,7 @@
   <span class="md-ellipsis">
     
   
-    BLE trên Linux (WIP)
+    BLE trên Linux
   
 
     
@@ -3656,6 +3674,235 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#kien-truc-host-va-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiến trúc host và controller
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gap-vai-tro-advertising-va-ket-noi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GAP: vai trò, advertising và kết nối
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gatt-service-characteristic-va-descriptor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GATT: service, characteristic và descriptor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PHY
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bluez" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BlueZ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="BlueZ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#d-bus-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-Bus API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#driver-va-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Driver và firmware
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#device-tree-cho-bluetooth-qua-uart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Device tree cho Bluetooth qua UART
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thao-tac-bang-bluetoothctl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thao tác bằng bluetoothctl
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lap-trinh-bang-python-voi-bleak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lập trình bằng Python với bleak
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#debug" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Debug
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Debug">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#btmon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        btmon
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#btmgmt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        btmgmt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sniffer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sniffer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bao-mat-pairing-va-bonding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bảo mật: pairing và bonding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ble-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BLE Mesh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dung-chung-radio-voi-wi-fi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dùng chung radio với Wi-Fi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tài liệu tham khảo
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -15223,6 +15470,224 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#kien-truc-host-va-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiến trúc host và controller
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gap-vai-tro-advertising-va-ket-noi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GAP: vai trò, advertising và kết nối
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gatt-service-characteristic-va-descriptor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GATT: service, characteristic và descriptor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PHY
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bluez" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BlueZ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="BlueZ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#d-bus-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-Bus API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#driver-va-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Driver và firmware
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#device-tree-cho-bluetooth-qua-uart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Device tree cho Bluetooth qua UART
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thao-tac-bang-bluetoothctl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thao tác bằng bluetoothctl
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lap-trinh-bang-python-voi-bleak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lập trình bằng Python với bleak
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#debug" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Debug
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Debug">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#btmon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        btmon
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#btmgmt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        btmgmt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sniffer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sniffer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bao-mat-pairing-va-bonding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bảo mật: pairing và bonding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ble-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BLE Mesh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dung-chung-radio-voi-wi-fi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dùng chung radio với Wi-Fi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tài liệu tham khảo
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -15267,44 +15732,477 @@
 
 
 <h1 id="ble-tren-linux">BLE trên Linux<a class="headerlink" href="#ble-tren-linux" title="Permanent link">¶</a></h1>
-<p>Bluetooth Low Energy là lựa chọn phổ biến cho node gần gateway hoặc điện thoại. Trang này tập trung vào phía Linux: BlueZ, HCI và cách đọc dữ liệu từ node. So sánh với các công nghệ khác xem <a href="../">So sánh công nghệ kết nối</a>.</p>
-<p>Ví dụ thực hành trên một board cụ thể (kiểm tra adapter, rfkill, quét BLE, <code>btmon</code>, Bluetooth trong container) nằm ở trang <a href="../ble-cli/">Quản lý Bluetooth bằng dòng lệnh trên Raspberry Pi 3B</a>.</p>
-<div class="admonition todo">
-<p class="admonition-title">Trang chưa hoàn thành</p>
-<p>Các phần còn thiếu, theo thứ tự dự kiến:</p>
+<p>Bluetooth Low Energy (BLE) thường dùng cho node cảm biến đặt gần gateway hoặc điện thoại. Trang này trình bày BLE từ phía một board chạy Linux, theo thứ tự: kiến trúc host và controller, Generic Access Profile (GAP), Generic Attribute Profile (GATT), các PHY, stack BlueZ (thành phần, D-Bus API, driver và device tree), thao tác bằng <code>bluetoothctl</code>, lập trình bằng Python, debug, bảo mật, BLE Mesh, và việc dùng chung radio với Wi-Fi. So sánh BLE với các công nghệ kết nối khác nằm ở trang <a href="../">So sánh công nghệ kết nối</a>. Ví dụ đầy đủ trên một board cụ thể (kiểm tra adapter, rfkill, quét, <code>btmon</code>, Bluetooth trong container) nằm ở trang <a href="../ble-cli/">Quản lý Bluetooth bằng dòng lệnh trên Raspberry Pi 3B</a>.</p>
+<h2 id="kien-truc-host-va-controller">Kiến trúc host và controller<a class="headerlink" href="#kien-truc-host-va-controller" title="Permanent link">¶</a></h2>
+<p>Một stack BLE gồm ba lớp (<a href="https://github.com/zephyrproject-rtos/zephyr/blob/v4.2.0/doc/connectivity/bluetooth/bluetooth-arch.rst">Zephyr, Stack Architecture</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Lớp</th>
+<th>Vai trò</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host</td>
+<td>Các giao thức và profile ở tầng cao (L2CAP, ATT, GATT, GAP, SMP) và API cho ứng dụng; không yêu cầu thời gian thực</td>
+</tr>
+<tr>
+<td>Controller</td>
+<td>Link Layer: lập lịch gửi và nhận gói, bảo đảm truyền dữ liệu, xử lý các thủ tục điều khiển của liên kết; chạy thời gian thực</td>
+</tr>
+<tr>
+<td>Radio</td>
+<td>Khối analog và baseband số thu phát ở băng 2,4 GHz</td>
+</tr>
+</tbody>
+</table>
+<p>Host và controller giao tiếp qua Host Controller Interface (HCI), một giao thức chuẩn gồm lệnh từ host, sự kiện từ controller và gói dữ liệu. HCI chạy được trên nhiều kiểu kết nối vật lý như UART, SPI hoặc USB. Nhờ HCI là chuẩn chung, host và controller của các hãng khác nhau ghép được với nhau.</p>
+<p>Có hai cách bố trí thường gặp. Ở cấu hình một chip (single-chip), một MCU chạy cả ứng dụng, host và controller, thường gặp ở node cảm biến. Ở cấu hình hai chip (dual-chip), một chip chạy ứng dụng và host, chip còn lại chứa controller và radio. Board Linux thuộc loại thứ hai: host là Bluetooth core trong kernel cùng BlueZ ở user space, controller nằm trong chip Bluetooth hoặc chip combo Wi-Fi/Bluetooth nối qua UART, USB hoặc SDIO. Tài liệu của Zephyr nêu rõ có thể dùng một MCU chạy Zephyr làm controller cho BlueZ trên Linux.</p>
+<h2 id="gap-vai-tro-advertising-va-ket-noi">GAP: vai trò, advertising và kết nối<a class="headerlink" href="#gap-vai-tro-advertising-va-ket-noi" title="Permanent link">¶</a></h2>
+<p>GAP định nghĩa bốn vai trò, chia theo việc có thiết lập kết nối hay không (<a href="https://github.com/zephyrproject-rtos/zephyr/blob/v4.2.0/doc/connectivity/bluetooth/bluetooth-le-host.rst">Zephyr, LE Host</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Vai trò</th>
+<th>Kiểu</th>
+<th>Hoạt động</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Broadcaster</td>
+<td>Không kết nối</td>
+<td>Phát advertising, không cho phép kết nối</td>
+<td>Beacon</td>
+</tr>
+<tr>
+<td>Observer</td>
+<td>Không kết nối</td>
+<td>Quét advertising, đọc dữ liệu và RSSI, không kết nối</td>
+<td>Gateway chỉ nghe beacon</td>
+</tr>
+<tr>
+<td>Peripheral</td>
+<td>Có kết nối</td>
+<td>Phát advertising cho phép kết nối, thường cung cấp GATT service</td>
+<td>Cảm biến</td>
+</tr>
+<tr>
+<td>Central</td>
+<td>Có kết nối</td>
+<td>Quét, chọn thiết bị và chủ động kết nối, thường là GATT client</td>
+<td>Điện thoại, gateway Linux</td>
+</tr>
+</tbody>
+</table>
+<p>Một gateway Linux thường đóng vai observer khi chỉ đọc dữ liệu cảm biến trong gói advertising, và vai central khi cần kết nối để đọc hoặc ghi characteristic.</p>
+<p>Gói advertising mang một số trường dữ liệu. Các trường thường gặp khi đọc cảm biến là tên thiết bị, danh sách UUID của service, service data (dữ liệu gắn với UUID của một service) và manufacturer data (dữ liệu gắn với mã công ty 16 bit do Bluetooth SIG cấp). BlueZ đưa các trường này lên D-Bus thành thuộc tính <code>Name</code>, <code>UUIDs</code>, <code>ServiceData</code> và <code>ManufacturerData</code> của thiết bị (<a href="https://github.com/bluez/bluez/blob/master/doc/org.bluez.Device.rst">org.bluez.Device</a>). Nhiều cảm biến đặt luôn giá trị đo vào service data hoặc manufacturer data, nên gateway đọc được mà không cần kết nối.</p>
+<p>Địa chỉ của thiết bị BLE có hai loại: public, cố định theo nhà sản xuất, và random. Thiết bị chỉ hỗ trợ LE có thể dùng một trong hai loại; khi thiết bị bật tính năng privacy, địa chỉ dùng lúc kết nối khác với địa chỉ định danh (identity address) mà host nhận được sau khi pairing (cùng nguồn, thuộc tính <code>AddressType</code>).</p>
+<p>Để kết nối tới một thiết bị LE, controller cần đang có gói advertising mới của thiết bị đó, nên phải quét trước khi kết nối (<a href="https://github.com/bluez/bluez/blob/master/doc/bluetoothctl.rst">bluetoothctl</a>, lệnh <code>connect</code>). Sau khi kết nối, hai bên thường thương lượng lại tham số kết nối và kích thước ATT MTU trước khi trao đổi dữ liệu (<a href="https://github.com/bluez/bluez/blob/master/doc/btmon.rst">btmon</a>).</p>
+<h2 id="gatt-service-characteristic-va-descriptor">GATT: service, characteristic và descriptor<a class="headerlink" href="#gatt-service-characteristic-va-descriptor" title="Permanent link">¶</a></h2>
+<p>GATT tổ chức dữ liệu của peripheral thành một bảng thuộc tính (attribute). Mỗi attribute có một handle (số thứ tự trong bảng) và một UUID cho biết kiểu của nó. Các attribute được nhóm theo ba cấp:</p>
 <ul>
-<li><strong>Kiến trúc BLE</strong><ul>
-<li>Controller và host, giao tiếp qua HCI</li>
-<li>GAP: vai trò central / peripheral, advertising, scanning, connection</li>
-<li>GATT: service, characteristic, descriptor, UUID; notify và indicate</li>
-<li>PHY 1M, 2M, Coded (long range)</li>
+<li><strong>Service</strong> gom các characteristic của một chức năng, ví dụ Battery Service (UUID <code>0x180F</code>).</li>
+<li><strong>Characteristic</strong> là một giá trị kèm thuộc tính truy cập, ví dụ Battery Level (UUID <code>0x2A19</code>).</li>
+<li><strong>Descriptor</strong> mô tả hoặc cấu hình một characteristic. Descriptor thường gặp nhất là Client Characteristic Configuration Descriptor (CCCD, UUID <code>0x2902</code>), được client ghi vào để bật hoặc tắt notify và indicate.</li>
 </ul>
+<p>UUID có độ dài 16, 32 hoặc 128 bit. UUID 16 bit dành cho service và characteristic do Bluetooth SIG định nghĩa; service riêng của nhà sản xuất dùng UUID 128 bit. Các giá trị UUID ở trên lấy từ <a href="https://github.com/zephyrproject-rtos/zephyr/blob/v4.2.0/include/zephyr/bluetooth/uuid.h">uuid.h của Zephyr</a>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/ble-gatt-dbus-mapping.svg" data-desc-position="bottom"><img alt="GATT service, characteristic and descriptor on a peripheral, mapped to the BlueZ D-Bus objects for the adapter, the device, the service, the characteristic and the descriptor" src="../img/ble-gatt-dbus-mapping.svg"></a></p>
+<p>Thuộc tính truy cập của một characteristic cho biết client được làm gì với giá trị. BlueZ đưa chúng lên D-Bus thành mảng <code>Flags</code> (<a href="https://github.com/bluez/bluez/blob/master/doc/org.bluez.GattCharacteristic.rst">org.bluez.GattCharacteristic</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>read</code></td>
+<td>Client đọc được giá trị</td>
+</tr>
+<tr>
+<td><code>write</code></td>
+<td>Client ghi được, server trả lời xác nhận (Write Request)</td>
+</tr>
+<tr>
+<td><code>write-without-response</code></td>
+<td>Client ghi được, server không trả lời (Write Command)</td>
+</tr>
+<tr>
+<td><code>notify</code></td>
+<td>Server tự gửi giá trị mới cho client, không cần client xác nhận</td>
+</tr>
+<tr>
+<td><code>indicate</code></td>
+<td>Server tự gửi giá trị mới, client phải gửi xác nhận</td>
+</tr>
+<tr>
+<td><code>encrypt-read</code>, <code>encrypt-write</code></td>
+<td>Chỉ cho đọc hoặc ghi khi liên kết đã mã hóa</td>
+</tr>
+</tbody>
+</table>
+<p>Notify và indicate giúp client nhận dữ liệu khi giá trị thay đổi mà không phải đọc lặp lại. Notify có độ trễ thấp hơn vì không chờ xác nhận; indicate chắc chắn hơn vì mỗi giá trị được client xác nhận.</p>
+<p>Dữ liệu ATT đi trong gói có kích thước giới hạn bởi ATT MTU. Giá trị tối thiểu cho LE là 23 byte (<a href="https://github.com/torvalds/linux/blob/master/include/net/bluetooth/l2cap.h">l2cap.h</a>, <code>L2CAP_LE_MIN_MTU</code>); sau khi kết nối, hai bên trao đổi MTU lớn hơn bằng Exchange MTU Request, ví dụ trong tài liệu <code>btmon</code> client đề xuất 517 byte. Một giá trị attribute dài tối đa 512 byte (<a href="https://github.com/zephyrproject-rtos/zephyr/blob/v4.2.0/include/zephyr/bluetooth/att.h">att.h của Zephyr</a>, <code>BT_ATT_MAX_ATTRIBUTE_LEN</code>); giá trị dài hơn MTU được đọc hoặc ghi bằng nhiều gói (long procedure).</p>
+<h2 id="phy">PHY<a class="headerlink" href="#phy" title="Permanent link">¶</a></h2>
+<p>PHY là lớp vật lý mà controller dùng để thu phát. BLE có ba loại PHY:</p>
+<table>
+<thead>
+<tr>
+<th>PHY</th>
+<th>Đặc điểm</th>
+<th>Có từ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LE 1M</td>
+<td>PHY gốc, mọi controller BLE đều hỗ trợ</td>
+<td>Phiên bản BLE đầu tiên</td>
+</tr>
+<tr>
+<td>LE 2M</td>
+<td>Tốc độ ký hiệu gấp đôi LE 1M, tăng thông lượng</td>
+<td>Bluetooth 5.0</td>
+</tr>
+<tr>
+<td>LE Coded</td>
+<td>Mã hóa mỗi bit thành nhiều ký hiệu (S=2 hoặc S=8), giảm tốc độ để tăng tầm xa</td>
+<td>Bluetooth 5.0</td>
+</tr>
+</tbody>
+</table>
+<p>Mốc Bluetooth 5.0 của LE 2M và LE Coded lấy từ Kconfig controller của Zephyr (<a href="https://github.com/zephyrproject-rtos/zephyr/blob/v4.2.0/subsys/bluetooth/controller/Kconfig">subsys/bluetooth/controller/Kconfig</a>); hai hệ số S=2 và S=8 lấy từ <a href="https://github.com/zephyrproject-rtos/zephyr/blob/v4.2.0/include/zephyr/bluetooth/gap.h">gap.h của Zephyr</a>. Controller Bluetooth 4.x, như chip trên Raspberry Pi 3B, chỉ có LE 1M. Phiên bản Bluetooth của controller đọc được từ dòng <code>Version</code> trong <code>bluetoothctl show</code> (xem <a href="../ble-cli/">trang Pi 3B</a>).</p>
+<h2 id="bluez">BlueZ<a class="headerlink" href="#bluez" title="Permanent link">¶</a></h2>
+<p>BlueZ là stack Bluetooth chính thức trên Linux. Trên một board, stack gồm các phần sau:</p>
+<table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Vị trí</th>
+<th>Vai trò</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Driver HCI</td>
+<td>Kernel</td>
+<td>Trao đổi gói HCI với controller qua UART, USB hoặc SDIO; nạp firmware cho chip</td>
+</tr>
+<tr>
+<td>Bluetooth core</td>
+<td>Kernel</td>
+<td>Xử lý HCI, L2CAP; cung cấp management API (mgmt) và kênh monitor cho user space</td>
+</tr>
+<tr>
+<td><code>bluetoothd</code></td>
+<td>User space</td>
+<td>Daemon của BlueZ: điều khiển adapter qua mgmt, chạy GATT, quản lý pairing, công bố mọi thứ lên D-Bus dưới tên <code>org.bluez</code></td>
+</tr>
+<tr>
+<td>Client D-Bus</td>
+<td>User space</td>
+<td><code>bluetoothctl</code>, Home Assistant, chương trình Python dùng bleak</td>
+</tr>
+<tr>
+<td>Công cụ debug</td>
+<td>User space</td>
+<td><code>btmon</code> (đọc kênh monitor), <code>btmgmt</code> (gửi lệnh mgmt trực tiếp)</td>
+</tr>
+</tbody>
+</table>
+<p>Hình các lớp này trên một board cụ thể nằm ở mục "Stack Bluetooth trên Linux" của <a href="../ble-cli/">trang Pi 3B</a>.</p>
+<p>Các công cụ cũ <code>hcitool</code>, <code>hciconfig</code>, <code>hciattach</code>, <code>rfcomm</code>, <code>sdptool</code> và <code>ciptool</code> chỉ được build khi bật tùy chọn <code>--enable-deprecated</code> (<a href="https://github.com/bluez/bluez/blob/master/Makefile.tools">Makefile.tools</a>). Các bản phân phối mới thường không cài chúng; thay vào đó dùng <code>bluetoothctl</code>, <code>btmgmt</code>, <code>btmon</code> và <code>btattach</code>.</p>
+<h3 id="d-bus-api">D-Bus API<a class="headerlink" href="#d-bus-api" title="Permanent link">¶</a></h3>
+<p>Mọi chức năng của BlueZ đều đi qua D-Bus system bus, service <code>org.bluez</code>. Mỗi adapter, thiết bị và attribute GATT là một object D-Bus có đường dẫn riêng:</p>
+<table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Đường dẫn object</th>
+<th>Phương thức và thuộc tính chính</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>org.bluez.Adapter1</code></td>
+<td><code>/org/bluez/hci0</code></td>
+<td><code>StartDiscovery</code>, <code>StopDiscovery</code>, <code>SetDiscoveryFilter</code>, <code>Powered</code>, <code>Discovering</code></td>
+</tr>
+<tr>
+<td><code>org.bluez.Device1</code></td>
+<td><code>/org/bluez/hci0/dev_AA_BB_CC_DD_EE_FF</code></td>
+<td><code>Connect</code>, <code>Pair</code>, <code>Disconnect</code>, <code>RSSI</code>, <code>ServiceData</code>, <code>ManufacturerData</code>, <code>Paired</code>, <code>Bonded</code>, <code>Trusted</code></td>
+</tr>
+<tr>
+<td><code>org.bluez.GattService1</code></td>
+<td><code>.../dev_.../service#</code></td>
+<td><code>UUID</code>, <code>Primary</code></td>
+</tr>
+<tr>
+<td><code>org.bluez.GattCharacteristic1</code></td>
+<td><code>.../service#/char#</code></td>
+<td><code>ReadValue</code>, <code>WriteValue</code>, <code>StartNotify</code>, <code>StopNotify</code>, <code>Flags</code>, <code>MTU</code></td>
+</tr>
+<tr>
+<td><code>org.bluez.GattDescriptor1</code></td>
+<td><code>.../char#/descriptor#</code></td>
+<td><code>ReadValue</code>, <code>WriteValue</code></td>
+</tr>
+</tbody>
+</table>
+<p>Nguồn: tài liệu <a href="https://github.com/bluez/bluez/blob/master/doc/org.bluez.Adapter.rst">org.bluez.Adapter</a>, <a href="https://github.com/bluez/bluez/blob/master/doc/org.bluez.Device.rst">org.bluez.Device</a>, <a href="https://github.com/bluez/bluez/blob/master/doc/org.bluez.GattService.rst">org.bluez.GattService</a>, <a href="https://github.com/bluez/bluez/blob/master/doc/org.bluez.GattCharacteristic.rst">org.bluez.GattCharacteristic</a>, <a href="https://github.com/bluez/bluez/blob/master/doc/org.bluez.GattDescriptor.rst">org.bluez.GattDescriptor</a>. <code>bluetoothctl</code> chỉ là một client của các interface này; mỗi lệnh trong man page của nó ghi rõ phương thức hoặc thuộc tính D-Bus mà lệnh dùng.</p>
+<p>Có thể xem cây object của BlueZ bằng công cụ D-Bus của systemd:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>busctl<span class="w"> </span>tree<span class="w"> </span>org.bluez
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>busctl<span class="w"> </span>introspect<span class="w"> </span>org.bluez<span class="w"> </span>/org/bluez/hci0
+</code></pre></div>
+<p><code>SetDiscoveryFilter</code> đặt bộ lọc quét cho từng client: lọc theo UUID, ngưỡng RSSI, loại quét (<code>Transport</code>: <code>auto</code>, <code>bredr</code>, <code>le</code>), tiền tố địa chỉ hoặc tên (<code>Pattern</code>), và <code>DuplicateData</code> để báo lại mỗi lần nhận gói advertising có service data hoặc manufacturer data. Khi nhiều client cùng đặt bộ lọc, BlueZ gộp các bộ lọc lại và gửi thông báo thiết bị mới cho mọi client, nên mỗi client phải tự kiểm tra thiết bị có khớp bộ lọc của mình không (<a href="https://github.com/bluez/bluez/blob/master/doc/org.bluez.Adapter.rst">org.bluez.Adapter</a>). Điều này phù hợp với hiện tượng trên <a href="../ble-cli/">board Pi 3B</a>: khi Home Assistant đang quét, <code>bluetoothctl</code> in cả các dòng <code>[CHG]</code> của thiết bị xung quanh dù không chạy <code>scan on</code>.</p>
+<h3 id="driver-va-firmware">Driver và firmware<a class="headerlink" href="#driver-va-firmware" title="Permanent link">¶</a></h3>
+<p>Driver HCI trong kernel phụ thuộc vào cách chip Bluetooth nối với SoC (<a href="https://github.com/torvalds/linux/blob/master/drivers/bluetooth/Kconfig">drivers/bluetooth/Kconfig</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Kết nối</th>
+<th>Driver (module)</th>
+<th>Kconfig</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>USB</td>
+<td><code>btusb</code></td>
+<td><code>CONFIG_BT_HCIBTUSB</code></td>
+<td>Dongle USB, module M.2 dùng USB cho Bluetooth</td>
+</tr>
+<tr>
+<td>UART</td>
+<td><code>hci_uart</code></td>
+<td><code>CONFIG_BT_HCIUART</code></td>
+<td>Cần thêm protocol: H4 (<code>CONFIG_BT_HCIUART_H4</code>) hoặc protocol riêng của hãng, ví dụ Broadcom (<code>CONFIG_BT_HCIUART_BCM</code>)</td>
+</tr>
+<tr>
+<td>SDIO</td>
+<td><code>btsdio</code></td>
+<td><code>CONFIG_BT_HCIBTSDIO</code></td>
+<td>Một số chip combo đưa Bluetooth qua SDIO</td>
+</tr>
+</tbody>
+</table>
+<p>Nhiều chip cần nạp firmware hoặc bản vá vào controller mỗi lần khởi động. Với chip Broadcom, driver <code>btbcm</code> tìm file <code>.hcd</code> trong thư mục <code>brcm/</code> của đường dẫn firmware (thường là <code>/lib/firmware/brcm/</code>), tên file theo tên chip và tên board (<a href="https://github.com/torvalds/linux/blob/master/drivers/bluetooth/btbcm.c">btbcm.c</a>). Nếu không tìm thấy file, driver ghi lỗi <code>BCM: firmware Patch file not found</code> kèm danh sách tên file đã thử, rồi vẫn tiếp tục khởi tạo controller mà không có bản vá. Vì vậy adapter vẫn xuất hiện, và khi bring-up board mới cần kiểm tra <code>dmesg</code> có báo nạp patch thành công hay không. Cấu trúc bên trong các driver này thuộc phạm vi tab Linux Kernel.</p>
+<h3 id="device-tree-cho-bluetooth-qua-uart">Device tree cho Bluetooth qua UART<a class="headerlink" href="#device-tree-cho-bluetooth-qua-uart" title="Permanent link">¶</a></h3>
+<p>Với chip Bluetooth nối qua UART, cách hiện tại là khai báo chip thành node con của node UART trong device tree. Kernel gắn driver <code>hci_uart</code> vào UART qua serdev (serial device bus), tự cấp nguồn và bật chip lúc boot mà không cần chương trình nào ở user space. Ví dụ rút gọn từ binding của chip Broadcom (<a href="https://github.com/torvalds/linux/blob/master/Documentation/devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml">brcm,bluetooth.yaml</a>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nf">uart</span><span class="cm"> </span><span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">uart-has-rtscts</span><span class="p">;</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="nf">bluetooth</span><span class="cm"> </span><span class="p">{</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">        </span><span class="kr">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"brcm,bcm4330-bt"</span><span class="p">;</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">        </span><span class="n">max-speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mi">921600</span><span class="o">&gt;</span><span class="p">;</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">        </span><span class="n">shutdown-gpios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;&amp;</span><span class="na">gpio</span><span class="w"> </span><span class="mi">30</span><span class="w"> </span><span class="na">GPIO_ACTIVE_HIGH</span><span class="o">&gt;</span><span class="p">;</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="p">};</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">};</span>
+</code></pre></div>
+<p><code>compatible</code> chọn driver và loại chip, <code>max-speed</code> là tốc độ UART tối đa dùng với chip, <code>shutdown-gpios</code> là chân GPIO bật hoặc tắt chip, còn <code>uart-has-rtscts</code> khai báo UART có đường điều khiển luồng phần cứng RTS/CTS. Binding còn có các thuộc tính cho chân wakeup, clock và nguồn cấp. Khi cổng UART có thiết bị serdev, kernel không tạo character device <code>/dev/tty*</code> cho cổng đó; <a href="../ble-cli/">trang Pi 3B</a> có ví dụ kiểm tra điều này trên board thật.</p>
+<p>Board không có node serdev thì phải gắn controller từ user space bằng <code>btattach</code> của BlueZ (thay cho <code>hciattach</code> đã bị đưa vào nhóm deprecated).</p>
+<h2 id="thao-tac-bang-bluetoothctl">Thao tác bằng bluetoothctl<a class="headerlink" href="#thao-tac-bang-bluetoothctl" title="Permanent link">¶</a></h2>
+<p><code>bluetoothctl</code> có nhiều menu: menu chính cho adapter và thiết bị, menu <code>scan</code> cho bộ lọc quét, menu <code>gatt</code> cho attribute. Các bước dưới đây đọc một characteristic từ một peripheral. Tên lệnh và tham số theo man page của <a href="https://github.com/bluez/bluez/blob/master/doc/bluetoothctl.rst">bluetoothctl</a>, <a href="https://github.com/bluez/bluez/blob/master/doc/bluetoothctl-scan.rst">bluetoothctl-scan</a> và <a href="https://github.com/bluez/bluez/blob/master/doc/bluetoothctl-gatt.rst">bluetoothctl-gatt</a>.</p>
+<ol>
+<li>
+<p>Đặt bộ lọc và quét để controller có gói advertising mới của thiết bị:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>bluetoothctl
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>menu<span class="w"> </span>scan
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>transport<span class="w"> </span>le
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>back
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>scan<span class="w"> </span>on
+</code></pre></div>
 </li>
-<li><strong>BlueZ</strong><ul>
-<li><code>bluetoothd</code>, D-Bus API (<code>org.bluez</code>), <code>bluetoothctl</code></li>
-<li>Driver: <code>hci_uart</code>, <code>btusb</code>, firmware cho chip combo Wi-Fi/BT</li>
-<li>Device tree cho BT qua UART (serdev)</li>
-</ul>
+<li>
+<p>Khi thấy thiết bị, dừng quét, xem thông tin rồi kết nối:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>scan<span class="w"> </span>off
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>info<span class="w"> </span>AA:BB:CC:DD:EE:FF
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>connect<span class="w"> </span>AA:BB:CC:DD:EE:FF
+</code></pre></div>
 </li>
-<li><strong>Thực hành</strong><ul>
-<li>Scan và kết nối bằng <code>bluetoothctl</code>, đọc characteristic</li>
-<li>Đọc dữ liệu advertising của cảm biến (beacon) mà không cần kết nối</li>
-<li>Lập trình qua D-Bus (Python <code>dbus-next</code>, <code>bleak</code>)</li>
-</ul>
+<li>
+<p>Liệt kê attribute, chọn characteristic theo UUID và đọc giá trị:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>menu<span class="w"> </span>gatt
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>list-attributes
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>select-attribute<span class="w"> </span>00002a19-0000-1000-8000-00805f9b34fb
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nb">read</span>
+</code></pre></div>
 </li>
-<li><strong>Debug</strong><ul>
-<li><code>btmon</code>, <code>btmgmt</code> ở mức tổng quát (ví dụ trên Pi 3B đã có ở <a href="../ble-cli/">trang thực hành</a>)</li>
-<li>Bắt gói bằng sniffer (nRF Sniffer + Wireshark)</li>
-</ul>
+<li>
+<p>Bật notify để nhận giá trị mỗi khi thay đổi, sau đó tắt và ngắt kết nối:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>notify<span class="w"> </span>on
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>notify<span class="w"> </span>off
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>back
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>disconnect
+</code></pre></div>
 </li>
-<li><strong>Nâng cao</strong><ul>
-<li>BLE Mesh</li>
-<li>Bảo mật: pairing (LE Secure Connections), bonding</li>
-<li>Cùng tồn tại với Wi-Fi trên chip combo</li>
-</ul>
-</li>
-</ul>
+</ol>
+<p><code>info</code> in các thuộc tính của <code>org.bluez.Device1</code>, gồm cả <code>ManufacturerData</code> và <code>ServiceData</code> từ gói advertising gần nhất. Với cảm biến đặt giá trị đo trong advertising, chỉ cần bước 1 và <code>info</code> là đọc được dữ liệu, không cần kết nối. Muốn thấy mọi gói advertising thay vì chỉ các gói có dữ liệu thay đổi, bật <code>duplicate-data on</code> trong menu <code>scan</code>.</p>
+<p>Thiết bị yêu cầu mã hóa thì phải pairing trước khi đọc các characteristic được bảo vệ. Lệnh <code>pair</code> thực hiện pairing, rồi đánh dấu thiết bị là trusted và kết nối; <code>trust</code> đặt thuộc tính <code>Trusted</code> riêng lẻ, và <code>remove</code> xóa thiết bị cùng khóa đã lưu để pairing lại từ đầu.</p>
+<h2 id="lap-trinh-bang-python-voi-bleak">Lập trình bằng Python với bleak<a class="headerlink" href="#lap-trinh-bang-python-voi-bleak" title="Permanent link">¶</a></h2>
+<p>Với ứng dụng chạy lâu dài, gọi D-Bus API trực tiếp từ chương trình thay vì gọi <code>bluetoothctl</code> từ script giúp tránh phải phân tích output dạng text. Thư viện Python bleak là một GATT client bất đồng bộ (asyncio) chạy trên nhiều nền tảng; trên Linux nó dùng D-Bus API của BlueZ và yêu cầu BlueZ từ 5.55 (<a href="https://github.com/hbldh/bleak/blob/develop/README.rst">bleak README</a>).</p>
+<p>Ví dụ thứ nhất quét 30 giây ở vai trò observer và in service data của các thiết bị có tên bắt đầu bằng một tiền tố:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">bleak</span><span class="w"> </span><span class="kn">import</span> <span class="n">BleakScanner</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">PREFIX</span> <span class="o">=</span> <span class="s2">"LYWSD"</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">def</span><span class="w"> </span><span class="nf">on_advertisement</span><span class="p">(</span><span class="n">device</span><span class="p">,</span> <span class="n">adv</span><span class="p">):</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="k">if</span> <span class="n">adv</span><span class="o">.</span><span class="n">local_name</span> <span class="ow">and</span> <span class="n">adv</span><span class="o">.</span><span class="n">local_name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">PREFIX</span><span class="p">):</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>        <span class="k">for</span> <span class="n">uuid</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">adv</span><span class="o">.</span><span class="n">service_data</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>            <span class="nb">print</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">address</span><span class="p">,</span> <span class="n">adv</span><span class="o">.</span><span class="n">rssi</span><span class="p">,</span> <span class="n">uuid</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">hex</span><span class="p">())</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="k">async</span> <span class="k">with</span> <span class="n">BleakScanner</span><span class="p">(</span><span class="n">on_advertisement</span><span class="p">):</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<p>Ví dụ thứ hai kết nối ở vai trò central, đọc Battery Level rồi nhận notify trong 60 giây:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">bleak</span><span class="w"> </span><span class="kn">import</span> <span class="n">BleakClient</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">ADDRESS</span> <span class="o">=</span> <span class="s2">"AA:BB:CC:DD:EE:FF"</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">BATTERY_LEVEL</span> <span class="o">=</span> <span class="s2">"00002a19-0000-1000-8000-00805f9b34fb"</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">on_notify</span><span class="p">(</span><span class="n">sender</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"notify:"</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>    <span class="k">async</span> <span class="k">with</span> <span class="n">BleakClient</span><span class="p">(</span><span class="n">ADDRESS</span><span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>        <span class="n">value</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">read_gatt_char</span><span class="p">(</span><span class="n">BATTERY_LEVEL</span><span class="p">)</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"battery:"</span><span class="p">,</span> <span class="n">value</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>        <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">start_notify</span><span class="p">(</span><span class="n">BATTERY_LEVEL</span><span class="p">,</span> <span class="n">on_notify</span><span class="p">)</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>        <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">stop_notify</span><span class="p">(</span><span class="n">BATTERY_LEVEL</span><span class="p">)</span>
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>
+<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<p>Callback của <code>BleakScanner</code> nhận hai tham số là thiết bị và dữ liệu advertising, trong đó có <code>local_name</code>, <code>rssi</code>, <code>service_data</code> và <code>manufacturer_data</code>. Callback của <code>start_notify</code> nhận characteristic gửi notify và dữ liệu dạng <code>bytearray</code>. Các chữ ký hàm này lấy từ mã nguồn bleak (<a href="https://github.com/hbldh/bleak/blob/develop/bleak/__init__.py">bleak/__init__.py</a>, <a href="https://github.com/hbldh/bleak/blob/develop/bleak/backends/scanner.py">bleak/backends/scanner.py</a>).</p>
+<div class="admonition todo">
+<p class="admonition-title">Chưa kiểm chứng</p>
+<p>Hai ví dụ trên được viết theo API trong mã nguồn bleak, chưa chạy thử trên board. Cách diễn giải giá trị Battery Level là một byte phần trăm cũng chưa được đối chiếu với đặc tả Battery Service.</p>
 </div>
+<h2 id="debug">Debug<a class="headerlink" href="#debug" title="Permanent link">¶</a></h2>
+<h3 id="btmon">btmon<a class="headerlink" href="#btmon" title="Permanent link">¶</a></h3>
+<p><code>btmon</code> đọc kênh monitor của kernel, thấy mọi gói HCI giữa host và controller cùng các lệnh và sự kiện management, kể cả gói do <code>bluetoothd</code> hay ứng dụng khác tạo ra (<a href="https://github.com/bluez/bluez/blob/master/doc/btmon.rst">btmon</a>). Ký tự đầu mỗi dòng cho biết loại gói:</p>
+<table>
+<thead>
+<tr>
+<th>Ký hiệu</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;</code></td>
+<td>Gói host gửi xuống controller (HCI command, dữ liệu ACL gửi đi)</td>
+</tr>
+<tr>
+<td><code>&gt;</code></td>
+<td>Gói controller gửi lên host (HCI event, dữ liệu ACL nhận về)</td>
+</tr>
+<tr>
+<td><code>@</code></td>
+<td>Lệnh và sự kiện management giữa <code>bluetoothd</code> và kernel</td>
+</tr>
+<tr>
+<td><code>=</code></td>
+<td>Ghi chú hệ thống, ví dụ log của <code>bluetoothd</code></td>
+</tr>
+</tbody>
+</table>
+<p>Mỗi gói HCI có số thứ tự <code>#N</code>, dùng để tham chiếu ổn định khi phân tích. Các dòng thụt vào dưới tiêu đề là nội dung đã giải mã, mức thụt càng sâu thì càng ở tầng giao thức cao hơn (HCI, rồi L2CAP, rồi ATT hoặc SMP). Các tùy chọn thường dùng:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sudo<span class="w"> </span>btmon<span class="w"> </span>-t
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>sudo<span class="w"> </span>btmon<span class="w"> </span>-w<span class="w"> </span>trace.btsnoop
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>btmon<span class="w"> </span>-r<span class="w"> </span>trace.btsnoop
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>btmon<span class="w"> </span>-a<span class="w"> </span>trace.btsnoop
+</code></pre></div>
+<p><code>-t</code> in giờ thay cho thời gian tương đối, <code>-w</code> ghi ra file btsnoop để mở bằng Wireshark, <code>-r</code> đọc lại file đã ghi, và <code>-a</code> phân tích file, liệt kê các thiết bị và số gói theo loại.</p>
+<h3 id="btmgmt">btmgmt<a class="headerlink" href="#btmgmt" title="Permanent link">¶</a></h3>
+<p><code>btmgmt</code> gửi lệnh management trực tiếp tới kernel, không qua <code>bluetoothd</code>. <code>btmgmt info</code> liệt kê controller cùng các cờ hỗ trợ và cờ đang bật (<code>powered</code>, <code>le</code>, <code>br/edr</code>, <code>secure-conn</code>, <code>privacy</code>). Ví dụ output thật nằm ở <a href="../ble-cli/">trang Pi 3B</a>.</p>
+<h3 id="sniffer">Sniffer<a class="headerlink" href="#sniffer" title="Permanent link">¶</a></h3>
+<p><code>btmon</code> chỉ thấy lưu lượng HCI của controller trên chính board đó. Để xem gói trên không trung giữa hai thiết bị khác, ví dụ giữa điện thoại và cảm biến, cần một sniffer BLE: phần cứng bắt gói vô tuyến và đưa vào Wireshark. Nordic có giải pháp nRF Sniffer chạy trên board phát triển của hãng.</p>
+<h2 id="bao-mat-pairing-va-bonding">Bảo mật: pairing và bonding<a class="headerlink" href="#bao-mat-pairing-va-bonding" title="Permanent link">¶</a></h2>
+<p>BlueZ phân biệt ba trạng thái của một thiết bị đã biết (<a href="https://github.com/bluez/bluez/blob/master/doc/org.bluez.Device.rst">org.bluez.Device</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Thuộc tính</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Paired</code></td>
+<td>Đã hoàn tất pairing, tức hai bên đã trao đổi thông tin để thiết lập kết nối mã hóa</td>
+</tr>
+<tr>
+<td><code>Bonded</code></td>
+<td>Thông tin trao đổi khi pairing đã được lưu lại, dùng được cho các lần kết nối sau</td>
+</tr>
+<tr>
+<td><code>Trusted</code></td>
+<td>Ứng dụng đánh dấu thiết bị là tin cậy; thuộc tính đọc ghi được</td>
+</tr>
+</tbody>
+</table>
+<p>BlueZ lưu thông tin bonding trong <code>/var/lib/bluetooth/&lt;địa chỉ adapter&gt;/&lt;địa chỉ thiết bị&gt;/info</code>, gồm cả các khóa như Long Term Key (LTK) và Identity Resolving Key (IRK) (<a href="https://github.com/bluez/bluez/blob/master/doc/settings-storage.txt">settings-storage.txt</a>). Tài liệu BlueZ khuyến cáo không truy cập trực tiếp thư mục này khi <code>bluetoothd</code> đang chạy.</p>
+<p>Mức bảo mật đạt được phụ thuộc vào khả năng nhập xuất của hai thiết bị và phương pháp pairing. Zephyr chia thành bốn mức (<a href="https://github.com/zephyrproject-rtos/zephyr/blob/v4.2.0/doc/connectivity/bluetooth/bluetooth-le-host.rst">Zephyr, LE Host</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Mức</th>
+<th>Mã hóa</th>
+<th>Xác thực (chống man-in-the-middle)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Không</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Có</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Có</td>
+<td>Có, dùng phương pháp pairing cũ (legacy) của Bluetooth 4.0 và 4.1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Có</td>
+<td>Có, dùng LE Secure Connections, có từ Bluetooth 4.2</td>
+</tr>
+</tbody>
+</table>
+<p>Muốn đạt mức 3 hoặc 4, ít nhất một bên cần có cách xác nhận với người dùng (hiển thị hoặc nhập passkey) hoặc một kênh ngoài băng (out-of-band). Thiết bị không có màn hình và bàn phím, như phần lớn cảm biến, thường chỉ đạt mức 2. Trên Linux, việc hỏi và trả lời passkey do một agent đăng ký với <code>bluetoothd</code> đảm nhận; <code>bluetoothctl</code> có sẵn agent (lệnh <code>agent</code> và <code>default-agent</code>).</p>
+<h2 id="ble-mesh">BLE Mesh<a class="headerlink" href="#ble-mesh" title="Permanent link">¶</a></h2>
+<p>BLE Mesh cho phép các node chuyển tiếp bản tin cho nhau để mở rộng vùng phủ. Mesh dựa trên advertising nên cần cả vai trò observer và broadcaster; nếu dùng tính năng tùy chọn GATT Proxy thì cần thêm vai trò peripheral. Mesh không dùng pairing mà có quy trình riêng gọi là provisioning để đưa node vào mạng (<a href="https://github.com/zephyrproject-rtos/zephyr/blob/v4.2.0/doc/connectivity/bluetooth/bluetooth-le-host.rst">Zephyr, LE Host</a>).</p>
+<p>Trên Linux, BlueZ có daemon riêng cho mesh, được build khi bật <code>--enable-mesh</code>. Daemon này cần dùng riêng một controller, nên phải đặt <code>AutoEnable=false</code> trong <code>main.conf</code> để <code>bluetoothd</code> không bật controller đó; cấu hình các node đã provisioning được lưu trong <code>/var/lib/bluetooth/mesh</code> (<a href="https://github.com/bluez/bluez/blob/master/mesh/README">mesh/README</a>). Vì vậy một gateway vừa chạy mesh vừa dùng BLE thông thường cần hai controller, ví dụ chip onboard cộng một dongle USB.</p>
+<h2 id="dung-chung-radio-voi-wi-fi">Dùng chung radio với Wi-Fi<a class="headerlink" href="#dung-chung-radio-voi-wi-fi" title="Permanent link">¶</a></h2>
+<p>Nhiều board dùng chip combo chứa cả Wi-Fi và Bluetooth, ví dụ chip BCM43430A1 trên Raspberry Pi 3B. Hai chức năng dùng chung băng 2,4 GHz và chung phần radio của chip, nên nhiều khả năng ảnh hưởng lẫn nhau khi cả hai cùng hoạt động nhiều. Trên <a href="../ble-cli/">board Pi 3B</a>, Wi-Fi là đường mạng duy nhất trong khi Home Assistant quét BLE liên tục, và kernel ghi nhận nhiều lỗi HCI trên UART nối tới chip; nguyên nhân cụ thể chưa được xác định. Với gateway cần BLE ổn định, có thể dùng Ethernet hoặc Wi-Fi 5 GHz cho đường mạng, hoặc tách BLE sang một controller riêng (dongle USB, hoặc node ESP32 làm Bluetooth proxy).</p>
+<h2 id="tai-lieu-tham-khao">Tài liệu tham khảo<a class="headerlink" href="#tai-lieu-tham-khao" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="https://github.com/zephyrproject-rtos/zephyr/blob/v4.2.0/doc/connectivity/bluetooth/bluetooth-arch.rst">Zephyr, Stack Architecture</a>: lớp host, controller, radio và HCI; cấu hình một chip và hai chip.</li>
+<li><a href="https://github.com/zephyrproject-rtos/zephyr/blob/v4.2.0/doc/connectivity/bluetooth/bluetooth-le-host.rst">Zephyr, LE Host</a>: vai trò GAP, mức bảo mật, mesh.</li>
+<li>Zephyr: <a href="https://github.com/zephyrproject-rtos/zephyr/blob/v4.2.0/include/zephyr/bluetooth/uuid.h">uuid.h</a>, <a href="https://github.com/zephyrproject-rtos/zephyr/blob/v4.2.0/include/zephyr/bluetooth/att.h">att.h</a>, <a href="https://github.com/zephyrproject-rtos/zephyr/blob/v4.2.0/include/zephyr/bluetooth/gap.h">gap.h</a>, <a href="https://github.com/zephyrproject-rtos/zephyr/blob/v4.2.0/subsys/bluetooth/controller/Kconfig">controller Kconfig</a>: UUID, độ dài attribute, PHY.</li>
+<li>BlueZ, D-Bus API: <a href="https://github.com/bluez/bluez/blob/master/doc/org.bluez.Adapter.rst">org.bluez.Adapter</a>, <a href="https://github.com/bluez/bluez/blob/master/doc/org.bluez.Device.rst">org.bluez.Device</a>, <a href="https://github.com/bluez/bluez/blob/master/doc/org.bluez.GattService.rst">org.bluez.GattService</a>, <a href="https://github.com/bluez/bluez/blob/master/doc/org.bluez.GattCharacteristic.rst">org.bluez.GattCharacteristic</a>, <a href="https://github.com/bluez/bluez/blob/master/doc/org.bluez.GattDescriptor.rst">org.bluez.GattDescriptor</a>.</li>
+<li>BlueZ, công cụ: <a href="https://github.com/bluez/bluez/blob/master/doc/bluetoothctl.rst">bluetoothctl</a>, <a href="https://github.com/bluez/bluez/blob/master/doc/bluetoothctl-scan.rst">bluetoothctl-scan</a>, <a href="https://github.com/bluez/bluez/blob/master/doc/bluetoothctl-gatt.rst">bluetoothctl-gatt</a>, <a href="https://github.com/bluez/bluez/blob/master/doc/btmon.rst">btmon</a>, <a href="https://github.com/bluez/bluez/blob/master/Makefile.tools">Makefile.tools</a>.</li>
+<li>BlueZ: <a href="https://github.com/bluez/bluez/blob/master/doc/settings-storage.txt">settings-storage.txt</a>, <a href="https://github.com/bluez/bluez/blob/master/mesh/README">mesh/README</a>.</li>
+<li>Linux: <a href="https://github.com/torvalds/linux/blob/master/drivers/bluetooth/Kconfig">drivers/bluetooth/Kconfig</a>, <a href="https://github.com/torvalds/linux/blob/master/drivers/bluetooth/btbcm.c">btbcm.c</a>, <a href="https://github.com/torvalds/linux/blob/master/include/net/bluetooth/l2cap.h">l2cap.h</a>, <a href="https://github.com/torvalds/linux/blob/master/Documentation/devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml">brcm,bluetooth.yaml</a>.</li>
+<li><a href="https://github.com/hbldh/bleak">bleak</a>: README và mã nguồn.</li>
+</ul>
 
 
 
@@ -15327,7 +16225,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 25, 2026 04:59:37 UTC">November 25, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 16:07:09 UTC">November 30, 2026</span>
   </span>
 
     
