@@ -1,0 +1,38 @@
+<svg role="img" viewBox="0 0 760 382" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans, sans-serif">
+  <title>DNS-SD resolution in three steps: a PTR query lists service instances, SRV and TXT queries give the host name, port and attributes, and an A or AAAA query gives the address</title>
+  <rect x="0" y="0" width="760" height="360" rx="8" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+  </defs>
+  <text x="380" y="30" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2d3d">DNS-SD lookup of an HTTP service on the local link</text>
+
+  <rect x="20" y="50" width="190" height="60" rx="8" fill="#eaf1fb" stroke="#2f5d9e" stroke-width="1.5"/>
+  <text x="115" y="76" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2d3d">1. Browse</text>
+  <text x="115" y="96" font-size="13" text-anchor="middle" fill="#2c3a42">query PTR</text>
+  <line x1="210" y1="80" x2="248" y2="80" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="250" y="50" width="490" height="60" rx="8" fill="#f5f7fa" stroke="#78909c" stroke-width="1.5"/>
+  <text x="264" y="85" font-size="13" font-family="DejaVu Sans Mono, monospace" fill="#1f2d3d">_http._tcp.local.&#160;&#160;PTR&#160;&#160;<tspan fill="#2f5d9e">Board A._http._tcp.local.</tspan></text>
+
+  <line x1="560" y1="110" x2="560" y2="148" stroke="#555" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="572" y="135" font-size="13" fill="#2c3a42">instance name</text>
+
+  <rect x="20" y="150" width="190" height="80" rx="8" fill="#eaf1fb" stroke="#2f5d9e" stroke-width="1.5"/>
+  <text x="115" y="184" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2d3d">2. Resolve</text>
+  <text x="115" y="204" font-size="13" text-anchor="middle" fill="#2c3a42">query SRV and TXT</text>
+  <line x1="210" y1="190" x2="248" y2="190" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="250" y="150" width="490" height="80" rx="8" fill="#f5f7fa" stroke="#78909c" stroke-width="1.5"/>
+  <text x="264" y="182" font-size="13" font-family="DejaVu Sans Mono, monospace" fill="#1f2d3d">Board A._http._tcp.local.&#160;&#160;SRV&#160;&#160;0 0 80 <tspan fill="#2e7d4f">board-a.local.</tspan></text>
+  <text x="264" y="208" font-size="13" font-family="DejaVu Sans Mono, monospace" fill="#1f2d3d">Board A._http._tcp.local.&#160;&#160;TXT&#160;&#160;"path=/"</text>
+
+  <line x1="560" y1="230" x2="560" y2="268" stroke="#555" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="572" y="255" font-size="13" fill="#2c3a42">target host</text>
+
+  <rect x="20" y="270" width="190" height="70" rx="8" fill="#eaf1fb" stroke="#2f5d9e" stroke-width="1.5"/>
+  <text x="115" y="299" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2d3d">3. Address</text>
+  <text x="115" y="319" font-size="13" text-anchor="middle" fill="#2c3a42">query A and AAAA</text>
+  <line x1="210" y1="305" x2="248" y2="305" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="250" y="270" width="490" height="70" rx="8" fill="#f5f7fa" stroke="#78909c" stroke-width="1.5"/>
+  <text x="264" y="299" font-size="13" font-family="DejaVu Sans Mono, monospace" fill="#1f2d3d">board-a.local.&#160;&#160;A&#160;&#160;&#160;&#160;&#160;192.0.2.20</text>
+  <text x="264" y="323" font-size="13" font-family="DejaVu Sans Mono, monospace" fill="#1f2d3d">board-a.local.&#160;&#160;AAAA&#160;&#160;2001:db8::20</text>
+<text id="wm" x="751.2" y="375.4" text-anchor="end" font-size="11" font-family="DejaVu Sans, sans-serif" style="fill:#888;fill-opacity:0.55">note.vutang.dev</text>
+</svg>
