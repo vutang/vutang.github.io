@@ -1,0 +1,38 @@
+<svg role="img" viewBox="0 0 760 422" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans, sans-serif">
+  <title>RTSP carries session control over TCP port 554, the media description is exchanged as SDP inside the DESCRIBE response, and the media itself flows as RTP with RTCP reports over separate UDP ports or interleaved in the RTSP TCP connection</title>
+  <rect x="0" y="0" width="760" height="400" rx="8" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+  </defs>
+  <text x="380" y="30" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2d3d">RTSP session: control plane and media plane</text>
+
+  <!-- Client -->
+  <rect x="20" y="55" width="170" height="325" rx="8" fill="#eaf1fb" stroke="#2f5d9e" stroke-width="1.5"/>
+  <text x="105" y="82" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2d3d">Client</text>
+  <text x="105" y="102" font-size="13" text-anchor="middle" fill="#2c3a42">VLC, ffplay,</text>
+  <text x="105" y="120" font-size="13" text-anchor="middle" fill="#2c3a42">GStreamer, NVR</text>
+
+  <!-- Server -->
+  <rect x="570" y="55" width="170" height="325" rx="8" fill="#eaf1fb" stroke="#2f5d9e" stroke-width="1.5"/>
+  <text x="655" y="82" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2d3d">Server</text>
+  <text x="655" y="102" font-size="13" text-anchor="middle" fill="#2c3a42">IP camera,</text>
+  <text x="655" y="120" font-size="13" text-anchor="middle" fill="#2c3a42">embedded board</text>
+
+  <!-- Control plane -->
+  <rect x="205" y="135" width="350" height="100" rx="8" fill="#f5f7fa" stroke="#78909c" stroke-width="1.5"/>
+  <text x="380" y="156" font-size="13" font-weight="700" text-anchor="middle" fill="#2f5d9e">Control: RTSP over TCP 554</text>
+  <line x1="215" y1="186" x2="545" y2="186" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="380" y="178" font-size="12" text-anchor="middle" fill="#2c3a42">OPTIONS, DESCRIBE, SETUP, PLAY, TEARDOWN</text>
+  <line x1="545" y1="206" x2="215" y2="206" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="380" y="224" font-size="12" text-anchor="middle" fill="#2c3a42">RTSP/1.0 200 OK + SDP (in DESCRIBE reply)</text>
+
+  <!-- Media plane -->
+  <rect x="205" y="250" width="350" height="120" rx="8" fill="#f5f7fa" stroke="#78909c" stroke-width="1.5"/>
+  <text x="380" y="271" font-size="13" font-weight="700" text-anchor="middle" fill="#2e7d4f">Media: RTP and RTCP</text>
+  <line x1="545" y1="301" x2="215" y2="301" stroke="#2e7d4f" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="380" y="293" font-size="12" text-anchor="middle" fill="#2c3a42">RTP packets (H.264, H.265, AAC...)</text>
+  <line x1="215" y1="330" x2="545" y2="330" stroke="#555" stroke-width="1.5" stroke-dasharray="5 4" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="380" y="322" font-size="12" text-anchor="middle" fill="#2c3a42">RTCP sender and receiver reports</text>
+  <text x="380" y="356" font-size="12" text-anchor="middle" fill="#6e4508">UDP port pair, multicast, or interleaved in TCP 554</text>
+<text id="wm" x="751.2" y="415.4" text-anchor="end" font-size="11" font-family="DejaVu Sans, sans-serif" style="fill:#888;fill-opacity:0.55">note.vutang.dev</text>
+</svg>
