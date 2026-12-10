@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Cấu hình và build Linux kernel bằng Kconfig và Kbuild, cross compile kernel và build module ngoài cây nguồn.">
+        <meta name="description" content="Cấu hình và build Linux kernel bằng Kconfig và Kbuild, cross compile kernel, build module ngoài cây nguồn và ký module.">
       
       
         <meta name="author" content="Vu Tang">
@@ -73,7 +73,7 @@
   
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kernel Build (Kconfig, Kbuild) - Vu Tang's Docs">
-<meta property="og:description" content="Cấu hình và build Linux kernel bằng Kconfig và Kbuild, cross compile kernel và build module ngoài cây nguồn.">
+<meta property="og:description" content="Cấu hình và build Linux kernel bằng Kconfig và Kbuild, cross compile kernel, build module ngoài cây nguồn và ký module.">
 <meta property="og:image" content="https://note.vutang.dev/assets/images/social/lnx_kernel/build/kbuild.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -81,7 +81,7 @@
 <meta property="og:url" content="https://note.vutang.dev/lnx_kernel/build/kbuild/">
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:title" content="Kernel Build (Kconfig, Kbuild) - Vu Tang's Docs">
-<meta property="twitter:description" content="Cấu hình và build Linux kernel bằng Kconfig và Kbuild, cross compile kernel và build module ngoài cây nguồn.">
+<meta property="twitter:description" content="Cấu hình và build Linux kernel bằng Kconfig và Kbuild, cross compile kernel, build module ngoài cây nguồn và ký module.">
 <meta property="twitter:image" content="https://note.vutang.dev/assets/images/social/lnx_kernel/build/kbuild.png">
 <link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
@@ -4594,7 +4594,7 @@
   <span class="md-ellipsis">
     
   
-    Kernel Build (Kconfig, Kbuild) (WIP)
+    Kernel Build (Kconfig, Kbuild)
   
 
     
@@ -4612,7 +4612,7 @@
   <span class="md-ellipsis">
     
   
-    Kernel Build (Kconfig, Kbuild) (WIP)
+    Kernel Build (Kconfig, Kbuild)
   
 
     
@@ -4638,10 +4638,221 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#luong-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Luồng build
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kconfig
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kconfig">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#symbol-va-quan-he-phu-thuoc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Symbol và quan hệ phụ thuộc
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#target-cau-hinh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Target cấu hình
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#defconfig-va-config-fragment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        defconfig và config fragment
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kbuild" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kbuild
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kbuild">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#khai-bao-object" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khai báo object
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tuy-chon-khi-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tùy chọn khi build
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cross-compile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cross compile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#san-pham-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sản phẩm build
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sản phẩm build">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chuoi-phien-ban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chuỗi phiên bản
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cai-at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cài đặt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#module-ngoai-cay-nguon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module ngoài cây nguồn
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Module ngoài cây nguồn">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#modules_prepare-va-modulesymvers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        modules_prepare và Module.symvers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ky-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ký module
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pham-vi-a-chay-thu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phạm vi đã chạy thử
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
         Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tài liệu tham khảo
       
     </span>
   </a>
@@ -15345,10 +15556,221 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#luong-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Luồng build
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kconfig
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kconfig">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#symbol-va-quan-he-phu-thuoc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Symbol và quan hệ phụ thuộc
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#target-cau-hinh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Target cấu hình
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#defconfig-va-config-fragment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        defconfig và config fragment
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kbuild" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kbuild
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kbuild">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#khai-bao-object" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khai báo object
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tuy-chon-khi-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tùy chọn khi build
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cross-compile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cross compile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#san-pham-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sản phẩm build
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sản phẩm build">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chuoi-phien-ban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chuỗi phiên bản
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cai-at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cài đặt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#module-ngoai-cay-nguon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module ngoài cây nguồn
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Module ngoài cây nguồn">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#modules_prepare-va-modulesymvers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        modules_prepare và Module.symvers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ky-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ký module
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pham-vi-a-chay-thu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phạm vi đã chạy thử
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
         Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tài liệu tham khảo
       
     </span>
   </a>
@@ -15401,17 +15823,304 @@
 
 
 <h1 id="kernel-build-kconfig-kbuild">Kernel Build (Kconfig, Kbuild)<a class="headerlink" href="#kernel-build-kconfig-kbuild" title="Permanent link">¶</a></h1>
-<p>Trang này trình bày cách cấu hình và build Linux kernel.</p>
-<div class="admonition todo">
-<p class="admonition-title">Trang chưa hoàn thành</p>
-<p>Các phần còn thiếu: hệ thống cấu hình Kconfig (<code>menuconfig</code>, <code>defconfig</code>, <code>savedefconfig</code>, config fragment), hệ thống build Kbuild (Makefile cấp cao, <code>obj-y</code>, <code>obj-m</code>), cross compile kernel với <code>ARCH</code> và <code>CROSS_COMPILE</code>, các sản phẩm build (<code>Image</code>, <code>vmlinux</code>, <code>System.map</code>, <code>.dtb</code>, <code>.ko</code>), build module ngoài cây nguồn (out-of-tree), <code>modules_install</code> và <code>depmod</code>, ký module (module signing).</p>
-</div>
+<p>Hệ thống build của Linux kernel gồm hai phần: <strong>Kconfig</strong> quản lý cấu hình, tức là quyết định tính năng nào được build, và <strong>Kbuild</strong> là tập Makefile biên dịch mã nguồn theo cấu hình đó. Trang này trình bày lần lượt luồng build, Kconfig, Kbuild, cross compile, các sản phẩm build, cài đặt, build module ngoài cây nguồn và ký module.</p>
+<h2 id="luong-build">Luồng build<a class="headerlink" href="#luong-build" title="Permanent link">¶</a></h2>
+<pre class="mermaid"><code>flowchart LR
+    A["Kconfig files"] --&gt; C[".config"]
+    B["defconfig and fragments"] --&gt; C
+    C --&gt; D["auto.conf and autoconf.h"]
+    D --&gt; E["Kbuild Makefiles"]
+    E --&gt; F["vmlinux and Image"]
+    E --&gt; G["modules (.ko)"]
+    E --&gt; H["device tree blobs (.dtb)"]</code></pre>
+<p>Mọi lệnh build đều chạy bằng <code>make</code> ở thư mục gốc của source kernel. <code>make help</code> liệt kê các target, gồm cả target riêng của kiến trúc đang chọn. Luồng tối thiểu khi build cho chính máy đang dùng:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>make<span class="w"> </span>defconfig<span class="w">        </span><span class="c1"># tạo .config mặc định</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>make<span class="w"> </span>-j<span class="s2">"</span><span class="k">$(</span>nproc<span class="k">)</span><span class="s2">"</span><span class="w">     </span><span class="c1"># build kernel, module và các target mặc định</span>
+</code></pre></div>
+<p>Tùy chọn <code>O=&lt;thư mục&gt;</code> đặt toàn bộ file sinh ra ngoài cây nguồn. Cách này cho phép giữ nhiều cấu hình song song từ một bản source. Khi đã dùng <code>O=</code>, mọi lệnh <code>make</code> tiếp theo phải truyền cùng giá trị, hoặc đặt biến môi trường <code>KBUILD_OUTPUT</code>.</p>
+<h2 id="kconfig">Kconfig<a class="headerlink" href="#kconfig" title="Permanent link">¶</a></h2>
+<h3 id="symbol-va-quan-he-phu-thuoc">Symbol và quan hệ phụ thuộc<a class="headerlink" href="#symbol-va-quan-he-phu-thuoc" title="Permanent link">¶</a></h3>
+<p>Mỗi tùy chọn là một <strong>symbol</strong>, khai báo trong các file <code>Kconfig</code> nằm cạnh mã nguồn. Ví dụ trong <code>drivers/i2c/Kconfig</code> (phần <code>help</code> được rút gọn):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">config</span><span class="w"> </span>I2C_CHARDEV
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="nb">tristate</span><span class="w"> </span><span class="s2">"I2C device interface"</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="k">help</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">      </span>Say<span class="w"> </span>Y<span class="w"> </span>here<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>i2c-*<span class="w"> </span>device<span class="w"> </span>files<span class="w"> </span>...
+</code></pre></div>
+<p>Trong <code>.config</code>, symbol này có tên <code>CONFIG_I2C_CHARDEV</code>. Symbol có các kiểu <code>bool</code>, <code>tristate</code>, <code>string</code>, <code>int</code> và <code>hex</code>. Kiểu <code>tristate</code> nhận ba giá trị: <code>y</code> (build vào kernel), <code>m</code> (build thành module) và <code>n</code> (không build).</p>
+<table>
+<thead>
+<tr>
+<th>Từ khóa</th>
+<th>Tác dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>depends on</code></td>
+<td>Symbol chỉ bật được khi biểu thức phụ thuộc thỏa mãn.</td>
+</tr>
+<tr>
+<td><code>select</code></td>
+<td>Bật symbol này thì ép symbol được chọn lên ít nhất cùng giá trị, <strong>không</strong> kiểm tra phụ thuộc của symbol đó.</td>
+</tr>
+<tr>
+<td><code>imply</code></td>
+<td>Giống <code>select</code> nhưng người cấu hình vẫn tắt được symbol được gợi ý.</td>
+</tr>
+<tr>
+<td><code>default</code></td>
+<td>Giá trị khi người cấu hình không chỉ định.</td>
+</tr>
+</tbody>
+</table>
+<p>Khi một dòng thêm vào <code>.config</code> bị mất sau lần cấu hình tiếp theo, nguyên nhân thường gặp là chưa thỏa <code>depends on</code>. Trong <code>menuconfig</code>, phím <code>/</code> tìm symbol và hiển thị phụ thuộc của nó.</p>
+<h3 id="target-cau-hinh">Target cấu hình<a class="headerlink" href="#target-cau-hinh" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Lệnh</th>
+<th>Tác dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>make defconfig</code></td>
+<td>Tạo <code>.config</code> từ cấu hình mặc định của kiến trúc.</td>
+</tr>
+<tr>
+<td><code>make &lt;tên&gt;_defconfig</code></td>
+<td>Dùng một cấu hình có sẵn trong <code>arch/&lt;arch&gt;/configs/</code>.</td>
+</tr>
+<tr>
+<td><code>make menuconfig</code>, <code>make nconfig</code></td>
+<td>Sửa cấu hình bằng giao diện dạng text.</td>
+</tr>
+<tr>
+<td><code>make oldconfig</code></td>
+<td>Cập nhật <code>.config</code> cũ cho source mới, hỏi từng symbol mới.</td>
+</tr>
+<tr>
+<td><code>make olddefconfig</code></td>
+<td>Cập nhật <code>.config</code> cũ, symbol mới nhận giá trị mặc định.</td>
+</tr>
+<tr>
+<td><code>make listnewconfig</code></td>
+<td>Liệt kê các symbol mới so với <code>.config</code> hiện có.</td>
+</tr>
+<tr>
+<td><code>make savedefconfig</code></td>
+<td>Ghi cấu hình tối giản ra file <code>defconfig</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Biến môi trường <code>KCONFIG_CONFIG</code> đổi tên file cấu hình, mặc định là <code>.config</code>.</p>
+<h3 id="defconfig-va-config-fragment">defconfig và config fragment<a class="headerlink" href="#defconfig-va-config-fragment" title="Permanent link">¶</a></h3>
+<p><code>.config</code> liệt kê gần như toàn bộ symbol nên dài và khó review. <code>savedefconfig</code> chỉ giữ các giá trị khác mặc định: với <code>defconfig</code> của arm64 trên kernel 6.8.12, <code>.config</code> dài khoảng 10.900 dòng, còn file <code>defconfig</code> sinh ra khoảng 1.600 dòng. File này phù hợp để đưa vào hệ thống quản lý phiên bản của dự án.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>make<span class="w"> </span>savedefconfig
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>cp<span class="w"> </span>defconfig<span class="w"> </span>arch/arm64/configs/myboard_defconfig
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>make<span class="w"> </span>myboard_defconfig
+</code></pre></div>
+<p><strong>Config fragment</strong> là file chỉ chứa một số dòng <code>CONFIG_...</code>, dùng để chồng một thay đổi lên cấu hình nền. Script <code>scripts/kconfig/merge_config.sh</code> trộn các fragment:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>cat<span class="w"> </span>&gt;<span class="w"> </span>debug.config<span class="w"> </span><span class="s">&lt;&lt;'END'</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="s">CONFIG_I2C_CHARDEV=y</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="s">END</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>./scripts/kconfig/merge_config.sh<span class="w"> </span>-m<span class="w"> </span>.config<span class="w"> </span>debug.config<span class="w">   </span><span class="c1"># -m: chỉ trộn</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>make<span class="w"> </span>olddefconfig<span class="w">                                           </span><span class="c1"># giải quyết phụ thuộc</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>grep<span class="w"> </span>I2C_CHARDEV<span class="w"> </span>.config<span class="w">                                    </span><span class="c1"># kiểm tra lại</span>
+</code></pre></div>
+<p>Bước kiểm tra cuối là cần thiết: <code>olddefconfig</code> loại bỏ những giá trị không thỏa phụ thuộc.</p>
+<h2 id="kbuild">Kbuild<a class="headerlink" href="#kbuild" title="Permanent link">¶</a></h2>
+<h3 id="khai-bao-object">Khai báo object<a class="headerlink" href="#khai-bao-object" title="Permanent link">¶</a></h3>
+<p>Makefile ở mỗi thư mục không viết rule biên dịch mà chỉ liệt kê object. Kbuild đọc <code>.config</code> rồi quyết định cách build.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nv">obj-y</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span>core.o<span class="w">                      </span><span class="c1"># luôn build vào kernel</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nv">obj-m</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span>example.o<span class="w">                   </span><span class="c1"># luôn build thành module</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nv">obj-$(CONFIG_I2C_CHARDEV)</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span>i2c-dev.o<span class="w">   </span><span class="c1"># theo cấu hình: y, m hoặc bỏ qua</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nv">obj-$(CONFIG_EXT2_FS)</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span>ext2/<span class="w">       </span><span class="c1"># đi vào thư mục con</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="c"># module ghép từ nhiều file nguồn</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="nv">obj-m</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span>foo.o
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="nv">foo-y</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span>foo_main.o<span class="w"> </span>foo_hw.o
+</code></pre></div>
+<p>Các object trong <code>obj-y</code> được gom vào <code>built-in.a</code> của từng thư mục, sau đó link thành <code>vmlinux</code>. Thứ tự liệt kê trong <code>obj-y</code> có ý nghĩa vì nó quyết định thứ tự gọi các initcall cùng level. Với module ghép, tên danh sách là <code>&lt;tên module&gt;-y</code> (dạng cũ <code>&lt;tên module&gt;-objs</code> vẫn thường gặp).</p>
+<p>Trong mã C, giá trị cấu hình xuất hiện dưới dạng macro: <code>CONFIG_FOO=y</code> thành <code>#define CONFIG_FOO 1</code>, còn <code>CONFIG_FOO=m</code> thành <code>#define CONFIG_FOO_MODULE 1</code>. Macro <code>IS_ENABLED(CONFIG_FOO)</code> đúng trong cả hai trường hợp.</p>
+<h3 id="tuy-chon-khi-build">Tùy chọn khi build<a class="headerlink" href="#tuy-chon-khi-build" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Lệnh</th>
+<th>Tác dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>make V=1</code></td>
+<td>In đầy đủ lệnh biên dịch.</td>
+</tr>
+<tr>
+<td><code>make W=1</code></td>
+<td>Bật thêm cảnh báo của compiler.</td>
+</tr>
+<tr>
+<td><code>make drivers/i2c/</code></td>
+<td>Chỉ build một thư mục.</td>
+</tr>
+<tr>
+<td><code>make compile_commands.json</code></td>
+<td>Sinh compilation database cho công cụ phân tích mã nguồn.</td>
+</tr>
+<tr>
+<td><code>make clean</code></td>
+<td>Xóa phần lớn file sinh ra, giữ <code>.config</code> và đủ thành phần để build module ngoài.</td>
+</tr>
+<tr>
+<td><code>make mrproper</code></td>
+<td>Xóa toàn bộ file sinh ra, gồm cả <code>.config</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cross-compile">Cross compile<a class="headerlink" href="#cross-compile" title="Permanent link">¶</a></h2>
+<p>Hai biến quyết định việc cross compile: <code>ARCH</code> chọn kiến trúc đích (tên thư mục trong <code>arch/</code>), <code>CROSS_COMPILE</code> là tiền tố của toolchain. Ví dụ build cho arm64 trên máy x86:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ARCH</span><span class="o">=</span>arm64
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">CROSS_COMPILE</span><span class="o">=</span>aarch64-linux-gnu-
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>make<span class="w"> </span><span class="nv">O</span><span class="o">=</span>build<span class="w"> </span>defconfig
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>make<span class="w"> </span><span class="nv">O</span><span class="o">=</span>build<span class="w"> </span>-j<span class="s2">"</span><span class="k">$(</span>nproc<span class="k">)</span><span class="s2">"</span><span class="w"> </span>Image<span class="w"> </span>dtbs<span class="w"> </span>modules
+</code></pre></div>
+<p>Hai biến này không được lưu trong <code>.config</code>, nên mọi lệnh <code>make</code> (kể cả <code>menuconfig</code>) phải nhận cùng giá trị, qua biến môi trường như trên hoặc trên dòng lệnh. Nếu thiếu <code>ARCH</code>, kernel cấu hình theo kiến trúc của máy build.</p>
+<p>Ngoài GCC, kernel build được bằng Clang/LLVM với <code>LLVM=1</code>, ví dụ <code>make LLVM=1 ARCH=arm64</code>. Một binary Clang hỗ trợ nhiều kiến trúc đích nên trường hợp này thường không cần <code>CROSS_COMPILE</code>.</p>
+<h2 id="san-pham-build">Sản phẩm build<a class="headerlink" href="#san-pham-build" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Vị trí (arm64)</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vmlinux</code></td>
+<td>gốc thư mục build</td>
+<td>Kernel ở định dạng ELF, dùng cho debug và phân tích symbol.</td>
+</tr>
+<tr>
+<td><code>System.map</code></td>
+<td>gốc thư mục build</td>
+<td>Bảng địa chỉ symbol của <code>vmlinux</code>.</td>
+</tr>
+<tr>
+<td><code>Module.symvers</code></td>
+<td>gốc thư mục build</td>
+<td>Danh sách symbol được export, dùng khi build module.</td>
+</tr>
+<tr>
+<td><code>Image</code>, <code>Image.gz</code></td>
+<td><code>arch/arm64/boot/</code></td>
+<td>Image nhị phân để bootloader nạp, bản thường và bản nén.</td>
+</tr>
+<tr>
+<td><code>*.dtb</code></td>
+<td><code>arch/arm64/boot/dts/&lt;vendor&gt;/</code></td>
+<td>Device tree blob của các board được bật trong cấu hình.</td>
+</tr>
+<tr>
+<td><code>*.ko</code></td>
+<td>cạnh file nguồn tương ứng</td>
+<td>Loadable module.</td>
+</tr>
+</tbody>
+</table>
+<p>Tên file image phụ thuộc kiến trúc, ví dụ <code>arch/x86/boot/bzImage</code> trên x86. Trên arm64, <code>make</code> không kèm target build <code>Image.gz</code>, DTB và module.</p>
+<h3 id="chuoi-phien-ban">Chuỗi phiên bản<a class="headerlink" href="#chuoi-phien-ban" title="Permanent link">¶</a></h3>
+<p><code>make -s kernelrelease</code> in ra chuỗi phiên bản, cũng là tên thư mục <code>/lib/modules/&lt;version&gt;/</code> và là giá trị <code>uname -r</code>. Có thể thêm hậu tố bằng <code>CONFIG_LOCALVERSION</code> hoặc biến <code>LOCALVERSION</code>. Khi source nằm trong git và đã khác với tag phiên bản, kernel tự gắn thêm hậu tố (<code>+</code> hoặc thông tin commit nếu bật <code>CONFIG_LOCALVERSION_AUTO</code>).</p>
+<p>Mỗi module ghi chuỗi <strong>vermagic</strong>, gồm phiên bản và một số đặc điểm cấu hình. Kernel từ chối module có vermagic không khớp. Vì vậy module phải được build với đúng cây build của kernel sẽ nạp nó.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="gp">$ </span>modinfo<span class="w"> </span>-F<span class="w"> </span>vermagic<span class="w"> </span>hello.ko
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="go">6.8.12 SMP mod_unload aarch64</span>
+</code></pre></div>
+<h2 id="cai-at">Cài đặt<a class="headerlink" href="#cai-at" title="Permanent link">¶</a></h2>
+<p>Trên máy build cho target khác, các biến <code>INSTALL_*</code> chuyển đích cài đặt vào một thư mục tạm hoặc rootfs của target:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>make<span class="w"> </span><span class="nv">O</span><span class="o">=</span>build<span class="w"> </span><span class="nv">INSTALL_MOD_PATH</span><span class="o">=</span>/path/to/rootfs<span class="w"> </span>modules_install
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>make<span class="w"> </span><span class="nv">O</span><span class="o">=</span>build<span class="w"> </span><span class="nv">INSTALL_PATH</span><span class="o">=</span>/path/to/boot<span class="w"> </span>install<span class="w"> </span>dtbs_install
+</code></pre></div>
+<p><code>modules_install</code> chép module vào <code>&lt;INSTALL_MOD_PATH&gt;/lib/modules/&lt;version&gt;/kernel/</code> rồi chạy <code>depmod</code> để sinh <code>modules.dep</code> và các file chỉ mục mà <code>modprobe</code> sử dụng. Thêm <code>INSTALL_MOD_STRIP=1</code> để loại bỏ thông tin debug khỏi module khi cài.</p>
+<p>Nếu module được chép thủ công vào rootfs, cần chạy lại <code>depmod</code>, hoặc trên target (<code>depmod -a</code>), hoặc trên host:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>depmod<span class="w"> </span>-b<span class="w"> </span>/path/to/rootfs<span class="w"> </span>&lt;version&gt;
+</code></pre></div>
+<p><code>make install</code> gọi <code>installkernel</code> nếu hệ thống có script này; nếu không, script của kiến trúc chép kernel image và <code>System.map</code> vào <code>INSTALL_PATH</code>. Trên board nhúng, việc đưa image và DTB vào đúng phân vùng còn tùy cách boot, xem <a href="../../kernel_boot/">Linux Kernel Boot Process</a>.</p>
+<h2 id="module-ngoai-cay-nguon">Module ngoài cây nguồn<a class="headerlink" href="#module-ngoai-cay-nguon" title="Permanent link">¶</a></h2>
+<p>Module out-of-tree nằm ở thư mục riêng và mượn Kbuild của một kernel đã được cấu hình và build. Ví dụ thư mục chứa <code>hello.c</code> (mã nguồn xem ở trang <a href="../../../lnx_ldd/kernel_module/">Kernel Module</a>) cùng file <code>Kbuild</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nv">obj-m</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span>hello.o
+</code></pre></div>
+<p>Kbuild tìm file <code>Kbuild</code> trước, sau đó mới tới <code>Makefile</code>. Lệnh build và cài đặt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ARCH</span><span class="o">=</span>arm64<span class="w"> </span><span class="nv">CROSS_COMPILE</span><span class="o">=</span>aarch64-linux-gnu-
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nv">KDIR</span><span class="o">=</span>/path/to/kernel/build
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>make<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$KDIR</span><span class="s2">"</span><span class="w"> </span><span class="nv">M</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">"</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>make<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$KDIR</span><span class="s2">"</span><span class="w"> </span><span class="nv">M</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">"</span><span class="w"> </span><span class="nv">INSTALL_MOD_PATH</span><span class="o">=</span>/path/to/rootfs<span class="w"> </span>modules_install
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>make<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$KDIR</span><span class="s2">"</span><span class="w"> </span><span class="nv">M</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">"</span><span class="w"> </span>clean
+</code></pre></div>
+<p>Module ngoài được cài vào <code>lib/modules/&lt;version&gt;/updates/</code> theo mặc định; biến <code>INSTALL_MOD_DIR</code> đổi tên thư mục này. Khi build cho chính máy đang chạy, <code>KDIR</code> là <code>/lib/modules/$(uname -r)/build</code> và cần cài gói kernel headers tương ứng.</p>
+<p>Hai điểm khác biệt trên kernel mới hơn: từ 6.13 có thể dùng <code>-f $KDIR/Makefile</code> thay cho <code>-C</code>, và tài liệu hiện hành có thêm biến <code>MO=&lt;thư mục&gt;</code> để tách file sinh ra khỏi mã nguồn module.</p>
+<h3 id="modules_prepare-va-modulesymvers">modules_prepare và Module.symvers<a class="headerlink" href="#modules_prepare-va-modulesymvers" title="Permanent link">¶</a></h3>
+<p><code>make modules_prepare</code> chuẩn bị một cây kernel đủ để biên dịch module mà không cần build toàn bộ. Tuy nhiên target này không sinh <code>Module.symvers</code>. Khi thiếu file đó, bước <code>modpost</code> không biết symbol nào được kernel export và báo lỗi, ví dụ:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>ERROR: modpost: "_printk" [.../hello.ko] undefined!
+</code></pre></div>
+<p>Vì vậy cần build đầy đủ kernel và module một lần, hoặc dùng gói headers của đúng bản kernel đó. Nếu bật <code>CONFIG_MODVERSIONS</code>, <code>Module.symvers</code> còn chứa CRC của từng symbol để kiểm tra tương thích khi nạp.</p>
+<p>Khi một module ngoài dùng symbol của module ngoài khác, nên build cả hai từ một file <code>Kbuild</code> chung (<code>obj-m := foo/ bar/</code>). Nếu không làm được, truyền <code>Module.symvers</code> của module cung cấp qua biến <code>KBUILD_EXTRA_SYMBOLS</code>.</p>
+<h2 id="ky-module">Ký module<a class="headerlink" href="#ky-module" title="Permanent link">¶</a></h2>
+<p>Kernel có thể kiểm tra chữ ký của module khi nạp.</p>
+<table>
+<thead>
+<tr>
+<th>Tùy chọn</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CONFIG_MODULE_SIG</code></td>
+<td>Bật kiểm tra chữ ký.</td>
+</tr>
+<tr>
+<td><code>CONFIG_MODULE_SIG_FORCE</code></td>
+<td>Chỉ nạp module có chữ ký hợp lệ. Khi tắt, module không ký vẫn nạp được nhưng kernel bị đánh dấu <em>tainted</em>.</td>
+</tr>
+<tr>
+<td><code>CONFIG_MODULE_SIG_ALL</code></td>
+<td>Tự ký module trong bước <code>modules_install</code>.</td>
+</tr>
+<tr>
+<td><code>CONFIG_MODULE_SIG_KEY</code></td>
+<td>File PEM chứa private key và certificate, mặc định <code>certs/signing_key.pem</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Tham số <code>module.sig_enforce=1</code> trên <a href="../../kernel_cmdline/">kernel command line</a> có tác dụng như <code>CONFIG_MODULE_SIG_FORCE</code>. Nếu giữ giá trị mặc định của <code>CONFIG_MODULE_SIG_KEY</code> và file chưa tồn tại, quá trình build tự sinh một cặp khóa. Với sản phẩm thực tế, nên chủ động cung cấp khóa và giữ private key ngoài cây nguồn.</p>
+<p>Module build riêng có thể ký thủ công bằng <code>scripts/sign-file</code>, với bốn tham số: thuật toán hash, private key, certificate và file module.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="s2">"</span><span class="nv">$KDIR</span><span class="s2">"</span>/scripts/sign-file<span class="w"> </span>sha512<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="s2">"</span><span class="nv">$KDIR</span><span class="s2">"</span>/certs/signing_key.pem<span class="w"> </span><span class="s2">"</span><span class="nv">$KDIR</span><span class="s2">"</span>/certs/signing_key.x509<span class="w"> </span>hello.ko
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>modinfo<span class="w"> </span>-F<span class="w"> </span>signer<span class="w"> </span>hello.ko
+</code></pre></div>
+<p>Hash dùng để ký nên khớp với lựa chọn <code>CONFIG_MODULE_SIG_SHA*</code> của kernel. Chữ ký được nối vào cuối file <code>.ko</code>, do đó <strong>không được strip module sau khi ký</strong>. Certificate tương ứng phải nằm trong keyring mà kernel tin cậy, nếu không chữ ký không được chấp nhận. Chuỗi tin cậy bắt đầu từ firmware được trình bày ở trang <a href="../../../embedded_security/secure_boot/uefi-secure-boot-mokutil/">UEFI Secure Boot và mokutil</a> (Security).</p>
+<h2 id="pham-vi-a-chay-thu">Phạm vi đã chạy thử<a class="headerlink" href="#pham-vi-a-chay-thu" title="Permanent link">¶</a></h2>
+<p>Các lệnh <code>defconfig</code>, <code>savedefconfig</code>, <code>merge_config.sh</code>, <code>olddefconfig</code>, <code>listnewconfig</code>, cross compile arm64, <code>install</code>, <code>dtbs_install</code>, <code>modules_install</code>, build module ngoài, <code>depmod</code> và <code>sign-file</code> đã được chạy thử với source <code>linux-source-6.8.0</code> của Ubuntu 24.04 (phiên bản gốc 6.8.12). Cấu hình build là bản tối giản từ <code>tinyconfig</code>, và module chưa được nạp trên target.</p>
 <h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../../../lnx_ldd/kernel_module/">Kernel Module</a>: vòng đời và cách nạp module.</li>
 <li><a href="../../../programming/C/toolchain/cross-compile/">Cross compile</a> (Programming): toolchain và cross compile nói chung.</li>
 <li><a href="../../../lnx_es/makefile/makefile/">Makefile</a> (Programming): cú pháp Make.</li>
 <li><a href="../../../lnx_es/tool_chain/yocto/yocto/">Yocto</a>, <a href="../../../lnx_es/tool_chain/buildroot/buildroot/">Buildroot</a> (Embedded): build kernel trong một build system hoàn chỉnh.</li>
+</ul>
+<h2 id="tai-lieu-tham-khao">Tài liệu tham khảo<a class="headerlink" href="#tai-lieu-tham-khao" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="https://docs.kernel.org/kbuild/kconfig.html">Configuration targets and editors</a></li>
+<li><a href="https://docs.kernel.org/kbuild/kconfig-language.html">Kconfig Language</a></li>
+<li><a href="https://docs.kernel.org/kbuild/makefiles.html">Linux Kernel Makefiles</a></li>
+<li><a href="https://docs.kernel.org/kbuild/modules.html">Building External Modules</a></li>
+<li><a href="https://docs.kernel.org/kbuild/llvm.html">Building Linux with Clang/LLVM</a></li>
+<li><a href="https://docs.kernel.org/admin-guide/module-signing.html">Kernel module signing facility</a></li>
+<li>Source Linux 6.8: <code>scripts/kconfig/Makefile</code>, <code>scripts/setlocalversion</code>, <code>arch/arm64/Makefile</code>.</li>
 </ul>
 
 
@@ -15435,7 +16144,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 17, 2026 07:01:44 UTC">November 17, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 03:56:22 UTC">December 10, 2026</span>
   </span>
 
     
