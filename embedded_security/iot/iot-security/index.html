@@ -26,7 +26,7 @@
     
     
       
-        <title>IoT Security (WIP) - Vu Tang's Docs</title>
+        <title>IoT Security - Vu Tang's Docs</title>
       
     
     
@@ -72,7 +72,7 @@
     
   
 <meta property="og:type" content="website">
-<meta property="og:title" content="IoT Security (WIP) - Vu Tang's Docs">
+<meta property="og:title" content="IoT Security - Vu Tang's Docs">
 <meta property="og:description" content="Technical notes on embedded Linux, kernel drivers, FPGA and programming.">
 <meta property="og:image" content="https://note.vutang.dev/assets/images/social/embedded_security/iot/iot-security.png">
 <meta property="og:image:type" content="image/png">
@@ -80,7 +80,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://note.vutang.dev/embedded_security/iot/iot-security/">
 <meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:title" content="IoT Security (WIP) - Vu Tang's Docs">
+<meta property="twitter:title" content="IoT Security - Vu Tang's Docs">
 <meta property="twitter:description" content="Technical notes on embedded Linux, kernel drivers, FPGA and programming.">
 <meta property="twitter:image" content="https://note.vutang.dev/assets/images/social/embedded_security/iot/iot-security.png">
 <link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
@@ -145,7 +145,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              IoT Security (WIP)
+              IoT Security
             
           </span>
         </div>
@@ -11122,7 +11122,7 @@
   <span class="md-ellipsis">
     
   
-    IoT Security (WIP)
+    IoT Security
   
 
     
@@ -11140,7 +11140,7 @@
   <span class="md-ellipsis">
     
   
-    IoT Security (WIP)
+    IoT Security
   
 
     
@@ -11166,10 +11166,193 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#moi-e-doa-ac-thu-cua-iot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mối đe dọa đặc thù của IoT
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mối đe dọa đặc thù của IoT">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#botnet-tu-mat-khau-mac-inh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Botnet từ mật khẩu mặc định
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tan-cong-vat-ly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tấn công vật lý
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chuoi-cung-ung-va-thanh-phan-ben-thu-ba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chuỗi cung ứng và thành phần bên thứ ba
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#yeu-cau-ky-thuat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Yêu cầu kỹ thuật
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Yêu cầu kỹ thuật">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#danh-tinh-va-thong-tin-xac-thuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Danh tính và thông tin xác thực
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ma-hoa-kenh-truyen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mã hóa kênh truyền
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chuoi-khoi-ong-tin-cay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chuỗi khởi động tin cậy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cap-nhat-bao-mat-co-chu-ky" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cập nhật bảo mật có chữ ký
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#giam-be-mat-tan-cong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Giảm bề mặt tấn công
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quan-ly-lo-hong-trong-vong-oi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quản lý lỗ hổng trong vòng đời
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quản lý lỗ hổng trong vòng đời">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sbom-va-theo-doi-cve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SBOM và theo dõi CVE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chinh-sach-cong-bo-lo-hong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chính sách công bố lỗ hổng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thoi-gian-ho-tro-va-ket-thuc-vong-oi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thời gian hỗ trợ và kết thúc vòng đời
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
         Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tài liệu tham khảo
       
     </span>
   </a>
@@ -15339,10 +15522,193 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#moi-e-doa-ac-thu-cua-iot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mối đe dọa đặc thù của IoT
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mối đe dọa đặc thù của IoT">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#botnet-tu-mat-khau-mac-inh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Botnet từ mật khẩu mặc định
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tan-cong-vat-ly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tấn công vật lý
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chuoi-cung-ung-va-thanh-phan-ben-thu-ba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chuỗi cung ứng và thành phần bên thứ ba
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#yeu-cau-ky-thuat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Yêu cầu kỹ thuật
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Yêu cầu kỹ thuật">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#danh-tinh-va-thong-tin-xac-thuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Danh tính và thông tin xác thực
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ma-hoa-kenh-truyen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mã hóa kênh truyền
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chuoi-khoi-ong-tin-cay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chuỗi khởi động tin cậy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cap-nhat-bao-mat-co-chu-ky" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cập nhật bảo mật có chữ ký
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#giam-be-mat-tan-cong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Giảm bề mặt tấn công
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quan-ly-lo-hong-trong-vong-oi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quản lý lỗ hổng trong vòng đời
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quản lý lỗ hổng trong vòng đời">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sbom-va-theo-doi-cve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SBOM và theo dõi CVE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chinh-sach-cong-bo-lo-hong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chính sách công bố lỗ hổng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thoi-gian-ho-tro-va-ket-thuc-vong-oi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thời gian hỗ trợ và kết thúc vòng đời
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
         Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tài liệu tham khảo
       
     </span>
   </a>
@@ -15388,38 +15754,251 @@
 
 
 <h1 id="iot-security">IoT Security<a class="headerlink" href="#iot-security" title="Permanent link">¶</a></h1>
-<p>Thiết bị IoT là mục tiêu dễ bị tấn công: số lượng lớn, nằm ngoài tầm kiểm soát vật lý, thường dùng lâu năm. Trang này gom các yêu cầu bảo mật kỹ thuật riêng cho thiết bị IoT. Các quy định và tiêu chuẩn mà sản phẩm phải tuân thủ (ETSI EN 303 645, EU RED, EU CRA, UK PSTI) nằm ở trang <a href="../../compliance/iot/">Chứng nhận bảo mật cho thiết bị IoT tiêu dùng</a>. Phần kỹ thuật IoT xem <a href="../../../lnx_es/iot/">IoT cho Linux nhúng</a>.</p>
-<div class="admonition todo">
-<p class="admonition-title">Trang chưa hoàn thành</p>
-<p>Các phần còn thiếu, theo thứ tự dự kiến:</p>
+<p>Thiết bị IoT là mục tiêu tấn công thuận lợi: được triển khai với số lượng lớn, nằm ngoài tầm kiểm soát vật lý của nhà sản xuất, ít được cập nhật và thường hoạt động nhiều năm. Trang này trình bày các yêu cầu bảo mật kỹ thuật cho thiết bị IoT theo thứ tự: các mối đe dọa đặc thù của IoT, các biện pháp kỹ thuật tương ứng, và việc quản lý lỗ hổng trong suốt vòng đời sản phẩm. Các quy định và tiêu chuẩn mà sản phẩm phải tuân thủ (ETSI EN 303 645, EU RED, EU CRA, UK PSTI) nằm ở trang <a href="../../compliance/iot/">Chứng nhận bảo mật cho thiết bị IoT tiêu dùng</a>. Phần kỹ thuật IoT trên Linux xem <a href="../../../lnx_es/iot/">IoT cho Linux nhúng</a>.</p>
+<h2 id="moi-e-doa-ac-thu-cua-iot">Mối đe dọa đặc thù của IoT<a class="headerlink" href="#moi-e-doa-ac-thu-cua-iot" title="Permanent link">¶</a></h2>
+<p>Mô hình mối đe dọa chung cho thiết bị nhúng gồm ba nhóm: tấn công từ xa qua mạng, tấn công cục bộ qua phần mềm và tấn công vật lý (xem <a href="../../#mo-hinh-moi-e-doa">Mô hình mối đe dọa</a>). Với IoT, ba nhóm này có thêm các đặc điểm làm rủi ro tăng lên:</p>
 <ul>
-<li><strong>Mối đe dọa đặc thù của IoT</strong><ul>
-<li>Botnet từ mật khẩu mặc định (Mirai)</li>
-<li>Tấn công vật lý: UART, JTAG, đọc flash</li>
-<li>Chuỗi cung ứng và thành phần bên thứ ba</li>
-<li>Liên hệ <a href="../../">mô hình mối đe dọa</a></li>
+<li><strong>Số lượng lớn và đồng nhất</strong>: hàng nghìn tới hàng triệu thiết bị chạy cùng một firmware. Một lỗ hổng hoặc một mật khẩu bị lộ áp dụng được cho toàn bộ dòng sản phẩm, và kẻ tấn công có thể tự động hóa việc khai thác.</li>
+<li><strong>Kẻ tấn công có thể sở hữu thiết bị</strong>: thiết bị được bán lẻ, nên kẻ tấn công mua một chiếc về để phân tích phần cứng và firmware không giới hạn thời gian.</li>
+<li><strong>Tài nguyên hạn chế</strong>: MCU ít RAM, chạy pin, thường không có MMU, nên không chạy được các cơ chế bảo vệ của hệ điều hành đầy đủ và phải chọn giao thức mật mã nhẹ.</li>
+<li><strong>Vòng đời dài, ít được quản lý</strong>: người dùng hiếm khi đăng nhập vào thiết bị để cập nhật, và thiết bị tiếp tục hoạt động sau khi nhà sản xuất ngừng hỗ trợ.</li>
 </ul>
-</li>
-<li><strong>Yêu cầu kỹ thuật</strong><ul>
-<li>Không dùng mật khẩu mặc định chung, danh tính riêng cho từng thiết bị, xem <a href="../../../lnx_es/iot/device_mgmt/provisioning/">Provisioning &amp; Device Identity</a></li>
-<li>Mã hóa kênh truyền: <a href="../../tls/tls/">TLS</a>, DTLS</li>
-<li>Chuỗi khởi động tin cậy: <a href="../../secure_boot/secure-boot-trustzone/">Secure boot và TrustZone</a></li>
-<li>Cập nhật bảo mật được ký: <a href="../../../lnx_es/iot/device_mgmt/ota/">OTA Update</a></li>
-<li>Giảm bề mặt tấn công: tắt cổng debug, dịch vụ không cần thiết</li>
+<p>Hình dưới tóm tắt bốn bề mặt tấn công chính, mối đe dọa thường gặp trên mỗi bề mặt và biện pháp tương ứng. Các mục tiếp theo trình bày từng nhóm.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/iot-security-threats-controls.svg" data-desc-position="bottom"><img alt="Four attack surfaces of an IoT device (network services, credentials and keys, hardware and boot, software supply chain) with the typical threat and control for each" src="../img/iot-security-threats-controls.svg"></a></p>
+</figure>
+<h3 id="botnet-tu-mat-khau-mac-inh">Botnet từ mật khẩu mặc định<a class="headerlink" href="#botnet-tu-mat-khau-mac-inh" title="Permanent link">¶</a></h3>
+<p>Mirai là ví dụ điển hình về tấn công hàng loạt vào thiết bị IoT. Theo phân tích của Antonakakis và cộng sự (USENIX Security 2017), Mirai quét Internet tìm thiết bị mở cổng Telnet TCP 23 và 2323, rồi thử đăng nhập bằng 10 cặp tên đăng nhập và mật khẩu chọn ngẫu nhiên từ danh sách 62 cặp thông tin đăng nhập mặc định. Thiết bị bị nhiễm chủ yếu là camera IP, đầu ghi hình (DVR) và router gia đình. Botnet đạt đỉnh khoảng 600.000 thiết bị vào cuối tháng 11/2016.</p>
+<p>Các thiết bị này được dùng cho tấn công từ chối dịch vụ phân tán (DDoS). Cuộc tấn công vào trang Krebs on Security ngày 21/09/2016 vượt 600 Gbps, và nhà cung cấp DNS Dyn bị tấn công ngày 21/10/2016. Mã nguồn Mirai được công bố ngày 30/09/2016, sau đó xuất hiện nhiều biến thể, trong đó có biến thể khai thác thêm lỗ hổng thực thi mã từ xa qua cổng TCP 7547 (giao thức quản lý từ xa CWMP).</p>
+<p>Mirai không khai thác lỗ hổng phần mềm phức tạp nào ở phiên bản đầu. Nguyên nhân gốc là hai lỗi cấu hình: dịch vụ Telnet mở ra Internet và mật khẩu mặc định giống nhau trên nhiều thiết bị. Mirai xóa file thực thi sau khi chạy nên không tồn tại qua lần khởi động lại, nhưng thiết bị khởi động lại vẫn mở cổng và dùng mật khẩu cũ nên có thể bị nhiễm lại. Vì vậy yêu cầu "không dùng mật khẩu mặc định chung" đứng đầu trong ETSI EN 303 645 và là một trong ba yêu cầu của UK PSTI.</p>
+<h3 id="tan-cong-vat-ly">Tấn công vật lý<a class="headerlink" href="#tan-cong-vat-ly" title="Permanent link">¶</a></h3>
+<p>Kẻ tấn công có thiết bị trong tay thường đi theo các bước sau:</p>
+<ol>
+<li>Mở vỏ, tìm các điểm test trên PCB: cổng UART (thường là console của bootloader hoặc Linux), JTAG hoặc SWD (debug CPU), chip flash SPI NOR hoặc eMMC.</li>
+<li>Kết nối UART để đọc log khởi động. Nhiều thiết bị cho phép dừng U-Boot và sửa <code>bootargs</code>, hoặc mở thẳng shell root không cần mật khẩu.</li>
+<li>Đọc toàn bộ nội dung flash, qua JTAG hoặc bằng cách kẹp trực tiếp vào chip flash, để lấy firmware.</li>
+<li>Phân tích firmware để tìm mật khẩu cố định, private key, chứng chỉ, endpoint của cloud và lỗ hổng trong các dịch vụ mạng.</li>
+<li>Sửa firmware và nạp lại vào thiết bị nếu thiết bị không kiểm tra chữ ký khi khởi động.</li>
+</ol>
+<p>Một thiết bị bị khai thác vật lý chỉ là sự cố đơn lẻ nếu mỗi thiết bị có thông tin bí mật riêng. Rủi ro lớn nằm ở bước 4: nếu khóa hoặc mật khẩu lấy được dùng chung cho cả dòng sản phẩm, tấn công vật lý vào một thiết bị trở thành tấn công từ xa vào mọi thiết bị. Phương pháp kiểm thử lớp phần cứng và firmware (OWASP FSTM, ISVS) được liệt kê ở trang <a href="../../testing/#cac-lop-cua-thiet-bi-can-kiem-thu">Kiểm thử bảo mật</a>.</p>
+<h3 id="chuoi-cung-ung-va-thanh-phan-ben-thu-ba">Chuỗi cung ứng và thành phần bên thứ ba<a class="headerlink" href="#chuoi-cung-ung-va-thanh-phan-ben-thu-ba" title="Permanent link">¶</a></h3>
+<p>Firmware của một thiết bị IoT thường gồm phần lớn là mã của bên thứ ba: SDK của hãng chip, TCP/IP stack, thư viện mật mã, BSP do nhà cung cấp module cung cấp, các gói mã nguồn mở trong rootfs. Nhà sản xuất thiết bị chịu trách nhiệm về lỗ hổng trong các thành phần này dù không viết ra chúng.</p>
+<p>Ripple20 minh họa rủi ro này. Ngày 16/06/2020, nhóm nghiên cứu JSOF công bố 19 lỗ hổng (CVE-2020-11896 tới CVE-2020-11914) trong TCP/IP stack của Treck, một thư viện dành cho thiết bị nhúng, trong đó CVE-2020-11896 có điểm CVSS 10. Thiết bị bị ảnh hưởng gồm máy bơm truyền dịch, UPS, máy in và thiết bị mạng của nhiều hãng. Việc vá gặp hai khó khăn: Treck chỉ cung cấp bộ phát triển cho nhà sản xuất, nên thiết bị chỉ được vá khi từng nhà sản xuất tự phát hành firmware mới; và nhiều nhà sản xuất không biết sản phẩm của mình dùng Treck, vì thư viện được tích hợp qua một module hoặc nhà cung cấp trung gian.</p>
+<p>Bài học từ Ripple20 dẫn tới hai yêu cầu: nhà sản xuất phải biết chính xác firmware chứa những thành phần nào (SBOM), và phải có kênh cập nhật để phát hành bản vá khi thành phần bên thứ ba có lỗ hổng. Hai yêu cầu này được trình bày ở mục <a href="#quan-ly-lo-hong-trong-vong-oi">Quản lý lỗ hổng trong vòng đời</a>.</p>
+<h2 id="yeu-cau-ky-thuat">Yêu cầu kỹ thuật<a class="headerlink" href="#yeu-cau-ky-thuat" title="Permanent link">¶</a></h2>
+<p>Mỗi biện pháp dưới đây ứng với một nhóm điều khoản của ETSI EN 303 645 (bảng đầy đủ ở trang <a href="../../compliance/iot/#etsi-en-303-645">Chứng nhận bảo mật cho thiết bị IoT tiêu dùng</a>). Các biện pháp bổ sung cho nhau: kênh truyền được mã hóa không có giá trị nếu private key nằm trong flash không được bảo vệ, và secure boot không có giá trị nếu cổng JTAG vẫn mở.</p>
+<table>
+<thead>
+<tr>
+<th>Biện pháp</th>
+<th>Mối đe dọa chính</th>
+<th>Điều khoản ETSI EN 303 645</th>
+<th>Trang chi tiết</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Danh tính và thông tin xác thực riêng cho từng thiết bị</td>
+<td>Botnet, lộ khóa dùng chung</td>
+<td>5.1, 5.4</td>
+<td><a href="../../../lnx_es/iot/device_mgmt/provisioning/">Provisioning &amp; Device Identity</a></td>
+</tr>
+<tr>
+<td>Mã hóa và xác thực kênh truyền</td>
+<td>Nghe lén, giả mạo server</td>
+<td>5.5</td>
+<td><a href="../../tls/tls/">TLS</a>, <a href="../../../lnx_es/iot/protocols/mqtt/">MQTT</a></td>
+</tr>
+<tr>
+<td>Chuỗi khởi động tin cậy</td>
+<td>Firmware bị sửa</td>
+<td>5.7</td>
+<td><a href="../../secure_boot/secure-boot-trustzone/">Secure boot và TrustZone</a></td>
+</tr>
+<tr>
+<td>Cập nhật bảo mật có chữ ký</td>
+<td>Lỗ hổng không được vá, cập nhật giả</td>
+<td>5.3</td>
+<td><a href="../../../lnx_es/iot/device_mgmt/ota/">OTA Update</a></td>
+</tr>
+<tr>
+<td>Giảm bề mặt tấn công</td>
+<td>Dịch vụ thừa, cổng debug</td>
+<td>5.6</td>
+<td>Mục <a href="#giam-be-mat-tan-cong">Giảm bề mặt tấn công</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="danh-tinh-va-thong-tin-xac-thuc">Danh tính và thông tin xác thực<a class="headerlink" href="#danh-tinh-va-thong-tin-xac-thuc" title="Permanent link">¶</a></h3>
+<p>Mỗi thiết bị cần thông tin xác thực riêng, không suy ra được từ thông tin công khai như địa chỉ MAC hoặc số serial. Với giao diện cho người dùng (trang web quản trị, ứng dụng), có hai cách đáp ứng: sinh mật khẩu ngẫu nhiên riêng cho mỗi thiết bị khi sản xuất và in trên nhãn, hoặc bắt người dùng đặt mật khẩu ở lần cài đặt đầu tiên trước khi thiết bị hoạt động.</p>
+<p>Với kết nối giữa thiết bị và cloud, danh tính thường là một cặp khóa riêng cho từng thiết bị kèm chứng chỉ X.509 do CA của nhà sản xuất ký. Thiết bị dùng chứng chỉ này để xác thực khi kết nối TLS (mutual TLS), và cloud dùng định danh trong chứng chỉ để phân quyền: mỗi thiết bị chỉ được đọc và ghi dữ liệu của chính nó. Không dùng chung một API key hoặc một chứng chỉ cho cả dòng sản phẩm, vì lộ một thiết bị sẽ lộ toàn bộ.</p>
+<p>Private key cần được bảo vệ khỏi việc đọc flash. Các lựa chọn theo mức độ bảo vệ tăng dần:</p>
+<table>
+<thead>
+<tr>
+<th>Nơi lưu khóa</th>
+<th>Cơ chế</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File trong flash</td>
+<td>Quyền file, mã hóa phân vùng</td>
+<td>Đọc được nếu kẻ tấn công lấy được khóa giải mã hoặc có shell root</td>
+</tr>
+<tr>
+<td>TEE (ví dụ OP-TEE)</td>
+<td>Khóa chỉ dùng được trong Secure World, được bọc bằng khóa phần cứng của SoC</td>
+<td>Phụ thuộc secure boot và cấu hình TrustZone đúng</td>
+</tr>
+<tr>
+<td>TPM 2.0</td>
+<td>Khóa sinh và dùng bên trong chip, không xuất ra ngoài</td>
+<td>Thường có trên gateway và thiết bị x86</td>
+</tr>
+<tr>
+<td>Secure element</td>
+<td>Chip riêng nối qua I2C hoặc SPI, có cơ chế chống tấn công vật lý</td>
+<td>Phù hợp cho thiết bị nhỏ, chi phí thấp</td>
+</tr>
+</tbody>
+</table>
+<p>Quy trình sinh khóa khi sản xuất, PKI cho thiết bị và onboarding được trình bày ở trang <a href="../../../lnx_es/iot/device_mgmt/provisioning/">Provisioning &amp; Device Identity</a>.</p>
+<h3 id="ma-hoa-kenh-truyen">Mã hóa kênh truyền<a class="headerlink" href="#ma-hoa-kenh-truyen" title="Permanent link">¶</a></h3>
+<p>Mọi dữ liệu giữa thiết bị, gateway, cloud và ứng dụng cần được mã hóa và xác thực. Giao thức chọn theo tầng vận chuyển:</p>
+<table>
+<thead>
+<tr>
+<th>Tầng vận chuyển</th>
+<th>Giao thức bảo mật</th>
+<th>Ứng dụng IoT thường gặp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TCP</td>
+<td>TLS 1.2 hoặc 1.3</td>
+<td>MQTT, HTTPS, WebSocket</td>
+</tr>
+<tr>
+<td>UDP</td>
+<td>DTLS 1.2 (RFC 6347) hoặc DTLS 1.3 (RFC 9147, 04/2022)</td>
+<td>CoAP, LwM2M</td>
+</tr>
+</tbody>
+</table>
+<p>Datagram Transport Layer Security (DTLS) là biến thể của TLS cho UDP: giữ nguyên handshake và thuật toán mật mã của TLS, thêm cơ chế xử lý gói tin mất hoặc đến sai thứ tự. CoAP qua DTLS dùng scheme <code>coaps</code> và cổng UDP mặc định 5684. RFC 7252 định nghĩa bốn chế độ bảo mật cho CoAP: NoSec (không dùng DTLS), PreSharedKey (khóa chia sẻ trước), RawPublicKey (cặp khóa không kèm chứng chỉ) và Certificate (cặp khóa kèm chứng chỉ X.509). Chế độ PreSharedKey và RawPublicKey tiết kiệm bộ nhớ và băng thông cho MCU, nhưng việc quản lý khóa trên số lượng lớn thiết bị khó hơn so với chứng chỉ.</p>
+<p>Các lỗi thường gặp khi hiện thực trên thiết bị:</p>
+<ul>
+<li>Tắt kiểm tra chứng chỉ server khi phát triển rồi quên bật lại, khiến kết nối bị tấn công xen giữa (man-in-the-middle).</li>
+<li>Không kiểm tra thời hạn chứng chỉ vì thiết bị chưa có thời gian thực lúc khởi động. Thiết bị cần đồng bộ thời gian, hoặc có RTC giữ giờ, trước khi kiểm tra chứng chỉ.</li>
+<li>Không có cơ chế cập nhật danh sách CA tin cậy, nên thiết bị mất kết nối khi CA của server hết hạn hoặc bị thay.</li>
+<li>Mã hóa kênh tới cloud nhưng để giao tiếp cục bộ (giữa node và gateway, giữa ứng dụng và thiết bị trong mạng LAN) không mã hóa.</li>
 </ul>
-</li>
-<li><strong>Quản lý lỗ hổng trong vòng đời</strong><ul>
-<li>SBOM, theo dõi <a href="../../cve/cve/">CVE</a>, chính sách công bố lỗ hổng</li>
-<li>Thời gian hỗ trợ và kết thúc vòng đời sản phẩm</li>
+<p>Chi tiết về handshake và thuật toán xem <a href="../../tls/tls/">TLS</a>. Cấu hình broker MQTT với client certificate và phân quyền theo topic xem <a href="../../../lnx_es/iot/protocols/mqtt/">MQTT</a>.</p>
+<h3 id="chuoi-khoi-ong-tin-cay">Chuỗi khởi động tin cậy<a class="headerlink" href="#chuoi-khoi-ong-tin-cay" title="Permanent link">¶</a></h3>
+<p>Secure boot bảo đảm thiết bị chỉ chạy firmware do nhà sản xuất ký. Mỗi tầng (boot ROM, bootloader, kernel, rootfs) kiểm tra chữ ký của tầng tiếp theo trước khi chuyển quyền điều khiển, bắt đầu từ public key hoặc hash của nó được ghi vào eFuse hoặc OTP của SoC. Khi đó kẻ tấn công không chạy được firmware đã sửa ở bước 5 của tấn công vật lý, kể cả khi ghi được vào flash.</p>
+<p>Secure boot cần đi kèm hai cơ chế:</p>
+<ul>
+<li><strong>Chống hạ cấp (anti-rollback)</strong>: thiết bị từ chối firmware có số phiên bản bảo mật thấp hơn giá trị lưu trong vùng không ghi ngược được (eFuse, monotonic counter). Nếu thiếu, kẻ tấn công nạp lại một bản firmware cũ có chữ ký hợp lệ nhưng chứa lỗ hổng đã biết.</li>
+<li><strong>Bảo vệ toàn bộ chuỗi</strong>: kiểm tra chữ ký bootloader nhưng cho phép sửa <code>bootargs</code> hoặc nạp kernel tùy ý qua console U-Boot thì chuỗi tin cậy bị phá ở tầng đó.</li>
 </ul>
-</li>
+<p>Root of Trust, TrustZone, TF-A và ví dụ trên SoC Rockchip xem <a href="../../secure_boot/secure-boot-trustzone/">Secure boot và TrustZone</a>.</p>
+<h3 id="cap-nhat-bao-mat-co-chu-ky">Cập nhật bảo mật có chữ ký<a class="headerlink" href="#cap-nhat-bao-mat-co-chu-ky" title="Permanent link">¶</a></h3>
+<p>Thiết bị không cập nhật được thì mọi lỗ hổng phát hiện sau khi bán đều tồn tại vĩnh viễn. Hệ thống OTA cho IoT cần thỏa các yêu cầu bảo mật sau:</p>
+<ul>
+<li>Bản cập nhật được ký bằng khóa của nhà sản xuất, thiết bị kiểm tra chữ ký trước khi cài. Khóa riêng để ký không bao giờ nằm trên thiết bị.</li>
+<li>Khóa ký bản cập nhật và khóa của chuỗi secure boot nằm trong cùng một kế hoạch quản lý khóa, để firmware cài qua OTA cũng khởi động được qua secure boot.</li>
+<li>Có chống hạ cấp như ở mục trên.</li>
+<li>Cập nhật nguyên tử với cơ chế A/B hoặc phân vùng khôi phục, để lỗi khi cập nhật không biến thiết bị thành hỏng hẳn. Một hệ thống cập nhật không an toàn về mặt vận hành sẽ khiến nhà sản xuất ngại phát hành bản vá.</li>
+<li>Server biết chính xác phiên bản đang chạy trên mỗi thiết bị, để xác định thiết bị nào còn bị ảnh hưởng bởi một CVE.</li>
 </ul>
-</div>
+<p>Chiến lược A/B, rollback, so sánh công cụ (RAUC, SWUpdate, Mender) và vận hành ở quy mô lớn xem <a href="../../../lnx_es/iot/device_mgmt/ota/">OTA Update</a>.</p>
+<h3 id="giam-be-mat-tan-cong">Giảm bề mặt tấn công<a class="headerlink" href="#giam-be-mat-tan-cong" title="Permanent link">¶</a></h3>
+<p>Mỗi dịch vụ, cổng và giao diện đang mở là một điểm có thể bị khai thác. Bản firmware phát hành cần loại bỏ những gì chỉ dùng khi phát triển:</p>
+<table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Bản phát triển</th>
+<th>Bản phát hành</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Console UART</td>
+<td>Shell root, log đầy đủ</td>
+<td>Tắt console hoặc yêu cầu đăng nhập; không cho dừng bootloader</td>
+</tr>
+<tr>
+<td>JTAG, SWD</td>
+<td>Mở để debug</td>
+<td>Khóa bằng eFuse hoặc cấu hình debug có xác thực</td>
+</tr>
+<tr>
+<td>Dịch vụ mạng</td>
+<td>Telnet, SSH bằng mật khẩu, server debug</td>
+<td>Chỉ giữ dịch vụ cần cho chức năng; SSH (nếu cần) chỉ xác thực bằng khóa</td>
+</tr>
+<tr>
+<td>Tài khoản</td>
+<td>Tài khoản test, mật khẩu cố định</td>
+<td>Không có tài khoản cố định; dịch vụ chạy bằng user riêng, không phải root</td>
+</tr>
+<tr>
+<td>Công cụ trong rootfs</td>
+<td><code>gdbserver</code>, <code>tcpdump</code>, trình biên dịch</td>
+<td>Gỡ khỏi image</td>
+</tr>
+</tbody>
+</table>
+<p>Trên thiết bị chạy Linux, danh sách cổng đang mở và process tương ứng xem bằng lệnh sau. Mỗi dòng trong kết quả cần được giải thích bằng một chức năng của sản phẩm.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Liệt kê socket TCP và UDP đang lắng nghe, kèm process (cần quyền root để thấy tên process)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>ss<span class="w"> </span>-tulpn
+</code></pre></div>
+<p>Cơ chế giới hạn quyền của process trong kernel (capabilities, seccomp, LSM) được trình bày ở trang <a href="../../../lnx_kernel/security/security/">Security Subsystem</a>.</p>
+<h2 id="quan-ly-lo-hong-trong-vong-oi">Quản lý lỗ hổng trong vòng đời<a class="headerlink" href="#quan-ly-lo-hong-trong-vong-oi" title="Permanent link">¶</a></h2>
+<p>Các biện pháp kỹ thuật ở trên giảm số lỗ hổng khi sản phẩm được bán, nhưng không loại bỏ được lỗ hổng phát hiện sau đó. Phần này trình bày các hoạt động nhà sản xuất cần duy trì trong suốt thời gian sản phẩm còn được sử dụng.</p>
+<h3 id="sbom-va-theo-doi-cve">SBOM và theo dõi CVE<a class="headerlink" href="#sbom-va-theo-doi-cve" title="Permanent link">¶</a></h3>
+<p>Software Bill of Materials (SBOM) là danh sách các thành phần phần mềm trong firmware, kèm phiên bản và nguồn gốc. Hai định dạng phổ biến là SPDX (chuẩn hóa thành ISO/IEC 5962:2021) và CycloneDX (chuẩn hóa thành Ecma ECMA-424). Build system như Yocto và Buildroot sinh được SBOM cho image, nên SBOM nên được tạo tự động ở mỗi bản phát hành thay vì lập bằng tay.</p>
+<p>Có SBOM, nhà sản xuất đối chiếu định kỳ với cơ sở dữ liệu lỗ hổng để biết bản firmware nào bị ảnh hưởng bởi CVE mới. Phần lớn CVE trong các thành phần lớn như Linux kernel không ảnh hưởng tới một sản phẩm cụ thể, vì tính năng chứa lỗ hổng không được bật hoặc không truy cập được. VEX (Vulnerability Exploitability eXchange) là định dạng để nhà sản xuất công bố đánh giá này. Chi tiết về CVE, CVSS, EPSS, VEX và quy trình theo dõi xem <a href="../../cve/cve/">CVE</a>.</p>
+<h3 id="chinh-sach-cong-bo-lo-hong">Chính sách công bố lỗ hổng<a class="headerlink" href="#chinh-sach-cong-bo-lo-hong" title="Permanent link">¶</a></h3>
+<p>Nhà sản xuất cần một kênh công khai để nhà nghiên cứu báo cáo lỗ hổng, và một quy trình xử lý báo cáo: xác nhận đã nhận, đánh giá, phát triển bản vá, thông báo cho người dùng và ghi công người báo cáo. Quy trình này gọi là công bố lỗ hổng phối hợp (coordinated vulnerability disclosure). ETSI EN 303 645 (điều khoản 5.2), UK PSTI và EU CRA đều yêu cầu nhà sản xuất có chính sách công bố lỗ hổng.</p>
+<p>Một cách phổ biến để công bố kênh liên hệ là file <code>security.txt</code> theo RFC 9116 (04/2022), đặt tại <code>/.well-known/security.txt</code> trên website của nhà sản xuất. Hai trường bắt buộc là <code>Contact</code> (địa chỉ liên hệ) và <code>Expires</code> (thời điểm thông tin hết hiệu lực):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Contact: mailto:security@example.com
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Expires: 2027-12-31T23:59:59Z
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Policy: https://example.com/security/disclosure-policy
+</code></pre></div>
+<h3 id="thoi-gian-ho-tro-va-ket-thuc-vong-oi">Thời gian hỗ trợ và kết thúc vòng đời<a class="headerlink" href="#thoi-gian-ho-tro-va-ket-thuc-vong-oi" title="Permanent link">¶</a></h3>
+<p>Thời gian hỗ trợ (support period) là khoảng thời gian nhà sản xuất cam kết phát hành bản vá bảo mật cho sản phẩm. UK PSTI yêu cầu công bố thời gian này cho người mua; EU CRA yêu cầu thời gian hỗ trợ phản ánh thời gian sử dụng dự kiến và tối thiểu 5 năm, trừ khi sản phẩm được dự kiến dùng ngắn hơn (xem <a href="../../compliance/iot/#eu-cyber-resilience-act">Chứng nhận bảo mật cho thiết bị IoT tiêu dùng</a>).</p>
+<p>Về kỹ thuật, cam kết thời gian hỗ trợ ảnh hưởng tới lựa chọn từ lúc thiết kế:</p>
+<ul>
+<li>Chọn phiên bản kernel và BSP có thời gian bảo trì phủ được thời gian hỗ trợ, ví dụ kernel LTS hoặc bản phát hành Yocto LTS, hoặc dự trù chi phí nâng cấp giữa vòng đời.</li>
+<li>Chọn hãng chip và nhà cung cấp module còn phát hành bản vá cho SDK trong cùng khoảng thời gian.</li>
+<li>Dự phòng dung lượng flash và RAM cho các bản cập nhật về sau, vì firmware thường lớn dần.</li>
+</ul>
+<p>Khi sản phẩm hết thời gian hỗ trợ, nhà sản xuất cần thông báo cho người dùng rằng thiết bị không còn nhận bản vá. Thiết bị nên tiếp tục hoạt động an toàn ở mức có thể, ví dụ vẫn cho phép người dùng xóa dữ liệu và đặt lại về cấu hình gốc.</p>
 <h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">¶</a></h2>
 <ul>
 <li>Quy định và tiêu chuẩn bảo mật cho IoT tiêu dùng: <a href="../../compliance/iot/">Chứng nhận bảo mật cho thiết bị IoT tiêu dùng</a>.</li>
 <li>Tổng quan về chứng nhận và tuân thủ: <a href="../../compliance/">Chứng nhận và tuân thủ bảo mật</a>.</li>
-<li>Kỹ thuật IoT trên Linux nhúng: <a href="../../../lnx_es/iot/">IoT cho Linux nhúng</a>.</li>
+<li>Kỹ thuật IoT trên Linux nhúng: <a href="../../../lnx_es/iot/">IoT cho Linux nhúng</a>, <a href="../../../lnx_es/iot/architecture/">Kiến trúc Device–Gateway–Cloud</a>.</li>
+<li>Danh tính và cập nhật thiết bị: <a href="../../../lnx_es/iot/device_mgmt/provisioning/">Provisioning &amp; Device Identity</a>, <a href="../../../lnx_es/iot/device_mgmt/ota/">OTA Update</a>.</li>
+<li>Kiểm thử phần cứng, firmware và giao diện của thiết bị: <a href="../../testing/">Kiểm thử bảo mật cho thiết bị nhúng</a>.</li>
+</ul>
+<h2 id="tai-lieu-tham-khao">Tài liệu tham khảo<a class="headerlink" href="#tai-lieu-tham-khao" title="Permanent link">¶</a></h2>
+<ul>
+<li>M. Antonakakis et al., <a href="https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/antonakakis">Understanding the Mirai Botnet</a>, USENIX Security Symposium 2017 (<a href="https://faculty.cc.gatech.edu/~mbailey/publications/usesec17_mirai.pdf">PDF</a>).</li>
+<li><a href="https://www.cisa.gov/news-events/alerts/2020/06/16/ripple20-vulnerabilities-affecting-treck-ip-stacks">Ripple20 Vulnerabilities Affecting Treck IP Stacks</a>, CISA, 16/06/2020; <a href="https://cisa.gov/uscert/ics/advisories/icsa-20-168-01">Treck TCP/IP Stack, ICSA-20-168-01</a>, CISA.</li>
+<li><a href="https://www.forescout.com/research-labs/ripple20-vulnerability/">Ripple20 Vulnerability</a>, Forescout Research.</li>
+<li><a href="https://www.etsi.org/deliver/etsi_en/303600_303699/303645/">ETSI EN 303 645</a>, Cyber Security for Consumer Internet of Things: Baseline Requirements.</li>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj">Regulation (EU) 2024/2847 (Cyber Resilience Act)</a>, EUR-Lex.</li>
+<li><a href="https://www.rfc-editor.org/info/rfc9147">RFC 9147: The Datagram Transport Layer Security (DTLS) Protocol Version 1.3</a>, 04/2022.</li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc7252.html">RFC 7252: The Constrained Application Protocol (CoAP)</a>, mục 6.2 (scheme <code>coaps</code>) và mục 9 (Securing CoAP).</li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9116">RFC 9116: A File Format to Aid in Security Vulnerability Disclosure</a>, 04/2022.</li>
+<li><a href="https://www.linuxfoundation.org/featured/spdx-becomes-internationally-recognized-standard-for-software-bill-of-materials/">SPDX Becomes Internationally Recognized Standard for Software Bill of Materials</a>, Linux Foundation, 09/09/2021.</li>
+<li><a href="https://ecma-international.org/publications-and-standards/standards/ecma-424/">ECMA-424: CycloneDX Bill of materials specification</a>, Ecma International.</li>
 </ul>
 
 
@@ -15443,7 +16022,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 17, 2026 07:01:44 UTC">November 17, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 12, 2026 03:09:13 UTC">December 12, 2026</span>
   </span>
 
     

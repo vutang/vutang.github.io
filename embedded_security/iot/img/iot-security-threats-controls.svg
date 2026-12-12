@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 422" role="img" font-family="DejaVu Sans, sans-serif">
+  <title>Four attack surfaces of an IoT device, the typical threat on each surface and the technical control that counters it.</title>
+  <rect x="0" y="0" width="760" height="400" rx="8" fill="#ffffff"/>
+  <text x="380" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2d3d">IoT device: attack surfaces, threats and controls</text>
+
+  <!-- column boxes -->
+  <g stroke="#78909c" stroke-width="1.5">
+    <rect x="16" y="50" width="176" height="334" rx="6" fill="#f5f7fa"/>
+    <rect x="200" y="50" width="176" height="334" rx="6" fill="#f5f7fa"/>
+    <rect x="384" y="50" width="176" height="334" rx="6" fill="#f5f7fa"/>
+    <rect x="568" y="50" width="176" height="334" rx="6" fill="#f5f7fa"/>
+  </g>
+  <!-- headers -->
+  <g fill="#e8eef8" stroke="#2f5d9e" stroke-width="1.2">
+    <rect x="24" y="58" width="160" height="44" rx="4"/>
+    <rect x="208" y="58" width="160" height="44" rx="4"/>
+    <rect x="392" y="58" width="160" height="44" rx="4"/>
+    <rect x="576" y="58" width="160" height="44" rx="4"/>
+  </g>
+  <g font-size="14" font-weight="bold" fill="#1f2d3d" text-anchor="middle">
+    <text x="104" y="77">Network</text><text x="104" y="94">services</text>
+    <text x="288" y="77">Credentials</text><text x="288" y="94">and keys</text>
+    <text x="472" y="77">Hardware</text><text x="472" y="94">and boot</text>
+    <text x="656" y="77">Software</text><text x="656" y="94">supply chain</text>
+  </g>
+
+  <!-- threat label -->
+  <g font-size="13" font-weight="bold" fill="#c0392b">
+    <text x="28" y="128">Threat</text><text x="212" y="128">Threat</text>
+    <text x="396" y="128">Threat</text><text x="580" y="128">Threat</text>
+  </g>
+  <g font-size="13" fill="#2c3a42">
+    <text x="28" y="150">Open Telnet port,</text>
+    <text x="28" y="168">plaintext traffic,</text>
+    <text x="28" y="186">eavesdropping,</text>
+    <text x="28" y="204">spoofed server</text>
+
+    <text x="212" y="150">Shared default</text>
+    <text x="212" y="168">password, one key</text>
+    <text x="212" y="186">for every device</text>
+    <text x="212" y="204">(Mirai botnet)</text>
+
+    <text x="396" y="150">UART shell, JTAG,</text>
+    <text x="396" y="168">flash dump,</text>
+    <text x="396" y="186">modified firmware</text>
+    <text x="396" y="204">flashed to board</text>
+
+    <text x="580" y="150">Vulnerable third-</text>
+    <text x="580" y="168">party library,</text>
+    <text x="580" y="186">unsigned update,</text>
+    <text x="580" y="204">no more patches</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#2e7d4f" stroke-width="2" fill="#2e7d4f">
+    <line x1="104" y1="218" x2="104" y2="242"/><polygon points="98,240 110,240 104,250"/>
+    <line x1="288" y1="218" x2="288" y2="242"/><polygon points="282,240 294,240 288,250"/>
+    <line x1="472" y1="218" x2="472" y2="242"/><polygon points="466,240 478,240 472,250"/>
+    <line x1="656" y1="218" x2="656" y2="242"/><polygon points="650,240 662,240 656,250"/>
+  </g>
+
+  <g font-size="13" font-weight="bold" fill="#2e7d4f">
+    <text x="28" y="274">Control</text><text x="212" y="274">Control</text>
+    <text x="396" y="274">Control</text><text x="580" y="274">Control</text>
+  </g>
+  <g font-size="13" fill="#2c3a42">
+    <text x="28" y="296">Close unused</text>
+    <text x="28" y="314">services, TLS or</text>
+    <text x="28" y="332">DTLS with server</text>
+    <text x="28" y="350">and client</text>
+    <text x="28" y="368">authentication</text>
+
+    <text x="212" y="296">Unique credential</text>
+    <text x="212" y="314">per device,</text>
+    <text x="212" y="332">X.509 identity,</text>
+    <text x="212" y="350">keys in secure</text>
+    <text x="212" y="368">element or TPM</text>
+
+    <text x="396" y="296">Lock debug ports,</text>
+    <text x="396" y="314">secure boot with</text>
+    <text x="396" y="332">anti-rollback,</text>
+    <text x="396" y="350">encrypted storage</text>
+
+    <text x="580" y="296">SBOM, CVE</text>
+    <text x="580" y="314">monitoring, signed</text>
+    <text x="580" y="332">OTA, disclosure</text>
+    <text x="580" y="350">policy, stated</text>
+    <text x="580" y="368">support period</text>
+  </g>
+<text id="wm" x="751.2" y="415.4" text-anchor="end" font-size="11" font-family="DejaVu Sans, sans-serif" style="fill:#888;fill-opacity:0.55">note.vutang.dev</text>
+</svg>
