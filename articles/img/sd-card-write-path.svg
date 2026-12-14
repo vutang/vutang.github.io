@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 542" role="img" font-family="DejaVu Sans, sans-serif">
+  <title>Write path from an application to the NAND inside an SD card, with the point where each Linux counter measures writes and where write amplification is added.</title>
+  <rect x="0" y="0" width="760" height="520" rx="8" fill="#ffffff"/>
+  <defs>
+    <marker id="sdwp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#78909c"/>
+    </marker>
+  </defs>
+
+  <text x="180" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2d3d">Write path</text>
+  <text x="560" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2d3d">Where it is counted</text>
+
+  <!-- Host side -->
+  <rect x="20" y="44" width="320" height="312" rx="6" fill="#e8eef8" stroke="#2f5d9e" stroke-dasharray="5 4"/>
+  <text x="32" y="64" font-size="13" fill="#2f5d9e">Host (Linux)</text>
+
+  <rect x="40" y="74" width="280" height="54" rx="6" fill="#ffffff" stroke="#2f5d9e" stroke-width="1.5"/>
+  <text x="180" y="97" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2d3d">Application, journald, SQLite</text>
+  <text x="180" y="116" text-anchor="middle" font-size="13" fill="#2c3a42">write(), fsync(), mmap</text>
+
+  <rect x="40" y="148" width="280" height="54" rx="6" fill="#ffffff" stroke="#2f5d9e" stroke-width="1.5"/>
+  <text x="180" y="171" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2d3d">Page cache</text>
+  <text x="180" y="190" text-anchor="middle" font-size="13" fill="#2c3a42">dirty pages, writeback (4 KiB)</text>
+
+  <rect x="40" y="222" width="280" height="54" rx="6" fill="#ffffff" stroke="#2f5d9e" stroke-width="1.5"/>
+  <text x="180" y="245" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2d3d">ext4 + jbd2 journal</text>
+  <text x="180" y="264" text-anchor="middle" font-size="13" fill="#2c3a42">metadata, journal commit</text>
+
+  <rect x="40" y="296" width="280" height="48" rx="6" fill="#ffffff" stroke="#2f5d9e" stroke-width="1.5"/>
+  <text x="180" y="325" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2d3d">Block layer, MMC driver</text>
+
+  <!-- Card side -->
+  <rect x="20" y="376" width="320" height="130" rx="6" fill="#fdf3e1" stroke="#b7791f" stroke-dasharray="5 4"/>
+  <text x="32" y="396" font-size="13" fill="#6e4508">SD card</text>
+
+  <rect x="40" y="404" width="280" height="44" rx="6" fill="#ffffff" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="180" y="431" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2d3d">Controller: FTL, GC, wear leveling</text>
+
+  <rect x="40" y="456" width="280" height="40" rx="6" fill="#ffffff" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="180" y="481" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2d3d">NAND: pages, erase blocks</text>
+
+  <!-- arrows -->
+  <g stroke="#78909c" stroke-width="2" marker-end="url(#sdwp-arrow)">
+    <line x1="180" y1="128" x2="180" y2="146"/>
+    <line x1="180" y1="202" x2="180" y2="220"/>
+    <line x1="180" y1="276" x2="180" y2="294"/>
+    <line x1="180" y1="344" x2="180" y2="402"/>
+    <line x1="180" y1="448" x2="180" y2="454"/>
+  </g>
+
+  <!-- annotations -->
+  <g stroke="#78909c" stroke-width="1.2" stroke-dasharray="3 3">
+    <line x1="320" y1="101" x2="380" y2="101"/>
+    <line x1="320" y1="175" x2="380" y2="175"/>
+    <line x1="320" y1="249" x2="380" y2="249"/>
+    <line x1="320" y1="320" x2="380" y2="320"/>
+    <line x1="320" y1="426" x2="380" y2="426"/>
+    <line x1="320" y1="476" x2="380" y2="476"/>
+  </g>
+
+  <text x="388" y="97" font-size="13" font-family="DejaVu Sans Mono, monospace" fill="#2f5d9e">/proc/PID/io: wchar</text>
+  <text x="388" y="115" font-size="13" fill="#2c3a42">bytes passed to write(), not storage</text>
+
+  <text x="388" y="171" font-size="13" font-family="DejaVu Sans Mono, monospace" fill="#2f5d9e">/proc/PID/io: write_bytes</text>
+  <text x="388" y="189" font-size="13" fill="#2c3a42">bytes sent to storage, per process</text>
+
+  <text x="388" y="245" font-size="13" fill="#c0392b">+ filesystem overhead</text>
+  <text x="388" y="263" font-size="13" fill="#2c3a42">charged to jbd2, not to the writer</text>
+
+  <text x="388" y="316" font-size="13" font-family="DejaVu Sans Mono, monospace" fill="#2e7d4f">/sys/block/mmcblk0/stat, iostat</text>
+  <text x="388" y="334" font-size="13" fill="#2c3a42">field 7: sectors written (512 B)</text>
+
+  <text x="388" y="422" font-size="13" fill="#c0392b">+ write amplification (WAF)</text>
+  <text x="388" y="440" font-size="13" fill="#2c3a42">not visible to the host</text>
+
+  <text x="388" y="472" font-size="13" fill="#6e4508">P/E cycles consumed</text>
+  <text x="388" y="490" font-size="13" fill="#2c3a42">what limits card lifetime</text>
+<text id="wm" x="751.2" y="535.4" text-anchor="end" font-size="11" font-family="DejaVu Sans, sans-serif" style="fill:#888;fill-opacity:0.55">note.vutang.dev</text>
+</svg>

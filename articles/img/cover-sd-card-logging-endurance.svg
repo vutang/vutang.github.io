@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="SD card logging and endurance">
+  <title>Cover banner: logging, write load and SD card endurance in embedded systems.</title>
+  <defs>
+    <linearGradient id="g_sd_log" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c2d12"/><stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <pattern id="p_sd_log" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#fff" fill-opacity=".22"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="300" fill="url(#g_sd_log)"/>
+  <rect width="1200" height="300" fill="url(#p_sd_log)"/>
+  <circle cx="1060" cy="60" r="190" fill="#fff" fill-opacity=".08"/>
+  <circle cx="1130" cy="270" r="120" fill="#fff" fill-opacity=".08"/>
+  <path d="M930 70 h120 l40 40 v130 h-160 z" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+  <g fill="#fff" fill-opacity=".45">
+    <rect x="955" y="80" width="12" height="34"/><rect x="977" y="80" width="12" height="34"/>
+    <rect x="999" y="80" width="12" height="34"/><rect x="1021" y="80" width="12" height="34"/>
+  </g>
+  <text x="64" y="86" fill="#fff" fill-opacity=".85" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="26" font-weight="600" letter-spacing="3">EMBEDDED</text>
+  <text x="64" y="180" fill="#fff" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="88" font-weight="800">SD card writes</text>
+  <text x="66" y="236" fill="#fff" fill-opacity=".9" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="30">Logging, write load and card lifetime</text>
+</svg>
