@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 347" role="img" font-family="DejaVu Sans, sans-serif">
+<rect x="0" y="0" width="760" height="325" rx="8" fill="#ffffff"/>
+<title>DDR fly-by routing of address and clock through four DRAMs with a point-to-point data lane to each.</title>
+<rect x="24" y="40" width="120" height="230" rx="6" fill="#e8eef8" stroke="#2f5d9e" stroke-width="1.5"/>
+<text x="84" y="150" font-size="15" fill="#1f2d3d" text-anchor="middle" font-weight="bold">SoC</text>
+<text x="84" y="170" font-size="13" fill="#2c3a42" text-anchor="middle">controller</text>
+<rect x="230" y="150" width="90" height="70" rx="6" fill="#ffffff" stroke="#1f2d3d" stroke-width="1.5"/>
+<text x="275" y="180" font-size="14" fill="#1f2d3d" text-anchor="middle" font-weight="bold">DRAM 0</text>
+<text x="275" y="200" font-size="13" fill="#2c3a42" text-anchor="middle">byte 0</text>
+<line x1="275" y1="100" x2="275" y2="150" stroke="#2f5d9e" stroke-width="3" />
+<circle cx="275" cy="100" r="5" fill="#2f5d9e" stroke="none" stroke-width="2"/>
+<rect x="360" y="150" width="90" height="70" rx="6" fill="#ffffff" stroke="#1f2d3d" stroke-width="1.5"/>
+<text x="405" y="180" font-size="14" fill="#1f2d3d" text-anchor="middle" font-weight="bold">DRAM 1</text>
+<text x="405" y="200" font-size="13" fill="#2c3a42" text-anchor="middle">byte 1</text>
+<line x1="405" y1="100" x2="405" y2="150" stroke="#2f5d9e" stroke-width="3" />
+<circle cx="405" cy="100" r="5" fill="#2f5d9e" stroke="none" stroke-width="2"/>
+<rect x="490" y="150" width="90" height="70" rx="6" fill="#ffffff" stroke="#1f2d3d" stroke-width="1.5"/>
+<text x="535" y="180" font-size="14" fill="#1f2d3d" text-anchor="middle" font-weight="bold">DRAM 2</text>
+<text x="535" y="200" font-size="13" fill="#2c3a42" text-anchor="middle">byte 2</text>
+<line x1="535" y1="100" x2="535" y2="150" stroke="#2f5d9e" stroke-width="3" />
+<circle cx="535" cy="100" r="5" fill="#2f5d9e" stroke="none" stroke-width="2"/>
+<rect x="620" y="150" width="90" height="70" rx="6" fill="#ffffff" stroke="#1f2d3d" stroke-width="1.5"/>
+<text x="665" y="180" font-size="14" fill="#1f2d3d" text-anchor="middle" font-weight="bold">DRAM 3</text>
+<text x="665" y="200" font-size="13" fill="#2c3a42" text-anchor="middle">byte 3</text>
+<line x1="665" y1="100" x2="665" y2="150" stroke="#2f5d9e" stroke-width="3" />
+<circle cx="665" cy="100" r="5" fill="#2f5d9e" stroke="none" stroke-width="2"/>
+<path d="M144 100 L720 100" fill="none" stroke="#2f5d9e" stroke-width="3" />
+<rect x="720" y="90" width="22" height="20" rx="0" fill="#ffffff" stroke="#2f5d9e" stroke-width="1.5"/>
+<text x="731" y="132" font-size="13" fill="#2f5d9e" text-anchor="middle">VTT</text>
+<text x="160" y="88" font-size="14" fill="#2f5d9e" text-anchor="start">address, command, control, clock (fly-by)</text>
+<path d="M144 266 L255 266 L255 220" fill="none" stroke="#6e4508" stroke-width="2.5" />
+<path d="M144 252 L385 252 L385 220" fill="none" stroke="#6e4508" stroke-width="2.5" />
+<path d="M144 238 L515 238 L515 220" fill="none" stroke="#6e4508" stroke-width="2.5" />
+<path d="M144 224 L645 224 L645 220" fill="none" stroke="#6e4508" stroke-width="2.5" />
+<text x="160" y="305" font-size="14" fill="#6e4508" text-anchor="start">DQ, DM, DQS: point-to-point, one byte lane per DRAM</text>
+<text id="wm" x="751.2" y="340.4" text-anchor="end" font-size="11" font-family="DejaVu Sans, sans-serif" style="fill:#888;fill-opacity:0.55">note.vutang.dev</text>
+</svg>

@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Layout PCB cho board embedded và tín hiệu tốc độ cao.">
+        <meta name="description" content="Nguyên tắc layout PCB cho board embedded: stackup, return path, trở kháng, routing DDR, PCIe, JESD204, fanout BGA và EMI/EMC.">
       
       
         <meta name="author" content="Vu Tang">
@@ -26,7 +26,7 @@
     
     
       
-        <title>PCB Design Overview - Vu Tang's Docs</title>
+        <title>PCB Design - Vu Tang's Docs</title>
       
     
     
@@ -72,16 +72,16 @@
     
   
 <meta property="og:type" content="website">
-<meta property="og:title" content="PCB Design Overview - Vu Tang's Docs">
-<meta property="og:description" content="Layout PCB cho board embedded và tín hiệu tốc độ cao.">
+<meta property="og:title" content="PCB Design - Vu Tang's Docs">
+<meta property="og:description" content="Nguyên tắc layout PCB cho board embedded: stackup, return path, trở kháng, routing DDR, PCIe, JESD204, fanout BGA và EMI/EMC.">
 <meta property="og:image" content="https://note.vutang.dev/assets/images/social/hw_design/pcb/pcb.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://note.vutang.dev/hw_design/pcb/pcb/">
 <meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:title" content="PCB Design Overview - Vu Tang's Docs">
-<meta property="twitter:description" content="Layout PCB cho board embedded và tín hiệu tốc độ cao.">
+<meta property="twitter:title" content="PCB Design - Vu Tang's Docs">
+<meta property="twitter:description" content="Nguyên tắc layout PCB cho board embedded: stackup, return path, trở kháng, routing DDR, PCIe, JESD204, fanout BGA và EMI/EMC.">
 <meta property="twitter:image" content="https://note.vutang.dev/assets/images/social/hw_design/pcb/pcb.png">
 <link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
@@ -145,7 +145,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              PCB Design Overview
+              PCB Design
             
           </span>
         </div>
@@ -14220,7 +14220,7 @@
   <span class="md-ellipsis">
     
   
-    Overview (WIP)
+    Overview
   
 
     
@@ -14238,7 +14238,7 @@
   <span class="md-ellipsis">
     
   
-    Overview (WIP)
+    Overview
   
 
     
@@ -14264,10 +14264,115 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#stackup-va-mat-phang-nguon-at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stackup và mặt phẳng nguồn, đất
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#return-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Return path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controlled-impedance-cho-tin-hieu-single-ended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controlled impedance cho tín hiệu single-ended
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#routing-bus-toc-o-cao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Routing bus tốc độ cao
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Routing bus tốc độ cao">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ddr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DDR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pcie-va-jesd204" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PCIe và JESD204
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#via-va-fanout-bga" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Via và fanout BGA
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#emiemc-co-ban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EMI/EMC cơ bản
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
         Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tài liệu tham khảo
       
     </span>
   </a>
@@ -15330,10 +15435,115 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#stackup-va-mat-phang-nguon-at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stackup và mặt phẳng nguồn, đất
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#return-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Return path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controlled-impedance-cho-tin-hieu-single-ended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controlled impedance cho tín hiệu single-ended
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#routing-bus-toc-o-cao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Routing bus tốc độ cao
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Routing bus tốc độ cao">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ddr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DDR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pcie-va-jesd204" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PCIe và JESD204
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#via-va-fanout-bga" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Via và fanout BGA
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#emiemc-co-ban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EMI/EMC cơ bản
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
         Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tài liệu tham khảo
       
     </span>
   </a>
@@ -15361,26 +15571,204 @@
 
 
 <h1 id="pcb-design">PCB Design<a class="headerlink" href="#pcb-design" title="Permanent link">¶</a></h1>
-<p>Layout PCB cho board embedded và tín hiệu tốc độ cao.</p>
-<p>Trang con:</p>
+<p>Trang này trình bày các nguyên tắc layout mạch in (printed circuit board, PCB) cho board embedded có tín hiệu tốc độ cao. Nội dung đi theo thứ tự: stackup và mặt phẳng nguồn, đất; đường dòng hồi về (return path); trở kháng của đường single-ended; routing bus tốc độ cao (DDR, PCIe, JESD204); via và fanout BGA; cuối cùng là EMI/EMC cơ bản. Cặp vi sai được trình bày chi tiết ở trang <a href="../differential-pair/">Cặp vi sai trên PCB</a>.</p>
+<p>Các con số trong trang lấy từ tài liệu của một số linh kiện cụ thể và chỉ minh họa độ lớn. Giá trị dùng cho thiết kế thật phải lấy từ datasheet và hướng dẫn layout của chính SoC, FPGA hoặc bộ nhớ trên board.</p>
+<h2 id="stackup-va-mat-phang-nguon-at">Stackup và mặt phẳng nguồn, đất<a class="headerlink" href="#stackup-va-mat-phang-nguon-at" title="Permanent link">¶</a></h2>
+<p>Stackup là thứ tự và độ dày của các lớp đồng và lớp điện môi trên board. Stackup quyết định trở kháng đường mạch, đường dòng hồi về và khả năng che chắn, nên cần chốt với nhà sản xuất PCB trước khi đi dây.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/pcb-stackup.svg" data-desc-position="bottom"><img alt="Example four-layer and six-layer PCB stackups" src="../img/pcb-stackup.svg"></a></p>
+<p>Với bốn lớp, cách bố trí thường dùng gồm hai lớp tín hiệu ở ngoài, một mặt phẳng đất và một mặt phẳng nguồn ở trong. Sáu lớp được dùng khi thiết kế phức tạp và có tín hiệu cần đi stripline, tức là đường mạch nằm trong lớp trong, kẹp giữa hai mặt phẳng tham chiếu (<a href="https://ti.com/lit/SCAA082">TI SCAA082A</a>). Một ví dụ sáu lớp của TI cho package 0,4 mm xếp theo thứ tự tín hiệu, đất, tín hiệu, tín hiệu, nguồn, tín hiệu (<a href="https://ti.com/lit/pdf/SPRAAV1">TI SPRAAV1C</a>). Hai lớp tín hiệu nằm kề nhau trong cách xếp này nên đi dây vuông góc với nhau để giảm nhiễu xuyên kênh (crosstalk).</p>
+<p>Một số nguyên tắc chọn stackup:</p>
 <ul>
-<li><a href="../differential-pair/">Cặp vi sai trên PCB</a>: trở kháng vi sai, skew và bù chiều dài, via và mặt phẳng tham chiếu cho cặp tín hiệu P/N.</li>
+<li>Mỗi lớp mang tín hiệu tốc độ cao nằm kề ít nhất một mặt phẳng liền mạch.</li>
+<li>Mặt phẳng nguồn đặt gần mặt phẳng đất của chính nó. Khoảng cách càng nhỏ thì điện dung giữa hai mặt phẳng càng lớn và trở kháng nguồn ở tần số cao càng thấp (<a href="https://ti.com/lit/SCAA082">TI SCAA082A</a>).</li>
+<li>Mỗi mặt phẳng nguồn chỉ chồng lên mặt phẳng đất tương ứng, không chồng lên mặt phẳng đất của miền khác, để tránh ghép nhiễu giữa các miền (<a href="https://ti.com/lit/SCAA082">TI SCAA082A</a>).</li>
 </ul>
+<h2 id="return-path">Return path<a class="headerlink" href="#return-path" title="Permanent link">¶</a></h2>
+<p>Dòng điện của một tín hiệu luôn đi thành vòng kín: đi trên trace và trở về trên mặt phẳng tham chiếu. Ở tần số cao, dòng hồi về tập trung trên mặt phẳng ngay bên trên hoặc bên dưới trace (<a href="https://wcm-cce.cldnet.analog.com/media/en/training-seminars/tutorials/MT-094.pdf">ADI MT-094</a>), vì đó là đường có điện cảm vòng nhỏ nhất.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/pcb-return-path.svg" data-desc-position="bottom"><img alt="Return current with a solid reference plane and with a split plane" src="../img/pcb-return-path.svg"></a></p>
+<p>Khi mặt phẳng tham chiếu có khe chia (split) hoặc rãnh cắt ngang đường mạch, dòng hồi về phải đi vòng quanh khe. Diện tích vòng dòng tăng lên, kéo theo trở kháng gián đoạn, crosstalk và bức xạ nhiễu. Vì vậy:</p>
+<ul>
+<li>Không đi tín hiệu qua khe chia của mặt phẳng tham chiếu, và tránh tạo rãnh trên mặt phẳng đất (<a href="https://ti.com/lit/SCAA082">TI SCAA082A</a>).</li>
+<li>Khi trace chuyển lớp qua via, đặt via đất gần via tín hiệu để dòng hồi về chuyển được sang mặt phẳng mới (<a href="https://ti.com/lit/SCAA082">TI SCAA082A</a>).</li>
+<li>Kiểm tra cả các hàng via và anti-pad (lỗ khoét trên mặt phẳng quanh via), vì một dãy anti-pad liền nhau tạo thành rãnh cắt.</li>
+</ul>
+<h2 id="controlled-impedance-cho-tin-hieu-single-ended">Controlled impedance cho tín hiệu single-ended<a class="headerlink" href="#controlled-impedance-cho-tin-hieu-single-ended" title="Permanent link">¶</a></h2>
+<p>Đường mạch phải được xem là đường truyền (transmission line) khi độ trễ lan truyền một chiều bằng hoặc lớn hơn một nửa thời gian chuyển mạch (rise hoặc fall time) của tín hiệu (<a href="https://wcm-cce.cldnet.analog.com/media/en/training-seminars/tutorials/MT-094.pdf">ADI MT-094</a>). Tiêu chí phụ thuộc vào tốc độ cạnh, không phụ thuộc vào tần số clock. Với FR-4 có hằng số điện môi <span class="arithmatex">\(\varepsilon_r = 4.0\)</span>, độ trễ xấp xỉ 136 ps/in ở microstrip (lớp ngoài) và 170 ps/in ở stripline. Do đó tín hiệu có rise time 1 ns cần được xử lý như đường truyền khi microstrip dài từ khoảng 9 cm.</p>
+<p>Đường truyền cần trở kháng đặc trưng <span class="arithmatex">\(Z_0\)</span> được kiểm soát và được kết cuối (termination) phù hợp, nếu không tín hiệu phản xạ làm méo dạng sóng. Hai công thức xấp xỉ của IPC cho thấy ảnh hưởng của hình học, với <span class="arithmatex">\(W\)</span> là độ rộng trace, <span class="arithmatex">\(T\)</span> là độ dày đồng, <span class="arithmatex">\(H\)</span> là chiều cao trace so với mặt phẳng và <span class="arithmatex">\(B\)</span> là khoảng cách giữa hai mặt phẳng (<a href="https://wcm-cce.cldnet.analog.com/media/en/training-seminars/tutorials/MT-094.pdf">ADI MT-094</a>):</p>
+<div class="arithmatex">\[
+Z_{0,\text{microstrip}} \approx \frac{87}{\sqrt{\varepsilon_r + 1.41}} \ln\frac{5.98H}{0.8W + T}
+\qquad
+Z_{0,\text{stripline}} \approx \frac{60}{\sqrt{\varepsilon_r}} \ln\frac{1.9B}{0.8W + T}
+\]</div>
+<p>Trace càng rộng hoặc càng gần mặt phẳng thì <span class="arithmatex">\(Z_0\)</span> càng thấp. Công thức microstrip chính xác nhất trong khoảng 50 đến 100 Ω và có thể sai số trên 5%, công thức stripline có sai số thường khoảng 6%. Vì vậy chúng chỉ dùng để ước lượng. Kích thước cuối cùng được tính bằng công cụ giải trường (field solver) theo stackup của nhà sản xuất, và yêu cầu trở kháng được ghi trong ghi chú chế tạo.</p>
+<p>Giá trị mục tiêu do giao tiếp và linh kiện quy định. 50 Ω là giá trị thường gặp, ví dụ DDR3 trên dòng KeyStone yêu cầu 50 Ω ±5% (<a href="https://ti.com/document-viewer/lit/html/SPRABI1D/GUID-B0274B07-9FE5-4D7F-989D-45DE61D410B8">TI SPRABI1D</a>), trong khi LPDDR4 trên dòng AM62Ax dùng 40 Ω ±10% cho nối điểm tới điểm (<a href="https://www.ti.com/document-viewer/lit/html/SPRAD66A/GUID-E8DD1A6A-3287-41D7-A6F3-7AB991C56432">TI SPRAD66B</a>).</p>
+<h2 id="routing-bus-toc-o-cao">Routing bus tốc độ cao<a class="headerlink" href="#routing-bus-toc-o-cao" title="Permanent link">¶</a></h2>
+<p>Yêu cầu cân bằng chiều dài (length matching) xuất phát từ cách bộ thu lấy mẫu dữ liệu. Độ lệch thời gian lan truyền giữa các đường (skew) chỉ cần khống chế giữa những tín hiệu mà bộ thu không tự căn chỉnh được.</p>
+<h3 id="ddr">DDR<a class="headerlink" href="#ddr" title="Permanent link">¶</a></h3>
+<p>Bus DDR truyền dữ liệu song song và lấy mẫu theo strobe. Dữ liệu chia thành các byte lane, mỗi lane gồm 8 bit DQ, tín hiệu DM và cặp strobe DQS. Trên DDR3 và DDR4, địa chỉ, lệnh, điều khiển và clock đi theo topology fly-by: một đường đi lần lượt qua từng chip nhớ rồi tới điểm kết cuối, còn dữ liệu nối điểm tới điểm. Fly-by làm clock tới các chip vào những thời điểm khác nhau, nên bộ điều khiển phải thực hiện write leveling, tức là chỉnh thời điểm phát DQS theo từng byte lane (<a href="https://ti.com/lit/pdf/sprad06">TI SPRAD06C</a>).</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/pcb-ddr-flyby.svg" data-desc-position="bottom"><img alt="DDR fly-by topology for command and clock with point-to-point data lanes" src="../img/pcb-ddr-flyby.svg"></a></p>
+<p>Bảng dưới tóm tắt quy tắc DDR3 của TI cho dòng KeyStone, dùng làm ví dụ về dạng ràng buộc cần tìm trong tài liệu của SoC. Đơn vị mil bằng 0,0254 mm.</p>
+<table>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Quy tắc (DDR3, KeyStone)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Địa chỉ, lệnh so với clock</td>
+<td>Chiều dài tới từng chip nhớ khớp clock trong ±20 mil</td>
+</tr>
+<tr>
+<td>Stub trên đường fly-by</td>
+<td>Ngắn hơn 80 mil, lệch giữa các stub trong ±10 mil</td>
+</tr>
+<tr>
+<td>Dữ liệu trong một byte lane</td>
+<td>Khớp trong ±10 mil, cả lane đi cùng một lớp</td>
+</tr>
+<tr>
+<td>Via trên đường dữ liệu</td>
+<td>Tối đa 2 mỗi net, số via bằng nhau trong một lane</td>
+</tr>
+<tr>
+<td>Trở kháng</td>
+<td>50 Ω ±5% cho đường DQ, 100 Ω ±5% vi sai cho cặp DQS</td>
+</tr>
+<tr>
+<td>Khoảng cách</td>
+<td>Tâm tới tâm ít nhất 5 lần độ rộng trace; 4 lần chỉ dùng được tới 1066 MT/s</td>
+</tr>
+<tr>
+<td>Mặt phẳng tham chiếu</td>
+<td>Không có khe chia bên dưới bất kỳ đường DDR3 nào</td>
+</tr>
+</tbody>
+</table>
+<p>Nguồn: TI SPRABI1D, các mục <a href="https://ti.com/document-viewer/lit/html/SPRABI1D/GUID-2B1918AF-AF3A-4384-B606-15B4E2C7591A">quy tắc chung</a>, <a href="https://ti.com/document-viewer/lit/html/SPRABI1D/GUID-38C1FBC8-87AC-4342-ABFF-E765AA788D6D">địa chỉ và lệnh</a> và <a href="https://ti.com/document-viewer/lit/html/SPRABI1D/GUID-B0274B07-9FE5-4D7F-989D-45DE61D410B8">dữ liệu</a>. Tài liệu này cũng cho phép đổi chỗ các bit dữ liệu trong cùng một byte lane để đi dây dễ hơn, nhưng không cho đổi chỗ các đường địa chỉ.</p>
+<p>Các thế hệ bộ nhớ và dòng SoC khác có giới hạn khác, thường được cho theo đơn vị thời gian (ps) thay vì chiều dài. Khi quy đổi cần tính tốc độ lan truyền khác nhau giữa microstrip và stripline, độ trễ của via và chiều dài dây bên trong package.</p>
+<h3 id="pcie-va-jesd204">PCIe và JESD204<a class="headerlink" href="#pcie-va-jesd204" title="Permanent link">¶</a></h3>
+<p>PCIe và JESD204 là các giao tiếp nối tiếp (SerDes), mỗi lane là một cặp vi sai. Bộ thu có bộ đệm căn chỉnh giữa các lane, nên ràng buộc chiều dài chủ yếu nằm bên trong từng cặp.</p>
+<table>
+<thead>
+<tr>
+<th>Đường tín hiệu</th>
+<th>Trong cặp P/N</th>
+<th>Giữa các lane</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lane PCIe</td>
+<td>Khớp chặt, ví dụ không quá 5 mil (<a href="https://www.ti.com/lit/pdf/slaae45">TI SLAAE45</a>)</td>
+<td>Không cần cân bằng (<a href="https://www.ti.com/lit/pdf/slaae45">TI SLAAE45</a>)</td>
+</tr>
+<tr>
+<td>Lane dữ liệu JESD204B</td>
+<td>Theo datasheet của linh kiện</td>
+<td>Được phép lệch nhờ cơ chế lane alignment (<a href="https://ti.com/lit/pdf/snau139">TI SNAU139</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Với JESD204B, độ lệch giữa các lane được hấp thụ bởi elastic buffer ở bộ thu, và giới hạn là thời điểm nhả bộ đệm (release point) phải đến sau khi dữ liệu của mọi lane đã tới (<a href="https://ti.com/lit/SLYY057">TI SLYY057</a>). Phần cần khống chế là clock: ở subclass 1, tín hiệu đồng bộ SYSREF phải thỏa setup và hold so với device clock tại từng linh kiện, nên các đường device clock và SYSREF được cân bằng chiều dài với nhau (<a href="https://www.analog.com/en/resources/technical-articles/synchronizing-multiple-adcs-using-jesd204b.html">ADI</a>, <a href="https://ti.com/lit/pdf/snau139">TI SNAU139</a>).</p>
+<p>Trở kháng vi sai, cách đặt đoạn bù skew, tụ ghép AC và khoảng cách giữa các cặp được trình bày ở trang <a href="../differential-pair/">Cặp vi sai trên PCB</a>.</p>
+<h2 id="via-va-fanout-bga">Via và fanout BGA<a class="headerlink" href="#via-va-fanout-bga" title="Permanent link">¶</a></h2>
+<p>Via xuyên (through via) đi qua toàn bộ board, là loại rẻ nhất. Via mù (blind via) nối lớp ngoài với lớp trong, via chôn (buried via) chỉ nối các lớp trong, còn microvia là via nhỏ khoan bằng laser. Phần via thừa nằm ngoài hai lớp được nối tạo thành stub, gây phản xạ và cộng hưởng ở tần số cao. Stub được xử lý bằng cách chọn lớp đi dây, dùng via mù hoặc chôn, hoặc khoan bỏ phần thừa (backdrill) (<a href="https://ti.com/lit/SCAA082">TI SCAA082A</a>).</p>
+<p>Fanout là việc đưa tín hiệu từ các bi hàn (ball) của package BGA (ball grid array) ra các lớp đi dây. Có hai kiểu chính:</p>
+<ul>
+<li><strong>Dog-bone</strong>: một đoạn trace ngắn nối pad với via đặt ở khoảng giữa các pad. Đây là cách ít tốn chi phí, nhưng via xuyên chiếm chỗ đi dây ở mặt dưới (<a href="https://ti.com/lit/spraa99">TI SPRAA99C</a>).</li>
+<li><strong>Via-in-pad</strong>: via đặt ngay trong pad. Via phải được lấp đầy và mạ phẳng, nếu không thiếc bị hút vào lỗ và mối hàn bị rỗng.</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/pcb-bga-fanout.svg" data-desc-position="bottom"><img alt="BGA fanout with dog-bone and via-in-pad" src="../img/pcb-bga-fanout.svg"></a></p>
+<p>Bước bi (pitch) quyết định kiểu fanout và công nghệ PCB cần dùng. Hai ví dụ từ tài liệu TI:</p>
+<table>
+<thead>
+<tr>
+<th>Pitch</th>
+<th>Cách fanout trong ví dụ</th>
+<th>Loại pad</th>
+<th>Nguồn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0,5 mm</td>
+<td>Via lệch khỏi pad (dog-bone ngắn), khoan laser 5 mil, trace khoảng 3,2 mil; định tuyến hết trên board 6 lớp, không cần via-in-pad</td>
+<td>NSMD</td>
+<td><a href="https://ti.com/lit/pdf/sprabb3">TI SPRABB3</a></td>
+</tr>
+<tr>
+<td>0,4 mm</td>
+<td>Via-in-pad cho mọi bi trừ vành ngoài cùng, via được lấp và mạ phẳng</td>
+<td>SMD</td>
+<td><a href="https://ti.com/lit/pdf/SPRAAV1">TI SPRAAV1C</a></td>
+</tr>
+</tbody>
+</table>
+<p>NSMD (non-solder mask defined) là pad có lỗ mở solder mask lớn hơn phần đồng, SMD (solder mask defined) là pad bị solder mask phủ lên mép. Loại pad và kích thước phải theo khuyến nghị của nhà sản xuất package và quy trình hàn của nhà máy (xem <a href="../../manufacturing/smt/">SMT</a>).</p>
+<p>Tụ decoupling đặt càng gần chân nguồn càng tốt, thường ở mặt dưới ngay dưới BGA. Đường nối từ tụ tới mặt phẳng cần ngắn và rộng; dùng hai hoặc ba via cho mỗi đầu nối đất giúp giảm điện cảm (<a href="https://ti.com/lit/SCAA082">TI SCAA082A</a>). Cách chọn giá trị tụ thuộc về thiết kế <a href="../../power/power/">nguồn</a> và <a href="../../passives/passives/">linh kiện thụ động</a>.</p>
+<h2 id="emiemc-co-ban">EMI/EMC cơ bản<a class="headerlink" href="#emiemc-co-ban" title="Permanent link">¶</a></h2>
+<p>EMI (electromagnetic interference) là nhiễu điện từ, còn EMC (electromagnetic compatibility) là khả năng thiết bị không gây nhiễu quá mức và không bị nhiễu làm hoạt động sai. Ở mức PCB, hai nguồn bức xạ chính là vòng dòng có diện tích lớn (bức xạ kiểu differential mode) và dòng common-mode chạy ra cáp nối ngoài. Các biện pháp layout tương ứng:</p>
+<table>
+<thead>
+<tr>
+<th>Biện pháp</th>
+<th>Tác dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mặt phẳng tham chiếu liền mạch, via đất tại điểm chuyển lớp</td>
+<td>Giữ vòng dòng hồi về nhỏ</td>
+</tr>
+<tr>
+<td>Đi tín hiệu nhanh ở stripline</td>
+<td>Trường điện từ nằm giữa hai mặt phẳng, giảm phát xạ</td>
+</tr>
+<tr>
+<td>Chọn linh kiện phát và điện trở nối tiếp để cạnh tín hiệu không nhanh hơn mức cần thiết</td>
+<td>Giảm thành phần tần số cao</td>
+</tr>
+<tr>
+<td>Giữ clock và tín hiệu chuyển mạch nhanh xa mép board và connector</td>
+<td>Giảm ghép nhiễu ra cáp</td>
+</tr>
+<tr>
+<td>Đặt linh kiện chống phóng tĩnh điện (ESD), cuộn chặn common-mode và lọc sát connector</td>
+<td>Chặn nhiễu tại điểm vào và ra board</td>
+</tr>
+<tr>
+<td>Decoupling gần chân nguồn</td>
+<td>Cấp dòng chuyển mạch tại chỗ, giảm nhiễu trên mặt phẳng nguồn</td>
+</tr>
+</tbody>
+</table>
 <div class="admonition todo">
-<p class="admonition-title">Trang chưa hoàn thành</p>
-<p>Các phần còn thiếu:</p>
-<ul>
-<li>Stackup, mặt phẳng nguồn/đất, return path</li>
-<li>Controlled impedance cho tín hiệu single-ended</li>
-<li>Routing DDR, PCIe, JESD: length matching, skew</li>
-<li>Via, fanout BGA</li>
-<li>EMI/EMC cơ bản</li>
-</ul>
+<p class="admonition-title">Chưa kiểm chứng</p>
+<p>Hai nguồn bức xạ nêu trên và các biện pháp về mép board, điện trở nối tiếp, ESD, cuộn chặn common-mode và lọc tại connector là thực hành phổ biến, chưa được đối chiếu với tài liệu gốc.</p>
 </div>
+<p>EMC được kiểm chứng bằng đo thực tế theo tiêu chuẩn áp dụng cho sản phẩm. Việc rà soát các mục trên trong buổi layout review (xem <a href="../../product_dev/product-dev/">Quy trình phát triển sản phẩm phần cứng</a>) giúp giảm rủi ro phải sửa board sau khi đo.</p>
 <h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">¶</a></h2>
 <ul>
-<li>Tổng quan: <a href="../../">Hardware Design</a>.</li>
-<li><a href="../differential-pair/">Cặp vi sai trên PCB</a>.</li>
+<li><a href="../../../lnx_es/clock_synth/clock-synth/">Clock synthesizer và network synchronizer</a> (Embedded): nguồn clock và yêu cầu layout, jitter.</li>
+<li><a href="../../../lnx_es/networking/link_layer/">Link layer</a> (Embedded): Ethernet ở góc độ thiết bị và network stack.</li>
+<li><a href="../differential-pair/">Cặp vi sai trên PCB</a>, <a href="../../bringup/bringup/">Bring-up &amp; Debug</a> và <a href="../../">Hardware Design</a> (Hardware Design).</li>
+</ul>
+<h2 id="tai-lieu-tham-khao">Tài liệu tham khảo<a class="headerlink" href="#tai-lieu-tham-khao" title="Permanent link">¶</a></h2>
+<ul>
+<li>Texas Instruments, <a href="https://ti.com/lit/SCAA082">SCAA082A: High-Speed Layout Guidelines</a>, 11/2006, sửa đổi 08/2017.</li>
+<li>Analog Devices, <a href="https://wcm-cce.cldnet.analog.com/media/en/training-seminars/tutorials/MT-094.pdf">MT-094: Microstrip and Stripline Design</a>, Rev. 0, 01/2009.</li>
+<li>Texas Instruments, <a href="https://ti.com/document-viewer/lit/html/SPRABI1D/GUID-2B1918AF-AF3A-4384-B606-15B4E2C7591A">SPRABI1D: DDR3 Design Requirements for KeyStone Devices</a>, 01/2018, sửa đổi 07/2022.</li>
+<li>Texas Instruments, <a href="https://ti.com/lit/pdf/sprad06">SPRAD06C: AM62x, AM62Lx DDR Board Design and Layout Guidelines</a>, 03/2022, sửa đổi 03/2025.</li>
+<li>Texas Instruments, <a href="https://www.ti.com/document-viewer/lit/html/SPRAD66A/GUID-E8DD1A6A-3287-41D7-A6F3-7AB991C56432">SPRAD66B: AM62Ax, AM62Px, AM62Dx LPDDR4 Board Design and Layout Guidelines</a>, 02/2023, sửa đổi 12/2024.</li>
+<li>Texas Instruments, <a href="https://www.ti.com/lit/pdf/slaae45">SLAAE45: TMUXHS4412 PCIe layout guidelines</a>, 09/2021.</li>
+<li>Texas Instruments, <a href="https://ti.com/lit/pdf/snau139">SNAU139: JESD204B Start Up, Configuration Requirements and Debug</a>, 10/2012.</li>
+<li>Texas Instruments, <a href="https://ti.com/lit/SLYY057">SLYY057B: Ready to make the jump to JESD204B?</a>, 04/2015.</li>
+<li>Analog Devices, <a href="https://www.analog.com/en/resources/technical-articles/synchronizing-multiple-adcs-using-jesd204b.html">Synchronizing Multiple ADCs Using JESD204B</a>.</li>
+<li>Texas Instruments, <a href="https://ti.com/lit/pdf/sprabb3">SPRABB3: PCB Design Guidelines for 0.5mm Package-on-Package Applications Processor, Part I</a>, 06/2010.</li>
+<li>Texas Instruments, <a href="https://ti.com/lit/pdf/SPRAAV1">SPRAAV1C: PCB Design Guidelines for 0.4mm Package-On-Package Packages, Part I</a>, 05/2009, sửa đổi 03/2020.</li>
+<li>Texas Instruments, <a href="https://ti.com/lit/spraa99">SPRAA99C: nFBGA Packaging</a>, 03/2008, sửa đổi 05/2021.</li>
 </ul>
 
 
@@ -15404,7 +15792,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 17, 2026 07:01:44 UTC">November 17, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 23:34:55 UTC">December 15, 2026</span>
   </span>
 
     

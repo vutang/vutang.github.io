@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 342" role="img" font-family="DejaVu Sans, sans-serif">
+<rect x="0" y="0" width="760" height="320" rx="8" fill="#ffffff"/>
+<title>Return current follows the trace over a solid plane but detours around a gap in a split plane.</title>
+<defs><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2e7d4f"/></marker></defs>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs>
+<text x="194" y="32" font-size="16" fill="#1f2d3d" text-anchor="middle" font-weight="bold">Solid plane</text>
+<rect x="24" y="50" width="340" height="200" rx="0" fill="#e8eef8" stroke="#2f5d9e" stroke-width="1.5"/>
+<line x1="64" y1="100" x2="324" y2="100" stroke="#d98c3f" stroke-width="7" />
+<circle cx="64" cy="100" r="9" fill="#1f2d3d" stroke="none" stroke-width="2"/>
+<circle cx="324" cy="100" r="9" fill="#1f2d3d" stroke="none" stroke-width="2"/>
+<text x="64" y="80" font-size="13" fill="#1f2d3d" text-anchor="middle">driver</text>
+<text x="324" y="80" font-size="13" fill="#1f2d3d" text-anchor="middle">receiver</text>
+<path d="M324 114 L74 114" fill="none" stroke="#2e7d4f" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#ag)"/>
+<text x="194" y="140" font-size="13" fill="#2e7d4f" text-anchor="middle">return current under the trace</text>
+<text x="566" y="32" font-size="16" fill="#1f2d3d" text-anchor="middle" font-weight="bold">Split plane</text>
+<rect x="396" y="50" width="162" height="200" rx="0" fill="#e8eef8" stroke="#2f5d9e" stroke-width="1.5"/>
+<rect x="574" y="50" width="162" height="200" rx="0" fill="#e8eef8" stroke="#2f5d9e" stroke-width="1.5"/>
+<text x="566" y="272" font-size="13" fill="#c0392b" text-anchor="middle">gap in the reference plane</text>
+<line x1="566" y1="254" x2="566" y2="242" stroke="#c0392b" stroke-width="1.5" />
+<line x1="436" y1="100" x2="696" y2="100" stroke="#d98c3f" stroke-width="7" />
+<circle cx="436" cy="100" r="9" fill="#1f2d3d" stroke="none" stroke-width="2"/>
+<circle cx="696" cy="100" r="9" fill="#1f2d3d" stroke="none" stroke-width="2"/>
+<text x="436" y="80" font-size="13" fill="#1f2d3d" text-anchor="middle">driver</text>
+<text x="696" y="80" font-size="13" fill="#1f2d3d" text-anchor="middle">receiver</text>
+<path d="M696 116 L588 116 L588 226 L544 226 L544 116 L446 116" fill="none" stroke="#c0392b" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#ar)"/>
+<text x="658" y="190" font-size="13" fill="#c0392b" text-anchor="middle">large loop</text>
+<line x1="24" y1="298" x2="56" y2="298" stroke="#d98c3f" stroke-width="7" />
+<text x="64" y="303" font-size="13" fill="#1f2d3d" text-anchor="start">signal trace (top view)</text>
+<line x1="280" y1="298" x2="312" y2="298" stroke="#2c3a42" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="320" y="303" font-size="13" fill="#1f2d3d" text-anchor="start">return current on the plane below</text>
+<text id="wm" x="751.2" y="335.4" text-anchor="end" font-size="11" font-family="DejaVu Sans, sans-serif" style="fill:#888;fill-opacity:0.55">note.vutang.dev</text>
+</svg>
