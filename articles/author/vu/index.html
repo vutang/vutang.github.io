@@ -15250,6 +15250,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#log-toc-o-oc-ghi-va-tuoi-tho-the-sd-trong-he-thong-nhung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log, tốc độ đọc ghi và tuổi thọ thẻ SD trong hệ thống nhúng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tu-cau-hinh-tay-en-playbook-quan-ly-home-lab-bang-ansible" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -15293,17 +15304,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#oi-kernel-khong-can-reboot-kmorph-multikernel-va-cuoc-ua-live-update" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Đổi kernel không cần reboot: kmorph, multikernel và cuộc đua live update
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -15318,6 +15318,57 @@
       <header class="md-typeset">
         <h1 id="vu-tang">Vu Tang<a class="headerlink" href="#vu-tang" title="Permanent link">¶</a></h1>
       </header>
+      
+        <article class="md-post md-post--excerpt">
+  <header class="md-post__header">
+    
+      <nav class="md-post__authors md-typeset">
+        
+          <span class="md-author">
+            <img src="https://github.com/vutang.png?size=128" alt="Vu Tang">
+          </span>
+        
+      </nav>
+    
+    <div class="md-post__meta md-meta">
+      <ul class="md-meta__list">
+        <li class="md-meta__item">
+          <time datetime="2026-12-15 00:00:00+00:00">Dec 15, 2026</time></li>
+        
+        
+          <li class="md-meta__item">
+            in
+            
+              <a href="../../category/embedded/" class="md-meta__link">Embedded</a></li>
+        
+        
+          
+          <li class="md-meta__item">
+            
+              16 min read
+            
+          </li>
+        
+        
+      </ul>
+      
+    </div>
+  </header>
+  <div class="md-post__content md-typeset">
+    <h2 id="log-toc-o-oc-ghi-va-tuoi-tho-the-sd-trong-he-thong-nhung"><a class="toclink" href="../../2026/12/15/sd-card-logging-endurance/">Log, tốc độ đọc ghi và tuổi thọ thẻ SD trong hệ thống nhúng</a></h2>
+<p><img alt="SD card logging and endurance" class="article-cover" src="../../img/cover-sd-card-logging-endurance.svg"></p>
+<p>Thẻ SD là bộ nhớ chính của nhiều board nhúng giá rẻ, và log là nguồn ghi đều đặn nhất trên các board đó: hệ thống ghi log liên tục kể cả khi không có tải. Bài viết trình bày vì sao các lần ghi nhỏ và thường xuyên của log tốn tuổi thọ thẻ nhiều hơn dung lượng log cho thấy, vì sao các mức tốc độ in trên thẻ không phản ánh loại tải này, và cách ước lượng tuổi thọ từ lượng ghi đo được. Số liệu minh họa lấy từ một Raspberry Pi 4 chạy Home Assistant, đo trong tháng 12/2026.</p>
+
+    
+      <nav class="md-post__action">
+        <a href="../../2026/12/15/sd-card-logging-endurance/">
+          Continue reading
+        </a>
+      </nav>
+    
+    
+  </div>
+</article>
       
         <article class="md-post md-post--excerpt">
   <header class="md-post__header">
@@ -15517,57 +15568,6 @@
     
       <nav class="md-post__action">
         <a href="../../2026/11/18/i3c-protocol-linux/">
-          Continue reading
-        </a>
-      </nav>
-    
-    
-  </div>
-</article>
-      
-        <article class="md-post md-post--excerpt">
-  <header class="md-post__header">
-    
-      <nav class="md-post__authors md-typeset">
-        
-          <span class="md-author">
-            <img src="https://github.com/vutang.png?size=128" alt="Vu Tang">
-          </span>
-        
-      </nav>
-    
-    <div class="md-post__meta md-meta">
-      <ul class="md-meta__list">
-        <li class="md-meta__item">
-          <time datetime="2026-11-11 00:00:00+00:00">Nov 11, 2026</time></li>
-        
-        
-          <li class="md-meta__item">
-            in
-            
-              <a href="../../category/linux-kernel/" class="md-meta__link">Linux Kernel</a></li>
-        
-        
-          
-          <li class="md-meta__item">
-            
-              17 min read
-            
-          </li>
-        
-        
-      </ul>
-      
-    </div>
-  </header>
-  <div class="md-post__content md-typeset">
-    <h2 id="oi-kernel-khong-can-reboot-kmorph-multikernel-va-cuoc-ua-live-update"><a class="toclink" href="../../2026/11/11/kernel-live-update-kmorph/">Đổi kernel không cần reboot: kmorph, multikernel và cuộc đua live update</a></h2>
-<p><img alt="Linux kernel" class="article-cover" src="../../img/cover-kernel-live-update-kmorph.svg"></p>
-<p>Thay kernel Linux mà máy vẫn chạy, không mất dịch vụ, đang dần thành hiện thực. Năm 2025–2026 có hai hướng cùng dựa trên kexec. Hướng <strong>tuần tự</strong> (KHO/LUO) đã vào mainline nhờ Google và Amazon. Hướng <strong>song song</strong> (multikernel) còn nằm ngoài tree. Bài trình bày bức tranh chung trước: chi phí của reboot, nền tảng kexec và KHO, hai hướng LUO và multikernel, so sánh với các cách làm khác và các tranh luận trên LKML. Sau đó bài đi vào <a href="https://github.com/multikernel/kmorph">kmorph</a>, một công cụ cụ thể dùng multikernel để thay kernel, và kết thúc bằng góc nhìn cho 5G RAN và hệ thống nhúng.</p>
-
-    
-      <nav class="md-post__action">
-        <a href="../../2026/11/11/kernel-live-update-kmorph/">
           Continue reading
         </a>
       </nav>
