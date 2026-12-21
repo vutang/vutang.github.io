@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Các cơ chế thời gian mà driver sử dụng: jiffies, timer_list, hrtimer, các hàm delay và sleep, clocksource và clockevent.">
+        <meta name="description" content="Các cơ chế thời gian mà driver sử dụng: jiffies, timer_list, hrtimer, các hàm delay và sleep, timeout khi chờ, clocksource và clockevent.">
       
       
         <meta name="author" content="Vu Tang">
@@ -73,7 +73,7 @@
   
 <meta property="og:type" content="website">
 <meta property="og:title" content="Timer và delay trong kernel - Vu Tang's Docs">
-<meta property="og:description" content="Các cơ chế thời gian mà driver sử dụng: jiffies, timer_list, hrtimer, các hàm delay và sleep, clocksource và clockevent.">
+<meta property="og:description" content="Các cơ chế thời gian mà driver sử dụng: jiffies, timer_list, hrtimer, các hàm delay và sleep, timeout khi chờ, clocksource và clockevent.">
 <meta property="og:image" content="https://note.vutang.dev/assets/images/social/lnx_kernel/time/time.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -81,7 +81,7 @@
 <meta property="og:url" content="https://note.vutang.dev/lnx_kernel/time/time/">
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:title" content="Timer và delay trong kernel - Vu Tang's Docs">
-<meta property="twitter:description" content="Các cơ chế thời gian mà driver sử dụng: jiffies, timer_list, hrtimer, các hàm delay và sleep, clocksource và clockevent.">
+<meta property="twitter:description" content="Các cơ chế thời gian mà driver sử dụng: jiffies, timer_list, hrtimer, các hàm delay và sleep, timeout khi chờ, clocksource và clockevent.">
 <meta property="twitter:image" content="https://note.vutang.dev/assets/images/social/lnx_kernel/time/time.png">
 <link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
@@ -5056,7 +5056,7 @@
   <span class="md-ellipsis">
     
   
-    Timer &amp; Delay (WIP)
+    Timer &amp; Delay
   
 
     
@@ -5074,7 +5074,7 @@
   <span class="md-ellipsis">
     
   
-    Timer &amp; Delay (WIP)
+    Timer &amp; Delay
   
 
     
@@ -5100,10 +5100,87 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#jiffies-va-hz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jiffies và HZ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#timer-o-phan-giai-thap-timer_list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timer độ phân giải thấp (timer_list)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#high-resolution-timer-hrtimer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        High-resolution timer (hrtimer)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chon-ham-delay-va-sleep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn hàm delay và sleep
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#timeout-khi-cho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timeout khi chờ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nen-tang-clocksource-clockevent-va-tick" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nền tảng: clocksource, clockevent và tick
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
         Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tài liệu tham khảo
       
     </span>
   </a>
@@ -15345,10 +15422,87 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#jiffies-va-hz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jiffies và HZ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#timer-o-phan-giai-thap-timer_list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timer độ phân giải thấp (timer_list)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#high-resolution-timer-hrtimer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        High-resolution timer (hrtimer)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chon-ham-delay-va-sleep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn hàm delay và sleep
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#timeout-khi-cho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timeout khi chờ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nen-tang-clocksource-clockevent-va-tick" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nền tảng: clocksource, clockevent và tick
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
         Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tài liệu tham khảo
       
     </span>
   </a>
@@ -15401,16 +15555,299 @@
 
 
 <h1 id="timer-va-delay-trong-kernel">Timer và delay trong kernel<a class="headerlink" href="#timer-va-delay-trong-kernel" title="Permanent link">¶</a></h1>
-<p>Trang này trình bày các cơ chế thời gian mà driver dùng trực tiếp.</p>
+<p>Trang này trình bày các cơ chế thời gian mà driver dùng trực tiếp. Thứ tự: đơn vị thời gian jiffies và <code>HZ</code>, timer độ phân giải thấp (<code>timer_list</code>), high-resolution timer (hrtimer), chọn hàm delay và sleep theo ngữ cảnh, timeout khi chờ sự kiện, và cuối cùng là nền tảng bên dưới gồm clocksource, clockevent và tick.</p>
+<p>Tên hàm và hành vi trong trang đối chiếu với tài liệu và header của nhánh phát triển (các nguồn ghi phiên bản 7.3 đến 7.4, xem mục Tài liệu tham khảo cuối trang). Kernel cũ hơn có thể dùng tên khác, ví dụ <code>del_timer</code> thay cho <code>timer_delete</code>.</p>
+<h2 id="jiffies-va-hz">Jiffies và HZ<a class="headerlink" href="#jiffies-va-hz" title="Permanent link">¶</a></h2>
+<p>Kernel đếm thời gian bằng biến <code>jiffies</code>, tăng một đơn vị sau mỗi tick của bộ định thời hệ thống. Số tick mỗi giây là <code>HZ</code>, chọn khi build kernel (<code>CONFIG_HZ</code>). Độ phân giải của <code>jiffies</code> là <code>1/HZ</code> giây, nên timeout tính bằng jiffies chỉ chính xác ở mức đó.</p>
+<p>Giá trị khởi đầu <code>INITIAL_JIFFIES</code> được đặt sao cho bộ đếm 32 bit tràn khoảng 5 phút sau khi boot, để lỗi do tràn lộ ra sớm. Vì vậy không so sánh jiffies bằng toán tử thông thường. Dùng các macro an toàn khi tràn:</p>
+<ul>
+<li><code>time_after(a, b)</code>: đúng khi <code>a</code> muộn hơn <code>b</code>.</li>
+<li><code>time_before(a, b)</code>: tương đương <code>time_after(b, a)</code>.</li>
+<li><code>msecs_to_jiffies(ms)</code>, <code>usecs_to_jiffies(us)</code>, <code>jiffies_to_msecs(j)</code>: đổi đơn vị. Giá trị âm hoặc quá lớn khi đổi sang jiffies cho kết quả <code>MAX_JIFFY_OFFSET</code>, nghĩa là timeout vô hạn.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">deadline</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">jiffies</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">msecs_to_jiffies</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="p">(</span><span class="n">readl</span><span class="p">(</span><span class="n">base</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">STATUS</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">READY</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">time_after</span><span class="p">(</span><span class="n">jiffies</span><span class="p">,</span><span class="w"> </span><span class="n">deadline</span><span class="p">))</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="o">-</span><span class="n">ETIMEDOUT</span><span class="p">;</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">cpu_relax</span><span class="p">();</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">}</span>
+</code></pre></div>
+<h2 id="timer-o-phan-giai-thap-timer_list">Timer độ phân giải thấp (timer_list)<a class="headerlink" href="#timer-o-phan-giai-thap-timer_list" title="Permanent link">¶</a></h2>
+<p><code>struct timer_list</code> là timer dựa trên jiffies, còn gọi là timer wheel. Callback chạy ở ngữ cảnh softirq, nên không được ngủ (xem <a href="../../interrupt/interrupt/">Interrupt và bottom half</a>).</p>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Công dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>timer_setup(timer, callback, flags)</code></td>
+<td>Khởi tạo timer động</td>
+</tr>
+<tr>
+<td><code>DEFINE_TIMER(name, function)</code></td>
+<td>Khai báo và khởi tạo timer tĩnh, flags bằng 0</td>
+</tr>
+<tr>
+<td><code>mod_timer(timer, expires)</code></td>
+<td>Đặt hoặc dời thời điểm hết hạn (tính bằng jiffies)</td>
+</tr>
+<tr>
+<td><code>add_timer(timer)</code></td>
+<td>Kích hoạt timer đã đặt <code>expires</code></td>
+</tr>
+<tr>
+<td><code>timer_delete(timer)</code></td>
+<td>Hủy timer, không chờ callback đang chạy</td>
+</tr>
+<tr>
+<td><code>timer_delete_sync(timer)</code></td>
+<td>Hủy timer và chờ callback đang chạy ở CPU khác kết thúc</td>
+</tr>
+<tr>
+<td><code>timer_shutdown_sync(timer)</code></td>
+<td>Hủy và không cho kích hoạt lại, dùng khi giải phóng</td>
+</tr>
+<tr>
+<td><code>timer_pending(timer)</code></td>
+<td>Cho biết timer đang chờ hay không</td>
+</tr>
+</tbody>
+</table>
+<p>Trong callback, <code>timer_container_of(var, timer, field)</code> lấy lại con trỏ tới struct chứa timer.</p>
+<p>Các flag đáng chú ý:</p>
+<ul>
+<li><code>TIMER_DEFERRABLE</code>: timer không đánh thức CPU đang idle, chạy ở lần đánh thức tiếp theo.</li>
+<li><code>TIMER_PINNED</code>: giữ timer trên CPU đã đặt nó. <code>mod_timer</code> và <code>add_timer</code> luôn dùng CPU hiện tại, muốn đặt sang CPU khác phải dùng <code>add_timer_on</code>.</li>
+<li><code>TIMER_IRQSAFE</code>: callback chạy khi đã tắt ngắt, nhờ đó có thể gọi <code>timer_delete_sync</code> từ trình xử lý ngắt.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">my_dev</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">timer_list</span><span class="w"> </span><span class="n">poll_timer</span><span class="p">;</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="cm">/* ... */</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">};</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">my_poll</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">timer_list</span><span class="w"> </span><span class="o">*</span><span class="n">t</span><span class="p">)</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">{</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">my_dev</span><span class="w"> </span><span class="o">*</span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timer_container_of</span><span class="p">(</span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">poll_timer</span><span class="p">);</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="cm">/* đọc trạng thái, không được ngủ */</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="n">mod_timer</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d</span><span class="o">-&gt;</span><span class="n">poll_timer</span><span class="p">,</span><span class="w"> </span><span class="n">jiffies</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">msecs_to_jiffies</span><span class="p">(</span><span class="mi">50</span><span class="p">));</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="p">}</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="cm">/* probe */</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="n">timer_setup</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d</span><span class="o">-&gt;</span><span class="n">poll_timer</span><span class="p">,</span><span class="w"> </span><span class="n">my_poll</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="n">mod_timer</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d</span><span class="o">-&gt;</span><span class="n">poll_timer</span><span class="p">,</span><span class="w"> </span><span class="n">jiffies</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">msecs_to_jiffies</span><span class="p">(</span><span class="mi">50</span><span class="p">));</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="cm">/* remove */</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="n">timer_shutdown_sync</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d</span><span class="o">-&gt;</span><span class="n">poll_timer</span><span class="p">);</span>
+</code></pre></div>
+<h2 id="high-resolution-timer-hrtimer">High-resolution timer (hrtimer)<a class="headerlink" href="#high-resolution-timer-hrtimer" title="Permanent link">¶</a></h2>
+<p>hrtimer tách khỏi timer wheel để đạt độ phân giải cao. Thời gian biểu diễn bằng <code>ktime_t</code> (nano giây, 64 bit), không gắn với jiffies. Các timer đang chờ nằm trong cây đỏ đen (red-black tree) sắp theo thời điểm hết hạn. Người dùng chính là <code>nanosleep</code>, interval timer, POSIX timer, cùng driver hoặc subsystem cần sự kiện đúng giờ.</p>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Công dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hrtimer_setup(timer, function, clock_id, mode)</code></td>
+<td>Khởi tạo, gắn callback, chọn clock (ví dụ <code>CLOCK_MONOTONIC</code>)</td>
+</tr>
+<tr>
+<td><code>hrtimer_start(timer, time, mode)</code></td>
+<td>Kích hoạt tại thời điểm tuyệt đối hoặc sau khoảng tương đối tùy <code>mode</code></td>
+</tr>
+<tr>
+<td><code>hrtimer_cancel(timer)</code></td>
+<td>Hủy và chờ callback đang chạy kết thúc</td>
+</tr>
+<tr>
+<td><code>hrtimer_try_to_cancel(timer)</code></td>
+<td>Hủy nếu không phải chờ callback</td>
+</tr>
+<tr>
+<td><code>hrtimer_forward_now(timer, interval)</code></td>
+<td>Dời thời điểm hết hạn tới sau thời điểm hiện tại, dùng để lặp lại</td>
+</tr>
+</tbody>
+</table>
+<p>Callback trả về <code>enum hrtimer_restart</code>: <code>HRTIMER_NORESTART</code> cho timer một lần, <code>HRTIMER_RESTART</code> sau khi đã dời hạn bằng <code>hrtimer_forward_now()</code> cho timer lặp.</p>
+<p>Các bit của <code>mode</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Bit</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HRTIMER_MODE_ABS</code> / <code>HRTIMER_MODE_REL</code></td>
+<td>Thời điểm tuyệt đối hoặc tương đối</td>
+</tr>
+<tr>
+<td><code>HRTIMER_MODE_PINNED</code></td>
+<td>Giữ timer trên CPU đã đặt</td>
+</tr>
+<tr>
+<td><code>HRTIMER_MODE_SOFT</code></td>
+<td>Callback chạy ở softirq</td>
+</tr>
+<tr>
+<td><code>HRTIMER_MODE_HARD</code></td>
+<td>Callback chạy ở hard interrupt</td>
+</tr>
+</tbody>
+</table>
+<p>Các bit kết hợp được, ví dụ <code>HRTIMER_MODE_REL_PINNED</code>. Không có <code>CONFIG_HIGH_RES_TIMERS</code>, hrtimer và các hàm sleep chỉ có độ phân giải jiffies.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">static</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">hrtimer_restart</span><span class="w"> </span><span class="nf">my_tick</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">hrtimer</span><span class="w"> </span><span class="o">*</span><span class="n">t</span><span class="p">)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="p">{</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="cm">/* công việc ngắn, không được ngủ */</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="n">hrtimer_forward_now</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">ms_to_ktime</span><span class="p">(</span><span class="mi">10</span><span class="p">));</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">HRTIMER_RESTART</span><span class="p">;</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="p">}</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">hrtimer_setup</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d</span><span class="o">-&gt;</span><span class="n">tmr</span><span class="p">,</span><span class="w"> </span><span class="n">my_tick</span><span class="p">,</span><span class="w"> </span><span class="n">CLOCK_MONOTONIC</span><span class="p">,</span><span class="w"> </span><span class="n">HRTIMER_MODE_REL</span><span class="p">);</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">hrtimer_start</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d</span><span class="o">-&gt;</span><span class="n">tmr</span><span class="p">,</span><span class="w"> </span><span class="n">ms_to_ktime</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span><span class="w"> </span><span class="n">HRTIMER_MODE_REL</span><span class="p">);</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="cm">/* remove */</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">hrtimer_cancel</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d</span><span class="o">-&gt;</span><span class="n">tmr</span><span class="p">);</span>
+</code></pre></div>
 <div class="admonition todo">
-<p class="admonition-title">Trang chưa hoàn thành</p>
-<p>Các phần còn thiếu: jiffies và <code>HZ</code>, timer độ phân giải thấp (<code>timer_list</code>), high-resolution timer (hrtimer), chọn giữa <code>udelay</code>, <code>usleep_range</code> và <code>msleep</code> theo ngữ cảnh, timeout khi chờ (<code>wait_event_timeout</code>, <code>wait_for_completion_timeout</code>), nền tảng bên dưới gồm clocksource, clockevent và tick.</p>
+<p class="admonition-title">Chưa kiểm chứng</p>
+<p>Ngữ cảnh chạy mặc định của callback khi không có <code>HRTIMER_MODE_SOFT</code> hoặc <code>HRTIMER_MODE_HARD</code> chưa được đối chiếu với mã nguồn. Trên kernel cũ hơn, <code>hrtimer_setup</code> có tên <code>hrtimer_init</code> và callback gán riêng qua trường <code>function</code>. Đoạn code trong trang chưa được build và chạy thử trong module.</p>
 </div>
+<h2 id="chon-ham-delay-va-sleep">Chọn hàm delay và sleep<a class="headerlink" href="#chon-ham-delay-va-sleep" title="Permanent link">¶</a></h2>
+<p>Có ba họ hàm, khác nhau ở cách chờ và ngữ cảnh dùng được:</p>
+<table>
+<thead>
+<tr>
+<th>Họ hàm</th>
+<th>Cơ chế</th>
+<th>Dùng trong atomic context</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ndelay</code>, <code>udelay</code>, <code>mdelay</code></td>
+<td>Busy-wait (quay vòng chiếm CPU)</td>
+<td>Có</td>
+<td>Có thể kết thúc sớm do ước lượng <code>loops_per_jiffy</code>, cache hoặc đổi xung nhịp CPU</td>
+</tr>
+<tr>
+<td><code>usleep_range</code>, <code>usleep_range_idle</code></td>
+<td>Dựa trên hrtimer</td>
+<td>Không</td>
+<td>Chính xác cả với khoảng ngắn và dài, khoảng min/max cho phép gộp các lần đánh thức</td>
+</tr>
+<tr>
+<td><code>msleep</code>, <code>msleep_interruptible</code>, <code>ssleep</code></td>
+<td>Dựa trên timer wheel (jiffies)</td>
+<td>Không</td>
+<td>Phù hợp khoảng dài, sai lệch tới 12,5%. <code>msleep_interruptible</code> có thể trả về sớm khi có signal</td>
+</tr>
+<tr>
+<td><code>fsleep</code></td>
+<td>Tự chọn một trong các họ trên</td>
+<td>Không</td>
+<td>Sai lệch tối đa 25%</td>
+</tr>
+</tbody>
+</table>
+<p>Thứ tự chọn trong ngữ cảnh được phép ngủ, theo tài liệu kernel:</p>
+<ol>
+<li>Chưa chắc chọn gì thì dùng <code>fsleep()</code>. Hàm dùng <code>udelay</code> cho khoảng tới 10 µs, <code>usleep_range</code> khi <code>msleep</code> sẽ sai lệch quá 25%, và <code>msleep</code> cho các trường hợp còn lại.</li>
+<li>Ưu tiên <code>msleep()</code> hoặc <code>ssleep()</code> khi độ chính xác thấp chấp nhận được.</li>
+<li>Dùng <code>usleep_range(min, max)</code> khi cần chính xác hơn <code>msleep</code>. Khoảng giữa <code>min</code> và <code>max</code> càng rộng, kernel càng gộp được nhiều lần đánh thức.</li>
+<li>Chỉ dùng <code>udelay()</code> cho khoảng rất ngắn, cỡ ngắn hơn chi phí đặt hrtimer và vào scheduler (tài liệu ước lượng khoảng 10 µs).</li>
+</ol>
+<p>Trong atomic context (spinlock, ngắt, softirq), chỉ dùng được họ <code>delay</code>. <code>mdelay</code> dành cho khoảng vượt <code>MAX_UDELAY_MS</code> (mặc định 5 ms) để tránh tràn số. Delay dài trong atomic context nên được xem lại: nếu có thể chuyển sang context được ngủ thì dùng <code>msleep</code>.</p>
+<h2 id="timeout-khi-cho">Timeout khi chờ<a class="headerlink" href="#timeout-khi-cho" title="Permanent link">¶</a></h2>
+<p>Khi chờ một sự kiện từ ngắt, nên chờ bằng wait queue hoặc completion kèm timeout thay vì polling. Timeout tính bằng jiffies, đổi từ mili giây bằng <code>msecs_to_jiffies()</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Hàm</th>
+<th>Giá trị trả về</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wait_event_timeout(wq, cond, timeout)</code></td>
+<td><code>0</code> nếu hết timeout mà <code>cond</code> còn sai; <code>1</code> nếu <code>cond</code> đúng đúng lúc hết timeout; ngược lại là số jiffies còn lại (tối thiểu 1)</td>
+</tr>
+<tr>
+<td><code>wait_event_interruptible_timeout(...)</code></td>
+<td>Như trên, thêm <code>-ERESTARTSYS</code> khi bị signal ngắt</td>
+</tr>
+<tr>
+<td><code>wait_for_completion_timeout(x, timeout)</code></td>
+<td><code>0</code> khi hết timeout; ngược lại dương (số jiffies còn lại, tối thiểu 1)</td>
+</tr>
+<tr>
+<td><code>wait_for_completion_interruptible_timeout(x, timeout)</code></td>
+<td>Như trên, thêm <code>-ERESTARTSYS</code> khi bị signal ngắt</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">long</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wait_for_completion_timeout</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d</span><span class="o">-&gt;</span><span class="n">done</span><span class="p">,</span><span class="w"> </span><span class="n">msecs_to_jiffies</span><span class="p">(</span><span class="mi">500</span><span class="p">));</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">left</span><span class="p">)</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="o">-</span><span class="n">ETIMEDOUT</span><span class="p">;</span>
+</code></pre></div>
+<p>Với bản <code>interruptible</code>, kết quả âm (<code>-ERESTARTSYS</code>) phải được kiểm tra trước khi coi giá trị khác <code>0</code> là thành công.</p>
+<h2 id="nen-tang-clocksource-clockevent-va-tick">Nền tảng: clocksource, clockevent và tick<a class="headerlink" href="#nen-tang-clocksource-clockevent-va-tick" title="Permanent link">¶</a></h2>
+<p>Hai khái niệm này tách việc đo thời gian và việc hẹn giờ:</p>
+<ul>
+<li><strong>Clocksource</strong>: bộ đếm đơn điệu tăng của phần cứng, tràn theo độ rộng mask. Kernel đổi số đếm sang nano giây bằng <code>ns ≈ (cycles * mult) &gt;&gt; shift</code>. Driver đăng ký bằng các hàm như <code>clocksource_register_hz()</code> hoặc <code>clocksource_mmio_init()</code>.</li>
+<li><strong>Clock event device</strong>: thiết bị hẹn giờ phát ngắt tại thời điểm yêu cầu, chiều ngược lại so với clocksource. Có loại theo từng CPU và loại dùng chung toàn hệ thống.</li>
+</ul>
+<p>Với clockevent theo từng CPU, kernel có hai chế độ. Chế độ periodic phát ngắt đều mỗi <code>1/HZ</code> giây để tạo tick. Chế độ one-shot lập trình lại thiết bị cho sự kiện gần nhất, là điều kiện của hrtimer độ phân giải cao: sau khi clocksource và clockevent phù hợp được đăng ký, kernel chuyển sang high-resolution mode, tắt tick định kỳ và thay bằng một hrtimer theo từng CPU. Hrtimer này cập nhật <code>jiffies</code> và gọi <code>update_process_times</code>.</p>
+<p>Cấu hình tick quyết định CPU có bị ngắt định kỳ hay không:</p>
+<table>
+<thead>
+<tr>
+<th>Cấu hình</th>
+<th>Hành vi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CONFIG_HZ_PERIODIC</code></td>
+<td>Tick luôn chạy</td>
+</tr>
+<tr>
+<td><code>CONFIG_NO_HZ_IDLE</code></td>
+<td>Bỏ tick trên CPU đang idle, là lựa chọn mặc định phổ biến</td>
+</tr>
+<tr>
+<td><code>CONFIG_NO_HZ_FULL</code></td>
+<td>Bỏ tick cả trên CPU chỉ có một task chạy, chọn CPU bằng tham số <code>nohz_full=</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>sched_clock()</code> là hàm riêng trả về nano giây từ lúc boot, dùng cho scheduler và timestamp của printk, nên phải nhanh. Cách cô lập tick trên CPU real-time được trình bày ở <a href="../../cpu_isolation/nohz_full/">nohz_full</a>.</p>
 <h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../../interrupt/interrupt/">Interrupt và bottom half</a>: ngữ cảnh chạy của timer callback.</li>
 <li><a href="../../cpu_isolation/nohz_full/">nohz_full</a>: tắt tick trên CPU được cô lập.</li>
 <li><a href="../../cpu_isolation/preempt_rt/">Real-time Linux (PREEMPT_RT)</a>: hrtimer trong kernel real-time.</li>
+</ul>
+<h2 id="tai-lieu-tham-khao">Tài liệu tham khảo<a class="headerlink" href="#tai-lieu-tham-khao" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="https://docs.kernel.org/timers/delay_sleep_functions.html">Delay and sleep mechanisms - docs.kernel.org</a></li>
+<li><a href="https://docs.kernel.org/timers/hrtimers.html">hrtimers - subsystem for high-resolution kernel timers - docs.kernel.org</a></li>
+<li><a href="https://docs.kernel.org/timers/highres.html">High resolution timers and dynamic ticks design notes - docs.kernel.org</a></li>
+<li><a href="https://docs.kernel.org/timers/no_hz.html">NO_HZ: Reducing Scheduling-Clock Ticks - docs.kernel.org</a></li>
+<li><a href="https://docs.kernel.org/timers/timekeeping.html">Clock sources, Clock events, sched_clock() and delay timers - docs.kernel.org</a></li>
+<li><a href="https://docs.kernel.org/driver-api/basics.html">Linux kernel API basics (jiffies, completion) - docs.kernel.org</a></li>
+<li>Header kernel (nhánh master, <code>Makefile</code> ghi 7.3.0): <a href="https://github.com/torvalds/linux/blob/master/include/linux/timer.h">timer.h</a>, <a href="https://github.com/torvalds/linux/blob/master/include/linux/hrtimer.h">hrtimer.h</a>, <a href="https://github.com/torvalds/linux/blob/master/include/linux/jiffies.h">jiffies.h</a>, <a href="https://github.com/torvalds/linux/blob/master/include/linux/delay.h">delay.h</a>, <a href="https://github.com/torvalds/linux/blob/master/include/linux/wait.h">wait.h</a>, <a href="https://github.com/torvalds/linux/blob/master/kernel/sched/completion.c">completion.c</a></li>
 </ul>
 
 
@@ -15434,7 +15871,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 17, 2026 07:01:44 UTC">November 17, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 21, 2026 01:13:14 UTC">December 21, 2026</span>
   </span>
 
     
