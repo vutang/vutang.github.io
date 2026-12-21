@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Technical notes on embedded Linux, kernel drivers, FPGA and programming.">
+        <meta name="description" content="Lập trình đa luồng ở user space trên Linux: pthread, mutex, condition variable, atomic và memory model của C11, deadlock, priority inversion, các concurrency pattern (thread pool, Reactor, Proactor, Active Object) và công cụ phát hiện data race.">
       
       
         <meta name="author" content="Vu Tang">
@@ -26,7 +26,7 @@
     
     
       
-        <title>Multi-threading (WIP) - Vu Tang's Docs</title>
+        <title>Lập trình đa luồng trên Linux - Vu Tang's Docs</title>
       
     
     
@@ -72,16 +72,16 @@
     
   
 <meta property="og:type" content="website">
-<meta property="og:title" content="Multi-threading (WIP) - Vu Tang's Docs">
-<meta property="og:description" content="Technical notes on embedded Linux, kernel drivers, FPGA and programming.">
+<meta property="og:title" content="Lập trình đa luồng trên Linux - Vu Tang's Docs">
+<meta property="og:description" content="Lập trình đa luồng ở user space trên Linux: pthread, mutex, condition variable, atomic và memory model của C11, deadlock, priority inversion, các concurrency pattern (thread pool, Reactor, Proactor, Active Object) và công cụ phát hiện data race.">
 <meta property="og:image" content="https://note.vutang.dev/assets/images/social/programming/multi-threaded-programming.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://note.vutang.dev/programming/multi-threaded-programming/">
 <meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:title" content="Multi-threading (WIP) - Vu Tang's Docs">
-<meta property="twitter:description" content="Technical notes on embedded Linux, kernel drivers, FPGA and programming.">
+<meta property="twitter:title" content="Lập trình đa luồng trên Linux - Vu Tang's Docs">
+<meta property="twitter:description" content="Lập trình đa luồng ở user space trên Linux: pthread, mutex, condition variable, atomic và memory model của C11, deadlock, priority inversion, các concurrency pattern (thread pool, Reactor, Proactor, Active Object) và công cụ phát hiện data race.">
 <meta property="twitter:image" content="https://note.vutang.dev/assets/images/social/programming/multi-threaded-programming.png">
 <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
@@ -112,7 +112,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#multi-threading" class="md-skip">
+        <a href="#lap-trinh-a-luong-tren-linux" class="md-skip">
           Skip to content
         </a>
       
@@ -145,7 +145,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Multi-threading (WIP)
+              Lập trình đa luồng trên Linux
             
           </span>
         </div>
@@ -12064,7 +12064,7 @@
   <span class="md-ellipsis">
     
   
-    Multi-threading (WIP)
+    Multi-threading
   
 
     
@@ -12082,7 +12082,7 @@
   <span class="md-ellipsis">
     
   
-    Multi-threading (WIP)
+    Multi-threading
   
 
     
@@ -12106,6 +12106,227 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#thread-trong-mot-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thread trong một process
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tao-va-ket-thuc-thread" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tạo và kết thúc thread
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mutex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mutex
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#condition-variable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Condition variable
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#atomic-va-memory-model-cua-c11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atomic và memory model của C11
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Atomic và memory model của C11">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#data-race" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data race
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kieu-atomic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểu atomic
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deadlock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deadlock
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#priority-inversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Priority inversion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#signal-trong-chuong-trinh-a-luong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signal trong chương trình đa luồng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concurrency-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concurrency pattern
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concurrency pattern">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#thread-pool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thread pool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reactor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reactor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proactor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proactor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#active-object" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Active Object
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#so-sanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So sánh
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-thread-pool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ thread pool
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phat-hien-loi-ong-bo-hoa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phát hiện lỗi đồng bộ hóa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#tai-lieu-tham-khao" class="md-nav__link">
@@ -15339,6 +15560,227 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#thread-trong-mot-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thread trong một process
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tao-va-ket-thuc-thread" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tạo và kết thúc thread
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mutex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mutex
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#condition-variable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Condition variable
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#atomic-va-memory-model-cua-c11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atomic và memory model của C11
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Atomic và memory model của C11">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#data-race" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data race
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kieu-atomic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểu atomic
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deadlock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deadlock
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#priority-inversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Priority inversion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#signal-trong-chuong-trinh-a-luong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signal trong chương trình đa luồng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concurrency-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concurrency pattern
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concurrency pattern">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#thread-pool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thread pool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reactor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reactor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proactor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proactor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#active-object" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Active Object
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#so-sanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So sánh
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-thread-pool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ thread pool
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phat-hien-loi-ong-bo-hoa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phát hiện lỗi đồng bộ hóa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tai-lieu-tham-khao" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -15364,19 +15806,606 @@
                 
                   
 
+  <nav class="md-tags">
+    
+      
+      
+      
+      
+        <a href="../../articles/tags/#tag:atomic" class="md-tag">atomic</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../articles/tags/#tag:concurrency" class="md-tag">concurrency</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../articles/tags/#tag:linux" class="md-tag">linux</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../articles/tags/#tag:pthread" class="md-tag">pthread</a>
+      
+    
+  </nav>
+
 
   
   
 
 
-<h1 id="multi-threading">Multi-threading<a class="headerlink" href="#multi-threading" title="Permanent link">¶</a></h1>
-<p>Trang này ghi chú về lập trình đa luồng trên Linux.</p>
+<h1 id="lap-trinh-a-luong-tren-linux">Lập trình đa luồng trên Linux<a class="headerlink" href="#lap-trinh-a-luong-tren-linux" title="Permanent link">¶</a></h1>
+<p>Trang này trình bày lập trình đa luồng (multi-threading) ở user space trên Linux bằng POSIX threads (pthread) và thư viện atomic của C11. Thứ tự trình bày: mô hình thread trong một process, tạo và kết thúc thread, mutex, condition variable, atomic và memory model, deadlock, priority inversion, signal trong chương trình đa luồng, các concurrency pattern, một ví dụ thread pool hoàn chỉnh, rồi cách phát hiện lỗi đồng bộ hóa bằng công cụ. Cơ chế đồng bộ hóa bên trong kernel và yêu cầu riêng của ứng dụng real-time nằm ở các trang trong mục <a href="#lien-quan">Liên quan</a>; trang này chỉ dẫn link, không lặp lại.</p>
+<h2 id="thread-trong-mot-process">Thread trong một process<a class="headerlink" href="#thread-trong-mot-process" title="Permanent link">¶</a></h2>
+<p>Thread là một luồng thực thi độc lập bên trong process. Các thread của cùng một process dùng chung không gian địa chỉ và phần lớn tài nguyên của process, nên giao tiếp với nhau chỉ bằng cách đọc ghi bộ nhớ chung, không cần IPC. Cái giá là mọi dữ liệu chung đều phải được đồng bộ hóa.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/mt-thread-shared-state.svg" data-desc-position="bottom"><img alt="Threads in one process share code, data, heap, file descriptors and signal handlers, while each thread has its own stack, registers, thread ID, signal mask, errno and thread-local storage." src="../img/mt-thread-shared-state.svg"></a></p>
+<p>Theo <a href="https://man7.org/linux/man-pages/man7/pthreads.7.html">pthreads(7)</a>, các thuộc tính được chia như sau:</p>
+<table>
+<thead>
+<tr>
+<th>Dùng chung trong process</th>
+<th>Riêng của từng thread</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PID, PPID, process group, session, controlling terminal</td>
+<td>Thread ID (<code>pthread_t</code>)</td>
+</tr>
+<tr>
+<td>UID, GID</td>
+<td>Signal mask</td>
+</tr>
+<tr>
+<td>File descriptor, record lock</td>
+<td>Biến <code>errno</code></td>
+</tr>
+<tr>
+<td>Signal disposition (handler của từng signal)</td>
+<td>Alternate signal stack</td>
+</tr>
+<tr>
+<td>umask, thư mục hiện hành, thư mục gốc</td>
+<td>Chính sách lập lịch và ưu tiên real-time</td>
+</tr>
+<tr>
+<td>Interval timer, POSIX timer, nice, resource limit</td>
+<td>Trên Linux: capabilities, CPU affinity</td>
+</tr>
+</tbody>
+</table>
+<p>Ngoài các mục trên, mỗi thread có stack và bộ thanh ghi riêng. Biến cục bộ nằm trên stack của thread đang chạy hàm, còn biến toàn cục, biến <code>static</code> và vùng nhớ cấp phát bằng <code>malloc</code> thì mọi thread đều thấy.</p>
+<p>Trên Linux, thư viện pthread hiện nay là NPTL (Native POSIX Threads Library) trong glibc. NPTL theo mô hình 1:1: mỗi thread ứng với một thực thể lập lịch của kernel, được tạo bằng <code>clone()</code> và có chung PID với các thread khác trong thread group. Phía kernel của mô hình này (task, <code>task_struct</code>, PID và TGID) được trình bày ở <a href="../../lnx_kernel/process/process/">Process và thread trong kernel</a>. Mutex và thao tác join của NPTL được cài trên futex (fast user-space mutex): khi không có tranh chấp, thao tác khóa chạy hoàn toàn ở user space, kernel chỉ tham gia khi thread phải chờ (<a href="https://man7.org/linux/man-pages/man7/futex.7.html">futex(7)</a>).</p>
+<p>Chương trình dùng pthread được build với tùy chọn <code>-pthread</code>, ví dụ <code>gcc -pthread app.c -o app</code>. Tùy chọn này đặt các macro cần thiết khi compile và link với thư viện thread.</p>
+<h2 id="tao-va-ket-thuc-thread">Tạo và kết thúc thread<a class="headerlink" href="#tao-va-ket-thuc-thread" title="Permanent link">¶</a></h2>
+<p><code>pthread_create()</code> tạo thread mới chạy một hàm nhận và trả về <code>void *</code>. Thread kết thúc khi hàm trả về hoặc khi gọi <code>pthread_exit()</code>. Thread tạo ra nó dùng <code>pthread_join()</code> để chờ và lấy giá trị trả về.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;pthread.h&gt;</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="nf">worker</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">{</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">arg</span><span class="p">;</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"worker %d running</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">}</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="p">{</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="n">pthread_t</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pthread_create</span><span class="p">(</span><span class="o">&amp;</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">worker</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">id</span><span class="p">);</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">err</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">        </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"pthread_create: %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">strerror</span><span class="p">(</span><span class="n">err</span><span class="p">));</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">    </span><span class="n">pthread_join</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="p">}</span>
+</code></pre></div>
+<p>Các điểm cần lưu ý khi tạo và kết thúc thread:</p>
+<ul>
+<li><strong>Mã lỗi.</strong> Phần lớn hàm pthread trả về 0 khi thành công và trả về mã lỗi khi thất bại, không đặt <code>errno</code> (<a href="https://man7.org/linux/man-pages/man7/pthreads.7.html">pthreads(7)</a>). Kiểm tra giá trị trả về, không kiểm tra <code>errno</code>.</li>
+<li><strong>Tham số truyền vào.</strong> Con trỏ <code>arg</code> phải còn hợp lệ trong suốt thời gian thread dùng nó. Truyền địa chỉ của biến lặp trong vòng <code>for</code> tạo nhiều thread là lỗi thường gặp: mọi thread cùng trỏ tới một biến đang thay đổi. Cấp cho mỗi thread một phần tử mảng hoặc một vùng nhớ riêng.</li>
+<li><strong>Join hoặc detach.</strong> Thread kết thúc mà chưa được join thì tài nguyên của nó (stack, mô tả thread) chưa được thu hồi, tương tự process zombie. Thread không cần join phải được tách ra bằng <code>pthread_detach()</code> hoặc tạo với thuộc tính <code>PTHREAD_CREATE_DETACHED</code>.</li>
+<li><strong>Thuộc tính thread.</strong> <code>pthread_attr_t</code> đặt kích thước stack (<code>pthread_attr_setstacksize()</code>), trạng thái detach, chính sách lập lịch và CPU affinity. Cách đặt chính sách <code>SCHED_FIFO</code> và gắn core cho thread real-time nằm ở <a href="../lnx/rt-app/">Ứng dụng real-time trên Linux</a>.</li>
+<li><strong>Hàm không thread-safe.</strong> POSIX yêu cầu hàm chuẩn phải thread-safe, trừ một danh sách ngoại lệ gồm <code>strtok()</code>, <code>strerror()</code>, <code>localtime()</code>, <code>gmtime()</code>, <code>rand()</code>, <code>getenv()</code>, <code>readdir()</code> và một số hàm khác (<a href="https://man7.org/linux/man-pages/man7/pthreads.7.html">pthreads(7)</a>). Các hàm này giữ trạng thái trong biến tĩnh; trong code đa luồng dùng bản có hậu tố <code>_r</code> (ví dụ <code>strtok_r()</code>, <code>localtime_r()</code>) khi có.</li>
+<li><strong>Dữ liệu riêng của thread.</strong> Biến khai báo với <code>_Thread_local</code> (C11) hoặc <code>__thread</code> (GCC) có một bản riêng cho mỗi thread (thread-local storage, TLS). <code>errno</code> là một biến loại này.</li>
+</ul>
+<h2 id="mutex">Mutex<a class="headerlink" href="#mutex" title="Permanent link">¶</a></h2>
+<p>Mutex (mutual exclusion) bảo đảm tại mỗi thời điểm chỉ một thread chạy trong đoạn găng (critical section). Nguyên tắc giống ở kernel: mutex bảo vệ một tập dữ liệu xác định, và mọi đường truy cập tới tập dữ liệu đó phải lấy cùng mutex.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">static</span><span class="w"> </span><span class="n">pthread_mutex_t</span><span class="w"> </span><span class="n">lock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PTHREAD_MUTEX_INITIALIZER</span><span class="p">;</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">static</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">balance</span><span class="p">;</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kt">void</span><span class="w"> </span><span class="nf">deposit</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">{</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="n">pthread_mutex_lock</span><span class="p">(</span><span class="o">&amp;</span><span class="n">lock</span><span class="p">);</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="n">balance</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">amount</span><span class="p">;</span><span class="w">          </span><span class="cm">/* đọc-sửa-ghi được bảo vệ */</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="n">pthread_mutex_unlock</span><span class="p">(</span><span class="o">&amp;</span><span class="n">lock</span><span class="p">);</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">}</span>
+</code></pre></div>
+<p>Hành vi khi một thread khóa lại mutex nó đang giữ, hoặc mở khóa mutex nó không giữ, phụ thuộc vào kiểu mutex đặt bằng <code>pthread_mutexattr_settype()</code> (<a href="https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html">pthread_mutex_lock(3p)</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Kiểu</th>
+<th>Thread giữ khóa gọi lock lần nữa</th>
+<th>Thread không giữ khóa gọi unlock</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PTHREAD_MUTEX_NORMAL</code></td>
+<td>Deadlock</td>
+<td>Undefined behavior</td>
+</tr>
+<tr>
+<td><code>PTHREAD_MUTEX_ERRORCHECK</code></td>
+<td>Trả về <code>EDEADLK</code></td>
+<td>Trả về <code>EPERM</code></td>
+</tr>
+<tr>
+<td><code>PTHREAD_MUTEX_RECURSIVE</code></td>
+<td>Tăng bộ đếm khóa, mutex chỉ được nhả khi số lần unlock bằng số lần lock</td>
+<td>Trả về <code>EPERM</code></td>
+</tr>
+<tr>
+<td><code>PTHREAD_MUTEX_DEFAULT</code></td>
+<td>Undefined behavior, trừ khi cài đặt ánh xạ sang một trong ba kiểu trên</td>
+<td>Undefined behavior</td>
+</tr>
+</tbody>
+</table>
+<p>Kiểu <code>ERRORCHECK</code> hữu ích trong bản build debug vì biến lỗi logic thành mã lỗi. Kiểu <code>RECURSIVE</code> thường che giấu thiết kế khóa chưa rõ ràng, và không nên dùng cùng condition variable: thao tác chờ chỉ nhả một lần khóa, nên mutex đã khóa nhiều lần vẫn bị giữ (<a href="https://man7.org/linux/man-pages/man3/pthread_mutexattr_gettype.3p.html">pthread_mutexattr_gettype(3p)</a>).</p>
+<p>Các biến thể và hàm liên quan:</p>
+<ul>
+<li><code>pthread_mutex_trylock()</code> trả về <code>EBUSY</code> ngay khi mutex đang bị giữ, thay vì chờ. <code>pthread_mutex_timedlock()</code> chờ tới một thời điểm tuyệt đối.</li>
+<li><strong>Robust mutex</strong> (<code>pthread_mutexattr_setrobust()</code> với <code>PTHREAD_MUTEX_ROBUST</code>) xử lý trường hợp thread hoặc process giữ khóa bị chết. Lần lock tiếp theo thành công nhưng trả về <code>EOWNERDEAD</code>; thread nhận khóa phải khôi phục dữ liệu rồi gọi <code>pthread_mutex_consistent()</code>. Nếu mở khóa mà chưa gọi hàm này, mutex trở thành không dùng được và mọi lần lock sau trả về <code>ENOTRECOVERABLE</code> (<a href="https://man7.org/linux/man-pages/man3/pthread_mutexattr_setrobust.3.html">pthread_mutexattr_setrobust(3)</a>). Robust mutex chủ yếu dùng cho mutex đặt trong shared memory giữa các process.</li>
+<li><strong>Read-write lock</strong> (<code>pthread_rwlock_t</code>) cho phép nhiều thread đọc đồng thời hoặc một thread ghi, phù hợp khi đọc nhiều hơn ghi rất nhiều và đoạn găng đủ dài để bù chi phí quản lý.</li>
+<li><strong>Spinlock</strong> (<code>pthread_spinlock_t</code>) chờ bằng vòng lặp bận. Ở user space, thread giữ spinlock vẫn có thể bị scheduler lấy CPU, khi đó các thread khác quay vòng vô ích; mutex thường là lựa chọn đúng hơn.</li>
+</ul>
+<p>Giữ đoạn găng ngắn: không gọi I/O, không gọi hàm có thể chặn lâu và không gọi callback của module khác trong khi giữ mutex. Callback có thể lấy một mutex khác và tạo ra thứ tự khóa không kiểm soát được (phần <a href="#deadlock">Deadlock</a>).</p>
+<h2 id="condition-variable">Condition variable<a class="headerlink" href="#condition-variable" title="Permanent link">¶</a></h2>
+<p>Mutex chỉ bảo vệ dữ liệu, không giúp một thread chờ tới khi dữ liệu đạt một trạng thái nào đó. Condition variable (<code>pthread_cond_t</code>) giải quyết việc chờ này: thread kiểm tra một điều kiện (predicate) trên dữ liệu được mutex bảo vệ, nếu chưa thỏa thì ngủ trên condition variable; thread khác thay đổi dữ liệu rồi đánh thức nó.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">pthread_mutex_lock</span><span class="p">(</span><span class="o">&amp;</span><span class="n">q</span><span class="o">-&gt;</span><span class="n">lock</span><span class="p">);</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">q</span><span class="o">-&gt;</span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w">                    </span><span class="cm">/* predicate kiểm tra trong vòng lặp */</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="n">pthread_cond_wait</span><span class="p">(</span><span class="o">&amp;</span><span class="n">q</span><span class="o">-&gt;</span><span class="n">not_empty</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">q</span><span class="o">-&gt;</span><span class="n">lock</span><span class="p">);</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">queue_pop</span><span class="p">(</span><span class="n">q</span><span class="p">);</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">pthread_mutex_unlock</span><span class="p">(</span><span class="o">&amp;</span><span class="n">q</span><span class="o">-&gt;</span><span class="n">lock</span><span class="p">);</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">pthread_mutex_lock</span><span class="p">(</span><span class="o">&amp;</span><span class="n">q</span><span class="o">-&gt;</span><span class="n">lock</span><span class="p">);</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">queue_push</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="n">item</span><span class="p">);</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">pthread_cond_signal</span><span class="p">(</span><span class="o">&amp;</span><span class="n">q</span><span class="o">-&gt;</span><span class="n">not_empty</span><span class="p">);</span><span class="w">      </span><span class="cm">/* báo có dữ liệu mới */</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">pthread_mutex_unlock</span><span class="p">(</span><span class="o">&amp;</span><span class="n">q</span><span class="o">-&gt;</span><span class="n">lock</span><span class="p">);</span>
+</code></pre></div>
+<p><code>pthread_cond_wait()</code> nhả mutex và đưa thread vào trạng thái chờ như một thao tác không thể chen ngang, rồi lấy lại mutex trước khi trả về. Các quy tắc khi dùng (<a href="https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html">pthread_cond_wait(3p)</a>):</p>
+<ul>
+<li><strong>Gọi khi đang giữ mutex.</strong> Gọi <code>pthread_cond_wait()</code> mà không giữ mutex là undefined behavior với mutex thường.</li>
+<li><strong>Kiểm tra predicate trong vòng <code>while</code>.</strong> Hàm chờ có thể trả về mà không có ai đánh thức (spurious wakeup), và việc trả về không có nghĩa là predicate đã đúng: một thread khác có thể đã lấy mất dữ liệu trước. POSIX khuyến nghị bọc lệnh chờ trong vòng lặp kiểm tra predicate.</li>
+<li><strong>Sửa predicate khi giữ mutex.</strong> Thread đánh thức phải thay đổi dữ liệu trong khi giữ cùng mutex. Nếu đổi dữ liệu ngoài mutex, tín hiệu có thể đến đúng lúc thread chờ đã kiểm tra predicate nhưng chưa ngủ, và tín hiệu bị mất.</li>
+<li><strong><code>signal</code> hay <code>broadcast</code>.</strong> <code>pthread_cond_signal()</code> đánh thức ít nhất một thread đang chờ, <code>pthread_cond_broadcast()</code> đánh thức tất cả. Dùng <code>broadcast</code> khi trạng thái thay đổi liên quan tới mọi thread chờ (ví dụ lệnh dừng) hoặc khi các thread chờ trên cùng condition variable với các predicate khác nhau.</li>
+<li><strong>Chờ có thời hạn.</strong> <code>pthread_cond_timedwait()</code> nhận thời điểm tuyệt đối. Mặc định thời điểm này theo <code>CLOCK_REALTIME</code>, nên bị ảnh hưởng khi đồng hồ hệ thống bị chỉnh; <code>pthread_condattr_setclock()</code> với <code>CLOCK_MONOTONIC</code> tránh được vấn đề này.</li>
+</ul>
+<p>Mẫu producer-consumer với hàng đợi giới hạn dùng hai condition variable: <code>not_empty</code> cho bên lấy và <code>not_full</code> cho bên đưa vào. Mẫu này là lõi của thread pool trong phần <a href="#vi-du-thread-pool">Ví dụ thread pool</a>.</p>
+<h2 id="atomic-va-memory-model-cua-c11">Atomic và memory model của C11<a class="headerlink" href="#atomic-va-memory-model-cua-c11" title="Permanent link">¶</a></h2>
+<h3 id="data-race">Data race<a class="headerlink" href="#data-race" title="Permanent link">¶</a></h3>
+<p>Theo memory model của C11, hai thao tác xung đột (conflict) khi cùng truy cập một vị trí bộ nhớ (memory location) và ít nhất một thao tác là ghi. Chương trình có data race khi tồn tại hai thao tác xung đột mà không phải cả hai đều là thao tác atomic và không thao tác nào xảy ra trước (happens-before) thao tác kia. Khi có data race, hành vi của chương trình là undefined (<a href="https://cppreference.net/c/language/memory_model.html">cppreference: Memory model</a>, <a href="https://www.open-std.org/JTC1/SC22/wg14/www/docs/n1479.htm">WG14 N1479</a>).</p>
+<p>Undefined behavior ở đây không chỉ là "đôi khi sai số": compiler được phép tối ưu với giả định không có data race. Ví dụ dưới đây cho hai thread cùng tăng một biến 1.000.000 lần mà không khóa:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">counter</span><span class="p">;</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="nf">inc</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span><span class="p">)</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">{</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">arg</span><span class="p">;</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1000000</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">        </span><span class="n">counter</span><span class="o">++</span><span class="p">;</span><span class="w">               </span><span class="cm">/* đọc-sửa-ghi không được bảo vệ */</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="p">}</span>
+</code></pre></div>
+<p>Trên môi trường thử nghiệm (GCC 13.3, x86_64, 2 core), bản build <code>-O0</code> in ra các giá trị khác nhau mỗi lần chạy, khoảng 1.030.000 đến 1.120.000 thay vì 2.000.000. Bản build <code>-O2</code> in ra đúng 2.000.000 vì compiler gộp cả vòng lặp thành một lệnh <code>addq $1000000, counter(%rip)</code>, khiến cửa sổ xung đột rất hẹp. Kết quả đúng ở bản <code>-O2</code> không có nghĩa là code đúng, và có thể thay đổi khi đổi compiler, tùy chọn hoặc code xung quanh.</p>
+<p>Một số hệ quả của định nghĩa trên:</p>
+<ul>
+<li><code>volatile</code> không tạo đồng bộ giữa các thread: truy cập <code>volatile</code> không atomic và không thiết lập quan hệ happens-before (<a href="https://dum-e.deib.polimi.it/docs/en/c/atomic/memory_order.html">cppreference: memory_order</a>). <code>volatile</code> dùng cho thanh ghi memory-mapped, không dùng để chia sẻ dữ liệu giữa các thread.</li>
+<li>Hai bit-field liền kề trong cùng struct có thể thuộc cùng một memory location. Hai thread cùng cập nhật hai bit-field khác nhau như vậy vẫn là data race (<a href="https://cppreference.net/c/language/memory_model.html">cppreference: Memory model</a>).</li>
+<li>Mutex tạo quan hệ happens-before: thao tác unlock đồng bộ với (synchronizes-with) lần lock sau của cùng mutex. Mọi thao tác ghi trước unlock đều nhìn thấy được ở thread lock tiếp theo.</li>
+</ul>
+<h3 id="kieu-atomic">Kiểu atomic<a class="headerlink" href="#kieu-atomic" title="Permanent link">¶</a></h3>
+<p>Header <code>&lt;stdatomic.h&gt;</code> (C11) cung cấp kiểu atomic (<code>atomic_int</code>, <code>atomic_long</code>, <code>atomic_bool</code>, hoặc <code>_Atomic T</code>) và các thao tác <code>atomic_load()</code>, <code>atomic_store()</code>, <code>atomic_exchange()</code>, <code>atomic_compare_exchange_strong()</code>, <code>atomic_fetch_add()</code>. Mỗi thao tác có bản <code>_explicit</code> nhận thêm tham số thứ tự bộ nhớ (memory order):</p>
+<table>
+<thead>
+<tr>
+<th>Memory order</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>memory_order_relaxed</code></td>
+<td>Chỉ bảo đảm tính atomic, không ràng buộc thứ tự với các truy cập khác</td>
+</tr>
+<tr>
+<td><code>memory_order_consume</code></td>
+<td>Load chỉ ràng buộc các truy cập phụ thuộc dữ liệu vào giá trị đọc được; compiler hiện nay xử lý như <code>acquire</code></td>
+</tr>
+<tr>
+<td><code>memory_order_acquire</code></td>
+<td>Load: không truy cập nào sau nó trong thread được đưa lên trước nó</td>
+</tr>
+<tr>
+<td><code>memory_order_release</code></td>
+<td>Store: không truy cập nào trước nó trong thread được đưa xuống sau nó</td>
+</tr>
+<tr>
+<td><code>memory_order_acq_rel</code></td>
+<td>Thao tác đọc-sửa-ghi vừa acquire vừa release</td>
+</tr>
+<tr>
+<td><code>memory_order_seq_cst</code></td>
+<td>Acquire và release, thêm một thứ tự toàn cục duy nhất cho mọi thao tác <code>seq_cst</code>; là mặc định của các hàm không có <code>_explicit</code></td>
+</tr>
+</tbody>
+</table>
+<p>Nguồn: <a href="https://dum-e.deib.polimi.it/docs/en/c/atomic/memory_order.html">cppreference: memory_order</a>.</p>
+<p>Cặp release và acquire là mẫu dùng nhiều nhất: thread A ghi dữ liệu thường rồi store cờ với <code>release</code>; thread B load cờ với <code>acquire</code>, khi thấy cờ đã bật thì mọi thao tác ghi của A trước lệnh store đều nhìn thấy được ở B. Bộ đếm thống kê không dùng để đồng bộ dữ liệu khác thì chỉ cần <code>relaxed</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdatomic.h&gt;</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">payload</span><span class="p">;</span><span class="w">              </span><span class="cm">/* dữ liệu thường, không atomic */</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">static</span><span class="w"> </span><span class="kt">atomic_int</span><span class="w"> </span><span class="n">ready</span><span class="p">;</span><span class="w">         </span><span class="cm">/* cờ báo dữ liệu đã sẵn sàng */</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">static</span><span class="w"> </span><span class="kt">atomic_long</span><span class="w"> </span><span class="n">hits</span><span class="p">;</span><span class="w">         </span><span class="cm">/* bộ đếm dùng chung */</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="kt">void</span><span class="w"> </span><span class="nf">producer</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="p">{</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">    </span><span class="n">payload</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="p">;</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="n">atomic_store_explicit</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ready</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">memory_order_release</span><span class="p">);</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="p">}</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="kt">void</span><span class="w"> </span><span class="nf">consumer</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="p">{</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">atomic_load_explicit</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ready</span><span class="p">,</span><span class="w"> </span><span class="n">memory_order_acquire</span><span class="p">))</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">        </span><span class="p">;</span><span class="w">                        </span><span class="cm">/* chờ bận, chỉ để minh họa */</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="w">    </span><span class="cm">/* payload chắc chắn bằng 42 ở đây */</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="p">}</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="kt">void</span><span class="w"> </span><span class="nf">count_hit</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="p">{</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="w">    </span><span class="n">atomic_fetch_add_explicit</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hits</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">memory_order_relaxed</span><span class="p">);</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="p">}</span>
+</code></pre></div>
+<p>Trên x86, store và load thông thường đã có ngữ nghĩa release và acquire, nên code thiếu memory order vẫn có thể chạy đúng ở đó rồi lỗi trên ARM hoặc PowerPC, nơi release và acquire cần lệnh riêng (<a href="https://dum-e.deib.polimi.it/docs/en/c/atomic/memory_order.html">cppreference: memory_order</a>). Đây là lý do cần kiểm tra code đa luồng trên kiến trúc của sản phẩm, không chỉ trên máy build x86.</p>
+<p>Atomic phù hợp cho cờ, bộ đếm và các cấu trúc lock-free nhỏ. Khi cần cập nhật nhiều biến cùng lúc cho nhất quán, dùng mutex. Cấu trúc lock-free phức tạp (hàng đợi nhiều producer, nhiều consumer) khó viết đúng, nên dùng thư viện đã được kiểm chứng thay vì tự viết. Các primitive tương ứng phía kernel (<code>atomic_t</code>, <code>READ_ONCE()</code>, <code>smp_load_acquire()</code>, memory barrier) nằm ở <a href="../../lnx_kernel/locking/locking/#atomic-va-truy-cap-mot-bien">Đồng bộ hóa trong kernel</a>.</p>
+<h2 id="deadlock">Deadlock<a class="headerlink" href="#deadlock" title="Permanent link">¶</a></h2>
+<p>Deadlock là trạng thái một nhóm thread chờ lẫn nhau và không thread nào tiến tiếp được. Deadlock xảy ra khi đồng thời có đủ bốn điều kiện Coffman (<a href="https://en.wikipedia.org/wiki/Deadlock_(computer_science)">Coffman, Elphick, Shoshani, 1971</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Điều kiện</th>
+<th>Ý nghĩa với mutex</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mutual exclusion</td>
+<td>Mỗi mutex chỉ một thread giữ</td>
+</tr>
+<tr>
+<td>Hold and wait</td>
+<td>Thread giữ một mutex trong khi chờ mutex khác</td>
+</tr>
+<tr>
+<td>No preemption</td>
+<td>Không thể lấy mutex khỏi thread đang giữ</td>
+</tr>
+<tr>
+<td>Circular wait</td>
+<td>Tồn tại chu trình: A chờ khóa B đang giữ, B chờ khóa A đang giữ</td>
+</tr>
+</tbody>
+</table>
+<p>Phá một trong bốn điều kiện là đủ tránh deadlock. Trong thực tế, các biện pháp thường dùng:</p>
+<ul>
+<li><strong>Thứ tự khóa cố định.</strong> Quy định thứ tự giữa các mutex (theo cấp module, hoặc theo địa chỉ khi khóa hai đối tượng cùng loại) và luôn lấy theo thứ tự đó. Cách này phá điều kiện circular wait và là biện pháp chính.</li>
+<li><strong>Không giữ khóa khi gọi ra ngoài.</strong> Nhả mutex trước khi gọi callback, gửi message hoặc gọi hàm của module khác.</li>
+<li><strong>Thử khóa rồi lùi lại.</strong> Với <code>pthread_mutex_trylock()</code>, nếu không lấy được khóa thứ hai thì nhả khóa thứ nhất và thử lại sau. Cách này phá điều kiện hold and wait, nhưng có thể gây livelock nếu các thread lùi lại cùng nhịp.</li>
+<li><strong>Tự deadlock.</strong> Thread gọi lại hàm khóa cùng mutex nó đang giữ sẽ treo với mutex <code>NORMAL</code>. Kiểu <code>ERRORCHECK</code> biến lỗi này thành mã lỗi <code>EDEADLK</code> trong bản debug.</li>
+</ul>
+<p>Deadlock do thứ tự khóa thường chỉ lộ ra khi tải cao. Helgrind phát hiện thứ tự khóa không nhất quán kể cả khi deadlock chưa xảy ra trong lần chạy đó (phần <a href="#phat-hien-loi-ong-bo-hoa">Phát hiện lỗi đồng bộ hóa</a>), tương tự lockdep ở kernel.</p>
+<h2 id="priority-inversion">Priority inversion<a class="headerlink" href="#priority-inversion" title="Permanent link">¶</a></h2>
+<p>Priority inversion xảy ra khi thread ưu tiên cao chờ mutex do thread ưu tiên thấp giữ, và thread ưu tiên trung bình không liên quan tới mutex chiếm CPU của thread ưu tiên thấp, khiến thread ưu tiên cao bị chặn không giới hạn. Vấn đề chỉ có ý nghĩa khi các thread dùng chính sách lập lịch theo ưu tiên (<code>SCHED_FIFO</code>, <code>SCHED_RR</code>).</p>
+<p>POSIX có hai giao thức chống priority inversion, đặt bằng <code>pthread_mutexattr_setprotocol()</code>: <code>PTHREAD_PRIO_INHERIT</code> tạm nâng ưu tiên của thread giữ khóa lên bằng thread chờ cao nhất, <code>PTHREAD_PRIO_PROTECT</code> cho thread giữ khóa chạy ở mức ưu tiên trần (priority ceiling) gán sẵn cho mutex. Giải thích chi tiết kèm hình nằm ở <a href="../dsg_patterns/#9-critical-section-mutex-va-priority-inheritance">Design Patterns</a>; cách dùng trong ứng dụng real-time và quan hệ với thread ngắt của kernel PREEMPT_RT nằm ở <a href="../lnx/rt-app/#ong-bo-giua-cac-thread">Ứng dụng real-time trên Linux</a> và <a href="../../lnx_kernel/cpu_isolation/preempt_rt/">Real-time Linux (PREEMPT_RT)</a>.</p>
+<h2 id="signal-trong-chuong-trinh-a-luong">Signal trong chương trình đa luồng<a class="headerlink" href="#signal-trong-chuong-trinh-a-luong" title="Permanent link">¶</a></h2>
+<p>Handler của signal dùng chung cho cả process, nhưng signal mask riêng cho từng thread. Signal gửi tới process được giao cho một thread bất kỳ không chặn signal đó, nên handler có thể chạy giữa chừng trong bất kỳ thread nào, kể cả khi thread đó đang giữ mutex. Handler chỉ được gọi các hàm async-signal-safe, không được gọi <code>pthread_mutex_lock()</code> hay <code>printf()</code>.</p>
+<p>Cách xử lý thường dùng là dành riêng một thread nhận signal. Thread chính chặn các signal cần xử lý bằng <code>pthread_sigmask()</code> trước khi tạo các thread khác; thread mới thừa kế signal mask của thread tạo ra nó, nên mọi thread đều chặn các signal này. Thread nhận signal gọi <code>sigwait()</code> trong vòng lặp và xử lý signal như một sự kiện bình thường, được phép lấy mutex và gọi mọi hàm (<a href="https://man7.org/linux/man-pages/man3/pthread_sigmask.3.html">pthread_sigmask(3)</a>). NPTL dùng nội bộ hai signal real-time đầu tiên, glibc bỏ qua yêu cầu chặn hai signal này (<a href="https://man7.org/linux/man-pages/man7/pthreads.7.html">pthreads(7)</a>).</p>
+<p>Cơ chế signal phía kernel nằm ở <a href="../../lnx_kernel/process/process/#signal">Process và thread trong kernel</a>. API signal ở user space nói chung thuộc trang <a href="../lnx/lpi/">Linux Programming Interfaces</a>.</p>
+<h2 id="concurrency-pattern">Concurrency pattern<a class="headerlink" href="#concurrency-pattern" title="Permanent link">¶</a></h2>
+<p>Phần này trình bày bốn mẫu tổ chức chương trình đồng thời thường gặp trên Linux. Ba mẫu đầu giải quyết câu hỏi phân phối công việc và sự kiện I/O cho thread, mẫu cuối giải quyết việc gọi một đối tượng từ nhiều thread.</p>
+<h3 id="thread-pool">Thread pool<a class="headerlink" href="#thread-pool" title="Permanent link">¶</a></h3>
+<p>Thread pool tạo sẵn một số thread worker cố định, cùng lấy việc (job) từ một hàng đợi chung. Thread gửi việc chỉ đưa job vào hàng đợi và tiếp tục. So với tạo một thread cho mỗi việc, thread pool tránh chi phí tạo và hủy thread, và giới hạn số thread chạy đồng thời (thường xấp xỉ số core với việc nặng về tính toán). Hàng đợi giới hạn kích thước tạo áp lực ngược (backpressure): khi worker không kịp xử lý, bên gửi bị chặn thay vì làm hàng đợi phình ra vô hạn.</p>
+<p>Job trong thread pool không nên chặn lâu (chờ I/O, chờ job khác trong cùng pool), vì mỗi job chặn chiếm một worker. Khi mọi worker cùng chờ các job còn nằm trong hàng đợi, pool bị deadlock.</p>
+<h3 id="reactor">Reactor<a class="headerlink" href="#reactor" title="Permanent link">¶</a></h3>
+<p>Reactor dùng một vòng lặp sự kiện (event loop) chờ đồng thời trên nhiều nguồn I/O. Khi một nguồn sẵn sàng (socket có dữ liệu để đọc, có chỗ để ghi), dispatcher gọi handler đã đăng ký cho nguồn đó, và handler thực hiện thao tác I/O một cách đồng bộ nhưng không chặn (<a href="https://www.dre.vanderbilt.edu/~schmidt/patterns-ace.html">Schmidt, Reactor</a>). Trên Linux, phần chờ sự kiện của Reactor được cài bằng <code>epoll</code>, <code>poll</code> hoặc <code>select</code>.</p>
+<p>Reactor một thread phục vụ được nhiều kết nối mà không cần khóa, vì mọi handler chạy tuần tự trong cùng thread. Đổi lại, một handler chạy lâu sẽ chặn toàn bộ vòng lặp. Việc nặng về tính toán được chuyển sang thread pool, hoặc chạy nhiều Reactor, mỗi Reactor một thread và một tập kết nối riêng.</p>
+<h3 id="proactor">Proactor<a class="headerlink" href="#proactor" title="Permanent link">¶</a></h3>
+<p>Proactor đảo ngược thứ tự của Reactor: ứng dụng khởi tạo một thao tác bất đồng bộ (đọc, ghi, accept), hệ điều hành thực hiện thao tác đó mà không dùng thread của ứng dụng, và ứng dụng được báo khi thao tác đã hoàn tất. Completion dispatcher gọi completion handler tương ứng với kết quả (<a href="https://ftp.icm.edu.pl/packages/ace/ACE/PDF/proactor.pdf">Pyarali, Harrison, Schmidt, Jordan, 1997</a>). Reactor báo "có thể bắt đầu đọc", còn Proactor báo "đã đọc xong".</p>
+<p>Trên Linux, <code>io_uring</code> là giao diện I/O bất đồng bộ phù hợp với mô hình Proactor. Ứng dụng đưa yêu cầu (submission queue entry, SQE) vào submission queue, kernel đưa kết quả (completion queue entry, CQE) vào completion queue; hai hàng đợi là ring buffer dùng chung giữa user space và kernel. Trường <code>user_data</code> được chép từ SQE sang CQE để ghép kết quả với yêu cầu (<a href="https://man7.org/linux/man-pages/man7/io_uring.7.html">io_uring(7)</a>).</p>
+<h3 id="active-object">Active Object<a class="headerlink" href="#active-object" title="Permanent link">¶</a></h3>
+<p>Active Object tách việc gọi một phương thức khỏi việc thực thi phương thức đó (<a href="https://www.dre.vanderbilt.edu/%7Eschmidt/PDF/Active-Objects.pdf">Lavender, Schmidt, Active Object</a>). Đối tượng có một thread riêng và một hàng đợi yêu cầu. Thread gọi không chạy code của đối tượng mà chỉ đóng gói lời gọi thành một yêu cầu, đưa vào hàng đợi rồi nhận về một future để lấy kết quả sau. Thread của đối tượng lấy lần lượt từng yêu cầu và thực thi.</p>
+<table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Vai trò</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proxy</td>
+<td>Giao diện mà thread gọi dùng; mỗi lời gọi tạo ra một method request</td>
+</tr>
+<tr>
+<td>Method request</td>
+<td>Đóng gói tham số và thao tác của một lời gọi</td>
+</tr>
+<tr>
+<td>Activation queue</td>
+<td>Hàng đợi các method request chờ thực thi</td>
+</tr>
+<tr>
+<td>Scheduler</td>
+<td>Chạy trong thread của đối tượng, chọn method request tiếp theo theo điều kiện đồng bộ</td>
+</tr>
+<tr>
+<td>Servant</td>
+<td>Phần cài đặt thực sự của đối tượng</td>
+</tr>
+<tr>
+<td>Future</td>
+<td>Kết quả trả về cho thread gọi, đọc được khi method request hoàn tất</td>
+</tr>
+</tbody>
+</table>
+<p>Vì chỉ thread của đối tượng chạm vào dữ liệu bên trong, servant không cần mutex. Trong code C cho embedded, mẫu này thường xuất hiện dưới dạng một thread sở hữu một thiết bị hoặc một module, nhận lệnh qua message queue; các thread khác không gọi trực tiếp driver hay API của module đó.</p>
+<h3 id="so-sanh">So sánh<a class="headerlink" href="#so-sanh" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Mẫu</th>
+<th>Đơn vị phân phối</th>
+<th>Số thread</th>
+<th>Đồng bộ dữ liệu</th>
+<th>Phù hợp với</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thread pool</td>
+<td>Job trong hàng đợi</td>
+<td>Cố định, thường theo số core</td>
+<td>Job dùng dữ liệu chung phải tự khóa</td>
+<td>Nhiều việc độc lập, nặng về tính toán</td>
+</tr>
+<tr>
+<td>Reactor</td>
+<td>Sự kiện "sẵn sàng" của I/O</td>
+<td>Một (hoặc một mỗi core)</td>
+<td>Không cần khóa trong một vòng lặp</td>
+<td>Nhiều kết nối, mỗi kết nối ít việc</td>
+</tr>
+<tr>
+<td>Proactor</td>
+<td>Sự kiện "hoàn tất" của I/O</td>
+<td>Một hoặc vài</td>
+<td>Không cần khóa trong một vòng lặp</td>
+<td>I/O lớn, cần ít lần gọi hệ thống</td>
+</tr>
+<tr>
+<td>Active Object</td>
+<td>Lời gọi phương thức</td>
+<td>Một cho mỗi đối tượng</td>
+<td>Không cần khóa trong đối tượng</td>
+<td>Module hoặc thiết bị dùng chung bởi nhiều thread</td>
+</tr>
+</tbody>
+</table>
+<p>Các mẫu này kết hợp được với nhau: Reactor nhận sự kiện rồi đẩy việc nặng sang thread pool; worker của thread pool gửi lệnh tới một Active Object sở hữu thiết bị. Các mẫu thiết kế cho embedded khác (event-driven, ring buffer, state machine) nằm ở <a href="../dsg_patterns/">Design Patterns</a>.</p>
+<h2 id="vi-du-thread-pool">Ví dụ thread pool<a class="headerlink" href="#vi-du-thread-pool" title="Permanent link">¶</a></h2>
+<p>Ví dụ dưới đây cài một thread pool với 4 worker và hàng đợi giới hạn 8 job, dùng một mutex và hai condition variable. Hàm <code>pool_destroy()</code> đặt cờ dừng, đánh thức mọi worker bằng <code>broadcast</code>, rồi join; worker chỉ thoát khi hàng đợi đã hết job, nên mọi job đã gửi đều được thực hiện.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;pthread.h&gt;</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="cp">#define QUEUE_CAP 8</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="cp">#define N_WORKERS 4</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="cp">#define N_JOBS    20</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="k">struct</span><span class="w"> </span><span class="nc">job</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">fn</span><span class="p">)(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span><span class="p">);</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span><span class="p">;</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="p">};</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="k">struct</span><span class="w"> </span><span class="nc">pool</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="w">    </span><span class="n">pthread_mutex_t</span><span class="w"> </span><span class="n">lock</span><span class="p">;</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="w">    </span><span class="n">pthread_cond_t</span><span class="w">  </span><span class="n">not_empty</span><span class="p">;</span><span class="w">   </span><span class="cm">/* worker chờ có job */</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="w">    </span><span class="n">pthread_cond_t</span><span class="w">  </span><span class="n">not_full</span><span class="p">;</span><span class="w">    </span><span class="cm">/* submitter chờ hàng đợi còn chỗ */</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">job</span><span class="w">      </span><span class="n">q</span><span class="p">[</span><span class="n">QUEUE_CAP</span><span class="p">];</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="w">    </span><span class="kt">int</span><span class="w">             </span><span class="n">head</span><span class="p">,</span><span class="w"> </span><span class="n">tail</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">;</span>
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="w">    </span><span class="kt">int</span><span class="w">             </span><span class="n">shutdown</span><span class="p">;</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="w">    </span><span class="n">pthread_t</span><span class="w">       </span><span class="n">workers</span><span class="p">[</span><span class="n">N_WORKERS</span><span class="p">];</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="p">};</span>
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>
+<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="nf">worker</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">p_</span><span class="p">)</span>
+<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="p">{</span>
+<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">pool</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p_</span><span class="p">;</span>
+<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>
+<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(;;)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a><span class="w">        </span><span class="n">pthread_mutex_lock</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">lock</span><span class="p">);</span>
+<a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a><span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">shutdown</span><span class="p">)</span>
+<a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a><span class="w">            </span><span class="n">pthread_cond_wait</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">not_empty</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">lock</span><span class="p">);</span>
+<a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">shutdown</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a><span class="w">            </span><span class="n">pthread_mutex_unlock</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">lock</span><span class="p">);</span>
+<a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<a id="__codelineno-6-35" name="__codelineno-6-35" href="#__codelineno-6-35"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-6-36" name="__codelineno-6-36" href="#__codelineno-6-36"></a><span class="w">        </span><span class="k">struct</span><span class="w"> </span><span class="nc">job</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">q</span><span class="p">[</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">head</span><span class="p">];</span>
+<a id="__codelineno-6-37" name="__codelineno-6-37" href="#__codelineno-6-37"></a><span class="w">        </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">head</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">QUEUE_CAP</span><span class="p">;</span>
+<a id="__codelineno-6-38" name="__codelineno-6-38" href="#__codelineno-6-38"></a><span class="w">        </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">count</span><span class="o">--</span><span class="p">;</span>
+<a id="__codelineno-6-39" name="__codelineno-6-39" href="#__codelineno-6-39"></a><span class="w">        </span><span class="n">pthread_cond_signal</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">not_full</span><span class="p">);</span>
+<a id="__codelineno-6-40" name="__codelineno-6-40" href="#__codelineno-6-40"></a><span class="w">        </span><span class="n">pthread_mutex_unlock</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">lock</span><span class="p">);</span>
+<a id="__codelineno-6-41" name="__codelineno-6-41" href="#__codelineno-6-41"></a>
+<a id="__codelineno-6-42" name="__codelineno-6-42" href="#__codelineno-6-42"></a><span class="w">        </span><span class="n">j</span><span class="p">.</span><span class="n">fn</span><span class="p">(</span><span class="n">j</span><span class="p">.</span><span class="n">arg</span><span class="p">);</span><span class="w">             </span><span class="cm">/* chạy job ngoài vùng khóa */</span>
+<a id="__codelineno-6-43" name="__codelineno-6-43" href="#__codelineno-6-43"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-6-44" name="__codelineno-6-44" href="#__codelineno-6-44"></a><span class="p">}</span>
+<a id="__codelineno-6-45" name="__codelineno-6-45" href="#__codelineno-6-45"></a>
+<a id="__codelineno-6-46" name="__codelineno-6-46" href="#__codelineno-6-46"></a><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">pool_init</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">pool</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="p">)</span>
+<a id="__codelineno-6-47" name="__codelineno-6-47" href="#__codelineno-6-47"></a><span class="p">{</span>
+<a id="__codelineno-6-48" name="__codelineno-6-48" href="#__codelineno-6-48"></a><span class="w">    </span><span class="n">pthread_mutex_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">lock</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+<a id="__codelineno-6-49" name="__codelineno-6-49" href="#__codelineno-6-49"></a><span class="w">    </span><span class="n">pthread_cond_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">not_empty</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+<a id="__codelineno-6-50" name="__codelineno-6-50" href="#__codelineno-6-50"></a><span class="w">    </span><span class="n">pthread_cond_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">not_full</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+<a id="__codelineno-6-51" name="__codelineno-6-51" href="#__codelineno-6-51"></a><span class="w">    </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">tail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-6-52" name="__codelineno-6-52" href="#__codelineno-6-52"></a><span class="w">    </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">shutdown</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-6-53" name="__codelineno-6-53" href="#__codelineno-6-53"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">N_WORKERS</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-54" name="__codelineno-6-54" href="#__codelineno-6-54"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pthread_create</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">workers</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">worker</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">);</span>
+<a id="__codelineno-6-55" name="__codelineno-6-55" href="#__codelineno-6-55"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">err</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-56" name="__codelineno-6-56" href="#__codelineno-6-56"></a><span class="w">            </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"pthread_create: error %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">err</span><span class="p">);</span>
+<a id="__codelineno-6-57" name="__codelineno-6-57" href="#__codelineno-6-57"></a><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
+<a id="__codelineno-6-58" name="__codelineno-6-58" href="#__codelineno-6-58"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-6-59" name="__codelineno-6-59" href="#__codelineno-6-59"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-6-60" name="__codelineno-6-60" href="#__codelineno-6-60"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-6-61" name="__codelineno-6-61" href="#__codelineno-6-61"></a><span class="p">}</span>
+<a id="__codelineno-6-62" name="__codelineno-6-62" href="#__codelineno-6-62"></a>
+<a id="__codelineno-6-63" name="__codelineno-6-63" href="#__codelineno-6-63"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">pool_submit</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">pool</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">fn</span><span class="p">)(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span><span class="p">)</span>
+<a id="__codelineno-6-64" name="__codelineno-6-64" href="#__codelineno-6-64"></a><span class="p">{</span>
+<a id="__codelineno-6-65" name="__codelineno-6-65" href="#__codelineno-6-65"></a><span class="w">    </span><span class="n">pthread_mutex_lock</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">lock</span><span class="p">);</span>
+<a id="__codelineno-6-66" name="__codelineno-6-66" href="#__codelineno-6-66"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">QUEUE_CAP</span><span class="p">)</span>
+<a id="__codelineno-6-67" name="__codelineno-6-67" href="#__codelineno-6-67"></a><span class="w">        </span><span class="n">pthread_cond_wait</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">not_full</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">lock</span><span class="p">);</span>
+<a id="__codelineno-6-68" name="__codelineno-6-68" href="#__codelineno-6-68"></a><span class="w">    </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">q</span><span class="p">[</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">tail</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">job</span><span class="p">){</span><span class="w"> </span><span class="n">fn</span><span class="p">,</span><span class="w"> </span><span class="n">arg</span><span class="w"> </span><span class="p">};</span>
+<a id="__codelineno-6-69" name="__codelineno-6-69" href="#__codelineno-6-69"></a><span class="w">    </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">tail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">tail</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">QUEUE_CAP</span><span class="p">;</span>
+<a id="__codelineno-6-70" name="__codelineno-6-70" href="#__codelineno-6-70"></a><span class="w">    </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">count</span><span class="o">++</span><span class="p">;</span>
+<a id="__codelineno-6-71" name="__codelineno-6-71" href="#__codelineno-6-71"></a><span class="w">    </span><span class="n">pthread_cond_signal</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">not_empty</span><span class="p">);</span>
+<a id="__codelineno-6-72" name="__codelineno-6-72" href="#__codelineno-6-72"></a><span class="w">    </span><span class="n">pthread_mutex_unlock</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">lock</span><span class="p">);</span>
+<a id="__codelineno-6-73" name="__codelineno-6-73" href="#__codelineno-6-73"></a><span class="p">}</span>
+<a id="__codelineno-6-74" name="__codelineno-6-74" href="#__codelineno-6-74"></a>
+<a id="__codelineno-6-75" name="__codelineno-6-75" href="#__codelineno-6-75"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">pool_destroy</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">pool</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="p">)</span>
+<a id="__codelineno-6-76" name="__codelineno-6-76" href="#__codelineno-6-76"></a><span class="p">{</span>
+<a id="__codelineno-6-77" name="__codelineno-6-77" href="#__codelineno-6-77"></a><span class="w">    </span><span class="n">pthread_mutex_lock</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">lock</span><span class="p">);</span>
+<a id="__codelineno-6-78" name="__codelineno-6-78" href="#__codelineno-6-78"></a><span class="w">    </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">shutdown</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-6-79" name="__codelineno-6-79" href="#__codelineno-6-79"></a><span class="w">    </span><span class="n">pthread_cond_broadcast</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">not_empty</span><span class="p">);</span><span class="w">   </span><span class="cm">/* đánh thức mọi worker */</span>
+<a id="__codelineno-6-80" name="__codelineno-6-80" href="#__codelineno-6-80"></a><span class="w">    </span><span class="n">pthread_mutex_unlock</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">lock</span><span class="p">);</span>
+<a id="__codelineno-6-81" name="__codelineno-6-81" href="#__codelineno-6-81"></a>
+<a id="__codelineno-6-82" name="__codelineno-6-82" href="#__codelineno-6-82"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">N_WORKERS</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<a id="__codelineno-6-83" name="__codelineno-6-83" href="#__codelineno-6-83"></a><span class="w">        </span><span class="n">pthread_join</span><span class="p">(</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">workers</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+<a id="__codelineno-6-84" name="__codelineno-6-84" href="#__codelineno-6-84"></a>
+<a id="__codelineno-6-85" name="__codelineno-6-85" href="#__codelineno-6-85"></a><span class="w">    </span><span class="n">pthread_cond_destroy</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">not_full</span><span class="p">);</span>
+<a id="__codelineno-6-86" name="__codelineno-6-86" href="#__codelineno-6-86"></a><span class="w">    </span><span class="n">pthread_cond_destroy</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">not_empty</span><span class="p">);</span>
+<a id="__codelineno-6-87" name="__codelineno-6-87" href="#__codelineno-6-87"></a><span class="w">    </span><span class="n">pthread_mutex_destroy</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">lock</span><span class="p">);</span>
+<a id="__codelineno-6-88" name="__codelineno-6-88" href="#__codelineno-6-88"></a><span class="p">}</span>
+<a id="__codelineno-6-89" name="__codelineno-6-89" href="#__codelineno-6-89"></a>
+<a id="__codelineno-6-90" name="__codelineno-6-90" href="#__codelineno-6-90"></a><span class="cm">/* Job mẫu: cộng dồn vào tổng chung, có mutex bảo vệ */</span>
+<a id="__codelineno-6-91" name="__codelineno-6-91" href="#__codelineno-6-91"></a><span class="k">static</span><span class="w"> </span><span class="n">pthread_mutex_t</span><span class="w"> </span><span class="n">sum_lock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PTHREAD_MUTEX_INITIALIZER</span><span class="p">;</span>
+<a id="__codelineno-6-92" name="__codelineno-6-92" href="#__codelineno-6-92"></a><span class="k">static</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">sum</span><span class="p">;</span>
+<a id="__codelineno-6-93" name="__codelineno-6-93" href="#__codelineno-6-93"></a>
+<a id="__codelineno-6-94" name="__codelineno-6-94" href="#__codelineno-6-94"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">square</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span><span class="p">)</span>
+<a id="__codelineno-6-95" name="__codelineno-6-95" href="#__codelineno-6-95"></a><span class="p">{</span>
+<a id="__codelineno-6-96" name="__codelineno-6-96" href="#__codelineno-6-96"></a><span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">long</span><span class="p">)(</span><span class="kt">size_t</span><span class="p">)</span><span class="n">arg</span><span class="p">;</span>
+<a id="__codelineno-6-97" name="__codelineno-6-97" href="#__codelineno-6-97"></a><span class="w">    </span><span class="n">pthread_mutex_lock</span><span class="p">(</span><span class="o">&amp;</span><span class="n">sum_lock</span><span class="p">);</span>
+<a id="__codelineno-6-98" name="__codelineno-6-98" href="#__codelineno-6-98"></a><span class="w">    </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v</span><span class="p">;</span>
+<a id="__codelineno-6-99" name="__codelineno-6-99" href="#__codelineno-6-99"></a><span class="w">    </span><span class="n">pthread_mutex_unlock</span><span class="p">(</span><span class="o">&amp;</span><span class="n">sum_lock</span><span class="p">);</span>
+<a id="__codelineno-6-100" name="__codelineno-6-100" href="#__codelineno-6-100"></a><span class="p">}</span>
+<a id="__codelineno-6-101" name="__codelineno-6-101" href="#__codelineno-6-101"></a>
+<a id="__codelineno-6-102" name="__codelineno-6-102" href="#__codelineno-6-102"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<a id="__codelineno-6-103" name="__codelineno-6-103" href="#__codelineno-6-103"></a><span class="p">{</span>
+<a id="__codelineno-6-104" name="__codelineno-6-104" href="#__codelineno-6-104"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">pool</span><span class="w"> </span><span class="n">p</span><span class="p">;</span>
+<a id="__codelineno-6-105" name="__codelineno-6-105" href="#__codelineno-6-105"></a>
+<a id="__codelineno-6-106" name="__codelineno-6-106" href="#__codelineno-6-106"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pool_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="p">))</span>
+<a id="__codelineno-6-107" name="__codelineno-6-107" href="#__codelineno-6-107"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">EXIT_FAILURE</span><span class="p">;</span>
+<a id="__codelineno-6-108" name="__codelineno-6-108" href="#__codelineno-6-108"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">N_JOBS</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<a id="__codelineno-6-109" name="__codelineno-6-109" href="#__codelineno-6-109"></a><span class="w">        </span><span class="n">pool_submit</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">square</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="kt">size_t</span><span class="p">)</span><span class="n">i</span><span class="p">);</span>
+<a id="__codelineno-6-110" name="__codelineno-6-110" href="#__codelineno-6-110"></a><span class="w">    </span><span class="n">pool_destroy</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="p">);</span>
+<a id="__codelineno-6-111" name="__codelineno-6-111" href="#__codelineno-6-111"></a>
+<a id="__codelineno-6-112" name="__codelineno-6-112" href="#__codelineno-6-112"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"sum of squares 1..%d = %ld</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">N_JOBS</span><span class="p">,</span><span class="w"> </span><span class="n">sum</span><span class="p">);</span>
+<a id="__codelineno-6-113" name="__codelineno-6-113" href="#__codelineno-6-113"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-6-114" name="__codelineno-6-114" href="#__codelineno-6-114"></a><span class="p">}</span>
+</code></pre></div>
+<p>Build và chạy:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="gp">$ </span>gcc<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>-O2<span class="w"> </span>-pthread<span class="w"> </span>pool.c<span class="w"> </span>-o<span class="w"> </span>pool
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="gp">$ </span>./pool
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="go">sum of squares 1..20 = 2870</span>
+</code></pre></div>
+<p>Chương trình đã được build không cảnh báo bằng GCC 13.3 với <code>-Wall -Wextra</code>, chạy cho kết quả đúng, và không có cảnh báo khi chạy dưới ThreadSanitizer và Helgrind trên môi trường thử nghiệm x86_64. Để đơn giản, <code>pool_init()</code> không dọn các thread đã tạo khi một lần <code>pthread_create()</code> thất bại; code sản phẩm cần xử lý trường hợp này.</p>
+<h2 id="phat-hien-loi-ong-bo-hoa">Phát hiện lỗi đồng bộ hóa<a class="headerlink" href="#phat-hien-loi-ong-bo-hoa" title="Permanent link">¶</a></h2>
+<p>Lỗi đồng bộ hóa phụ thuộc vào thời điểm chạy nên khó tái hiện bằng test thông thường. Hai nhóm công cụ phát hiện lỗi ngay cả khi lần chạy đó cho kết quả đúng:</p>
+<table>
+<thead>
+<tr>
+<th>Công cụ</th>
+<th>Cách dùng</th>
+<th>Phát hiện</th>
+<th>Chi phí</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ThreadSanitizer (TSan)</td>
+<td>Build và link với <code>-fsanitize=thread</code>, thêm <code>-g -O1</code></td>
+<td>Data race</td>
+<td>Chậm khoảng 5 đến 15 lần, bộ nhớ tăng khoảng 5 đến 10 lần</td>
+</tr>
+<tr>
+<td>Helgrind (Valgrind)</td>
+<td><code>valgrind --tool=helgrind ./app</code>, không cần build lại</td>
+<td>Dùng sai API pthread, thứ tự khóa có thể gây deadlock, data race</td>
+<td>Tài liệu không nêu số liệu</td>
+</tr>
+<tr>
+<td>DRD (Valgrind)</td>
+<td><code>valgrind --tool=drd ./app</code></td>
+<td>Lỗi trong chương trình C, C++ đa luồng, dựa trên thuật toán happens-before</td>
+<td>Tài liệu không nêu số liệu</td>
+</tr>
+</tbody>
+</table>
+<p>Nguồn: <a href="https://clang.llvm.org/docs/ThreadSanitizer.html">ThreadSanitizer</a>, <a href="https://valgrind.org/docs/manual/hg-manual.html">Helgrind</a>, <a href="https://valgrind.org/docs/manual/drd-manual.html">DRD</a>.</p>
+<p>Với ví dụ data race ở phần <a href="#atomic-va-memory-model-cua-c11">Atomic và memory model của C11</a>, TSan báo <code>WARNING: ThreadSanitizer: data race</code> kèm dòng code của hai thao tác xung đột và nơi tạo hai thread; Helgrind báo <code>Possible data race</code> trên cùng biến. Công cụ báo lỗi bất kể giá trị in ra đúng hay sai, vì nó kiểm tra quan hệ happens-before giữa các truy cập chứ không kiểm tra kết quả.</p>
+<p>TSan yêu cầu toàn bộ code được build với cờ này và không hỗ trợ link tĩnh libc. TSan hỗ trợ Linux trên x86_64, aarch64, powerpc64 và powerpc64le; không có kế hoạch hỗ trợ kiến trúc 32 bit (<a href="https://clang.llvm.org/docs/ThreadSanitizer.html">ThreadSanitizer</a>). Với target 32 bit (ARMv7), chạy TSan trên bản build cho host x86_64 của cùng code, và dùng Helgrind trên board nếu Valgrind hỗ trợ kiến trúc đó. Debug ứng dụng trên board bằng gdbserver và core dump nằm ở <a href="../../lnx_es/debug/userspace-debug/">Debug ứng dụng user space trên board</a>.</p>
 <div class="admonition todo">
-<p class="admonition-title">Trang chưa hoàn thành</p>
-<p>Các phần còn thiếu: pthread, mutex và condition variable, atomic và memory model của C11, deadlock và priority inversion, concurrency pattern (Reactor, Proactor, Active Object, thread pool).</p>
+<p class="admonition-title">Chưa kiểm chứng</p>
+<p>Các ví dụ và công cụ trên trang mới được chạy thử trên máy x86_64. Chưa thử TSan trên target aarch64 và chưa thử Helgrind trên board ARM.</p>
 </div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="../../lnx_kernel/locking/locking/">Đồng bộ hóa trong kernel</a> (Linux Kernel): spinlock, mutex, RCU, memory barrier và lockdep ở phía kernel.</li>
+<li><a href="../../lnx_kernel/process/process/">Process và thread trong kernel</a> (Linux Kernel): <code>task_struct</code>, <code>clone()</code>, thread group, signal.</li>
+<li><a href="../../lnx_kernel/cpu_isolation/preempt_rt/">Real-time Linux (PREEMPT_RT)</a> (Linux Kernel): priority inheritance trong kernel, chính sách lập lịch real-time.</li>
+<li><a href="../lnx/rt-app/">Ứng dụng real-time trên Linux</a>: chính sách lập lịch, khóa bộ nhớ, mutex kế thừa ưu tiên cho thread real-time.</li>
+<li><a href="../dsg_patterns/">Design Patterns</a>: critical section, priority inheritance và các mẫu thiết kế cho embedded.</li>
+<li><a href="../lnx/lpi/">Linux Programming Interfaces</a>: process, signal, IPC, <code>epoll</code>.</li>
+<li><a href="../../lnx_es/networking/fundamentals/">Networking Fundamentals</a> (Embedded): mô hình phục vụ nhiều kết nối bằng <code>epoll</code>.</li>
+</ul>
 <h2 id="tai-lieu-tham-khao">Tài liệu tham khảo<a class="headerlink" href="#tai-lieu-tham-khao" title="Permanent link">¶</a></h2>
 <ul>
+<li><a href="https://man7.org/linux/man-pages/man7/pthreads.7.html">pthreads(7), Linux manual page</a>: thuộc tính chung và riêng của thread, NPTL, quy ước mã lỗi, hàm không thread-safe.</li>
+<li><a href="https://man7.org/linux/man-pages/man7/futex.7.html">futex(7), Linux manual page</a>: futex và trường hợp không tranh chấp chạy ở user space.</li>
+<li><a href="https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html">pthread_mutex_lock(3p), POSIX Programmer's Manual</a>: hành vi theo kiểu mutex, <code>trylock</code>.</li>
+<li><a href="https://man7.org/linux/man-pages/man3/pthread_mutexattr_gettype.3p.html">pthread_mutexattr_gettype(3p), POSIX Programmer's Manual</a>: các kiểu mutex, recursive mutex với condition variable.</li>
+<li><a href="https://man7.org/linux/man-pages/man3/pthread_mutexattr_setrobust.3.html">pthread_mutexattr_setrobust(3), Linux manual page</a>: robust mutex.</li>
+<li><a href="https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html">pthread_cond_wait(3p), POSIX Programmer's Manual</a>: quy tắc dùng condition variable, spurious wakeup.</li>
+<li><a href="https://man7.org/linux/man-pages/man3/pthread_sigmask.3.html">pthread_sigmask(3), Linux manual page</a>: signal mask của thread, ví dụ thread nhận signal bằng <code>sigwait()</code>.</li>
+<li><a href="https://cppreference.net/c/language/memory_model.html">cppreference: Memory model (C)</a>: memory location, data race.</li>
+<li><a href="https://dum-e.deib.polimi.it/docs/en/c/atomic/memory_order.html">cppreference: memory_order (C)</a>: các memory order, release-acquire, <code>volatile</code>.</li>
+<li><a href="https://www.open-std.org/JTC1/SC22/wg14/www/docs/n1479.htm">WG14 N1479, Memory Model Rationale (Hans-J. Boehm, 2010)</a>: lý do thiết kế memory model của C11.</li>
+<li><a href="https://en.wikipedia.org/wiki/Deadlock_(computer_science)">Deadlock (computer science), Wikipedia</a>: bốn điều kiện Coffman, trích dẫn Coffman, Elphick, Shoshani, "System Deadlocks", ACM Computing Surveys, 1971.</li>
+<li><a href="https://www.dre.vanderbilt.edu/~schmidt/patterns-ace.html">D. C. Schmidt, Patterns and ACE</a>: danh mục bài báo về Reactor, Leader/Followers.</li>
+<li><a href="https://ftp.icm.edu.pl/packages/ace/ACE/PDF/proactor.pdf">Pyarali, Harrison, Schmidt, Jordan, Proactor (PLoP 1997)</a>: mẫu Proactor, so sánh với Reactor.</li>
+<li><a href="https://www.dre.vanderbilt.edu/%7Eschmidt/PDF/Active-Objects.pdf">Lavender, Schmidt, Active Object</a>: mẫu Active Object và các thành phần.</li>
+<li><a href="https://man7.org/linux/man-pages/man7/io_uring.7.html">io_uring(7), Linux manual page</a>: submission queue, completion queue.</li>
+<li><a href="https://clang.llvm.org/docs/ThreadSanitizer.html">Clang: ThreadSanitizer</a>: cách bật, chi phí, nền tảng hỗ trợ.</li>
+<li><a href="https://valgrind.org/docs/manual/hg-manual.html">Valgrind: Helgrind</a> và <a href="https://valgrind.org/docs/manual/drd-manual.html">Valgrind: DRD</a>: công cụ phát hiện lỗi đồng bộ hóa.</li>
 <li><a href="https://docs.oracle.com/cd/E19253-01/816-5137/index.html">Oracle, Multithreaded Programming Guide</a></li>
 </ul>
 
@@ -15401,7 +16430,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 17, 2026 07:01:44 UTC">November 17, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 21, 2026 05:06:44 UTC">December 21, 2026</span>
   </span>
 
     
