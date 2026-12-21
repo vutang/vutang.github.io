@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Cơ chế bên trong driver core của Linux: kobject, sysfs, uevent, devres, deferred probe và device link.">
+        <meta name="description" content="Cơ chế bên trong driver core của Linux: kobject, kset và ktype, sysfs, uevent, devres, binding và deferred probe, device link.">
       
       
         <meta name="author" content="Vu Tang">
@@ -73,7 +73,7 @@
   
 <meta property="og:type" content="website">
 <meta property="og:title" content="Driver Core (kobject, sysfs, devres) - Vu Tang's Docs">
-<meta property="og:description" content="Cơ chế bên trong driver core của Linux: kobject, sysfs, uevent, devres, deferred probe và device link.">
+<meta property="og:description" content="Cơ chế bên trong driver core của Linux: kobject, kset và ktype, sysfs, uevent, devres, binding và deferred probe, device link.">
 <meta property="og:image" content="https://note.vutang.dev/assets/images/social/lnx_kernel/driver_core/driver_core.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -81,7 +81,7 @@
 <meta property="og:url" content="https://note.vutang.dev/lnx_kernel/driver_core/driver_core/">
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:title" content="Driver Core (kobject, sysfs, devres) - Vu Tang's Docs">
-<meta property="twitter:description" content="Cơ chế bên trong driver core của Linux: kobject, sysfs, uevent, devres, deferred probe và device link.">
+<meta property="twitter:description" content="Cơ chế bên trong driver core của Linux: kobject, kset và ktype, sysfs, uevent, devres, binding và deferred probe, device link.">
 <meta property="twitter:image" content="https://note.vutang.dev/assets/images/social/lnx_kernel/driver_core/driver_core.png">
 <link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
@@ -4853,7 +4853,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Core (kobject, sysfs, devres) (WIP)
+    Driver Core (kobject, sysfs, devres)
   
 
     
@@ -4871,7 +4871,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Core (kobject, sysfs, devres) (WIP)
+    Driver Core (kobject, sysfs, devres)
   
 
     
@@ -4897,10 +4897,177 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#kobject-kset-va-ktype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kobject, kset và ktype
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kobject, kset và ktype">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vong-oi-va-em-tham-chieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vòng đời và đếm tham chiếu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sysfs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sysfs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="sysfs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bo-cuc-thu-muc-cap-cao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bố cục thư mục cấp cao
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#attribute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attribute
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uevent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        uevent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#devres-quan-ly-tai-nguyen-theo-vong-oi-thiet-bi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        devres: quản lý tài nguyên theo vòng đời thiết bị
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="devres: quản lý tài nguyên theo vòng đời thiết bị">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devres-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Devres group
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#binding-va-deferred-probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Binding và deferred probe
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Binding và deferred probe">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#binding-giua-device-va-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Binding giữa device và driver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deferred-probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deferred probe
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#device-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Device link
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
         Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tài liệu tham khảo
       
     </span>
   </a>
@@ -15345,10 +15512,177 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#kobject-kset-va-ktype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kobject, kset và ktype
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kobject, kset và ktype">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vong-oi-va-em-tham-chieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vòng đời và đếm tham chiếu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sysfs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sysfs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="sysfs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bo-cuc-thu-muc-cap-cao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bố cục thư mục cấp cao
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#attribute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attribute
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uevent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        uevent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#devres-quan-ly-tai-nguyen-theo-vong-oi-thiet-bi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        devres: quản lý tài nguyên theo vòng đời thiết bị
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="devres: quản lý tài nguyên theo vòng đời thiết bị">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devres-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Devres group
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#binding-va-deferred-probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Binding và deferred probe
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Binding và deferred probe">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#binding-giua-device-va-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Binding giữa device và driver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deferred-probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deferred probe
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#device-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Device link
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
         Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tài liệu tham khảo
       
     </span>
   </a>
@@ -15401,16 +15735,349 @@
 
 
 <h1 id="driver-core-kobject-sysfs-devres">Driver Core (kobject, sysfs, devres)<a class="headerlink" href="#driver-core-kobject-sysfs-devres" title="Permanent link">¶</a></h1>
-<p>Trang này trình bày phần bên trong driver core, nối tiếp phần nhập môn ở Linux Device Driver Overview.</p>
+<p>Trang này trình bày phần bên trong driver core, nối tiếp phần nhập môn ở <a href="../../../lnx_ldd/overview/">Linux Device Driver Overview</a>. Thứ tự: kobject, kset và ktype làm nền cho mọi đối tượng trong device model, cách các đối tượng đó hiện ra trong sysfs, uevent gửi sang user space, quản lý tài nguyên theo vòng đời thiết bị bằng devres, binding giữa device và driver cùng deferred probe, và cuối cùng là device link.</p>
+<p>Tên hàm và hành vi đối chiếu với tài liệu kernel phiên bản 7.0 đến 7.3 (xem mục Tài liệu tham khảo). Một số tài liệu gốc ghi ngày cập nhật cũ (kobject: 2007, sysfs: 2011), nên chi tiết ở kernel cũ hơn hoặc mới hơn có thể khác.</p>
+<h2 id="kobject-kset-va-ktype">kobject, kset và ktype<a class="headerlink" href="#kobject-kset-va-ktype" title="Permanent link">¶</a></h2>
+<p><code>struct kobject</code> là đối tượng cơ sở của device model. Mỗi kobject có tên, bộ đếm tham chiếu, con trỏ tới parent để tạo cây phân cấp, một ktype và thường có một thư mục tương ứng trong sysfs. Kobject hầu như luôn được nhúng (embed) vào một struct lớn hơn, ví dụ <code>struct device</code> nhúng một kobject.</p>
+<table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Vai trò</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>kobject</td>
+<td>Tên, bộ đếm tham chiếu, quan hệ cha con, thư mục sysfs</td>
+</tr>
+<tr>
+<td>ktype (<code>struct kobj_type</code>)</td>
+<td>Mô tả loại đối tượng chứa kobject: hàm <code>release</code>, <code>sysfs_ops</code> và <code>default_groups</code> (nhóm attribute tạo tự động cho mọi kobject cùng loại)</td>
+</tr>
+<tr>
+<td>kset</td>
+<td>Tập hợp các kobject, đồng thời là một thư mục sysfs, có kobject nội bộ do code kset quản lý</td>
+</tr>
+</tbody>
+</table>
+<p>Quy tắc khi dùng:</p>
+<ul>
+<li>Struct chứa kobject không được nhúng quá một kobject, vì bộ đếm tham chiếu sẽ không còn đúng.</li>
+<li>Không giả định kobject nằm ở offset 0. Lấy lại con trỏ tới struct chứa bằng <code>container_of(ptr, type, member)</code>.</li>
+<li>Kobject phải cấp phát động. Nếu chỉ cần đếm tham chiếu thì dùng <code>struct kref</code>.</li>
+<li>Mỗi kobject phải có hàm <code>release()</code> nằm trong ktype. Hàm này thường <code>container_of()</code> về struct ngoài rồi <code>kfree()</code>. Kernel cảnh báo khi thiếu <code>release()</code>, và không xử lý cảnh báo bằng cách viết hàm rỗng.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">my_obj</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">kobject</span><span class="w"> </span><span class="n">kobj</span><span class="p">;</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">};</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="cp">#define to_my_obj(k) container_of(k, struct my_obj, kobj)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">my_release</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">kobject</span><span class="w"> </span><span class="o">*</span><span class="n">kobj</span><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">{</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="n">kfree</span><span class="p">(</span><span class="n">to_my_obj</span><span class="p">(</span><span class="n">kobj</span><span class="p">));</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">}</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">kobj_type</span><span class="w"> </span><span class="n">my_ktype</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="p">.</span><span class="n">release</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">my_release</span><span class="p">,</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="p">};</span>
+</code></pre></div>
+<p>Đoạn code trên minh họa cấu trúc theo tài liệu, chưa được build và chạy thử.</p>
+<h3 id="vong-oi-va-em-tham-chieu">Vòng đời và đếm tham chiếu<a class="headerlink" href="#vong-oi-va-em-tham-chieu" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Hàm</th>
+<th>Công dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kobject_init(kobj, ktype)</code></td>
+<td>Bắt buộc gọi đầu tiên, đặt bộ đếm bằng 1</td>
+</tr>
+<tr>
+<td><code>kobject_add(kobj, parent, fmt, ...)</code></td>
+<td>Đăng ký, đặt tên và parent. Nếu <code>kobj-&gt;kset</code> đã đặt thì kobject vào kset đó. <code>parent</code> bằng NULL thì kobject của kset làm parent</td>
+</tr>
+<tr>
+<td><code>kobject_init_and_add(kobj, ktype, parent, fmt, ...)</code></td>
+<td>Gộp hai bước trên</td>
+</tr>
+<tr>
+<td><code>kobject_get()</code>, <code>kobject_put()</code></td>
+<td>Tăng, giảm bộ đếm. <code>kobject_put()</code> có thể giải phóng đối tượng</td>
+</tr>
+<tr>
+<td><code>kobject_del()</code></td>
+<td>Gỡ khỏi sysfs nhưng không giảm bộ đếm, vẫn cần <code>kobject_put()</code> sau đó</td>
+</tr>
+<tr>
+<td><code>kobject_create_and_add(name, parent)</code></td>
+<td>Tạo một thư mục sysfs đơn giản, không gắn struct chứa</td>
+</tr>
+<tr>
+<td><code>kset_create_and_add(name, uevent_ops, parent_kobj)</code>, <code>kset_unregister()</code></td>
+<td>Tạo và hủy kset</td>
+</tr>
+</tbody>
+</table>
+<p>Sau khi đã gọi <code>kobject_add()</code>, không được <code>kfree()</code> trực tiếp mà phải giải phóng bằng <code>kobject_put()</code>. Đổi tên bằng <code>kobject_rename()</code>, không sửa trực tiếp trường tên.</p>
+<h2 id="sysfs">sysfs<a class="headerlink" href="#sysfs" title="Permanent link">¶</a></h2>
+<p>sysfs là filesystem nằm trong RAM, mount tại <code>/sys</code>, gắn chặt với kobject: mỗi kobject đã đăng ký có một thư mục, là thư mục con của thư mục parent. Cách sysfs làm việc với user space ở phía VFS được trình bày ở <a href="../../kernel_user_space/pseudo_fs/">Pseudo Filesystem</a>.</p>
+<h3 id="bo-cuc-thu-muc-cap-cao">Bố cục thư mục cấp cao<a class="headerlink" href="#bo-cuc-thu-muc-cap-cao" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Thư mục</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>devices/</code></td>
+<td>Cây <code>struct device</code> thực tế, nơi chứa các thư mục gốc của thiết bị</td>
+</tr>
+<tr>
+<td><code>bus/&lt;tên&gt;/</code></td>
+<td>Hai thư mục con <code>devices/</code> (symlink về <code>/sys/devices</code>) và <code>drivers/</code></td>
+</tr>
+<tr>
+<td><code>class/</code></td>
+<td>Thiết bị nhóm theo chức năng, là symlink về <code>/sys/devices</code></td>
+</tr>
+<tr>
+<td><code>dev/</code></td>
+<td><code>char/</code> và <code>block/</code>, mỗi thư mục chứa symlink dạng <code>&lt;major&gt;:&lt;minor&gt;</code></td>
+</tr>
+<tr>
+<td><code>module/</code></td>
+<td>Tham số và trạng thái của module đã nạp</td>
+</tr>
+<tr>
+<td><code>block/</code>, <code>firmware/</code>, <code>fs/</code>, <code>hypervisor/</code>, <code>kernel/</code>, <code>power/</code></td>
+<td>Các nhóm còn lại theo mô tả trong tài liệu sysfs</td>
+</tr>
+</tbody>
+</table>
+<p>Cùng một thiết bị xuất hiện ở nhiều nơi (<code>bus/*/devices</code>, <code>class/*</code>, <code>block/</code>, <code>dev/*</code>) thông qua symlink, bản gốc luôn nằm trong <code>/sys/devices</code>.</p>
+<h3 id="attribute">Attribute<a class="headerlink" href="#attribute" title="Permanent link">¶</a></h3>
+<p>Attribute là file có nội dung ASCII, mỗi file nên chứa một giá trị (hoặc một mảng giá trị cùng kiểu). <code>struct attribute</code> chỉ có <code>name</code> và <code>mode</code>, không có hàm đọc ghi. Mỗi subsystem định nghĩa kiểu bọc riêng. Với device model đó là <code>struct device_attribute</code>, có thêm con trỏ hàm <code>show</code> và <code>store</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Macro</th>
+<th>Giả định</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DEVICE_ATTR(_name, _mode, _show, _store)</code></td>
+<td>Khai báo đầy đủ</td>
+</tr>
+<tr>
+<td><code>__ATTR_RW(name)</code></td>
+<td>Hàm <code>name_show</code>, <code>name_store</code>, mode 0644</td>
+</tr>
+<tr>
+<td><code>__ATTR_RO(name)</code></td>
+<td>Hàm <code>name_show</code>, mode 0444</td>
+</tr>
+<tr>
+<td><code>__ATTR_WO(name)</code></td>
+<td>Hàm <code>name_store</code>, mode 0200</td>
+</tr>
+</tbody>
+</table>
+<p>Quy tắc đọc ghi:</p>
+<ul>
+<li>sysfs cấp một buffer <code>PAGE_SIZE</code> và gọi <code>show()</code> một lần cho mỗi lần đọc. Seek về offset 0 thì <code>show()</code> được gọi lại.</li>
+<li>Khi ghi, toàn bộ dữ liệu phải đến trong lần <code>write</code> đầu tiên. sysfs thêm ký tự kết thúc chuỗi trước khi gọi <code>store()</code>.</li>
+<li><code>show()</code> trả về số byte đã ghi vào buffer, <code>store()</code> trả về số byte đã dùng (bằng <code>count</code> nếu dùng hết).</li>
+<li><code>show()</code> mới nên định dạng bằng <code>sysfs_emit()</code> hoặc <code>sysfs_emit_at()</code>, không dùng <code>sprintf</code>.</li>
+<li>Đối tượng được giữ bởi kobject nhúng bên trong, nhưng thiết bị phía sau có thể đã biến mất, nên hàm <code>show()</code> và <code>store()</code> cần kiểm tra điều đó.</li>
+<li>Mọi attribute sysfs mới phải được mô tả trong <code>Documentation/ABI</code>.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">ssize_t</span><span class="w"> </span><span class="nf">value_show</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">                          </span><span class="k">struct</span><span class="w"> </span><span class="nc">device_attribute</span><span class="w"> </span><span class="o">*</span><span class="n">attr</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">)</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">{</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">my_priv</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dev_get_drvdata</span><span class="p">(</span><span class="n">dev</span><span class="p">);</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">sysfs_emit</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="s">"%d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">value</span><span class="p">);</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">}</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="k">static</span><span class="w"> </span><span class="n">DEVICE_ATTR_RO</span><span class="p">(</span><span class="n">value</span><span class="p">);</span>
+</code></pre></div>
+<p>Ví dụ trên theo tài liệu sysfs, chưa build và chạy thử. Macro <code>DEVICE_ATTR_RO</code> không có trong tài liệu đã đối chiếu (tài liệu chỉ nêu <code>DEVICE_ATTR</code> và <code>__ATTR_*</code>), nên cách viết này cần kiểm tra trên header của kernel đang dùng.</p>
+<h2 id="uevent">uevent<a class="headerlink" href="#uevent" title="Permanent link">¶</a></h2>
+<p>Uevent là thông báo kernel gửi sang user space khi đối tượng được thêm, gỡ hoặc đổi trạng thái, và là cơ sở để daemon như udev tạo device node hoặc nạp module.</p>
+<ul>
+<li><code>kobject_uevent(kobj, action)</code> gửi sự kiện. Gọi với <code>KOBJ_ADD</code> sau khi attribute và các đối tượng con đã khởi tạo xong, vì user space phản ứng ngay.</li>
+<li><code>KOBJ_REMOVE</code> được gửi tự động khi gỡ kobject.</li>
+<li>Kset điều chỉnh uevent qua <code>struct kset_uevent_ops</code> với ba callback: <code>filter</code> (trả về 0 để chặn sự kiện), <code>name</code> (đổi tên kset gửi sang user space) và <code>uevent</code> (thêm biến môi trường).</li>
+</ul>
+<p>Biến <code>modalias</code> trên một platform device có dạng <code>of:N&lt;tên node&gt;T&lt;type&gt;</code> cho thiết bị từ Device Tree và <code>platform:&lt;tên driver&gt;</code> trong các trường hợp còn lại. Tài liệu đã đối chiếu không liệt kê danh sách biến môi trường của uevent.</p>
+<h2 id="devres-quan-ly-tai-nguyen-theo-vong-oi-thiet-bi">devres: quản lý tài nguyên theo vòng đời thiết bị<a class="headerlink" href="#devres-quan-ly-tai-nguyen-theo-vong-oi-thiet-bi" title="Permanent link">¶</a></h2>
+<p>Devres là danh sách các vùng nhớ gắn vào một <code>struct device</code>, mỗi mục có một hàm release. Khi driver tách khỏi thiết bị, mọi mục được giải phóng: hàm release chạy rồi mục bị free. Các hàm <code>devm_*</code> bọc các tài nguyên thông dụng để chúng được trả tự động. Mục tiêu theo tài liệu là đường xử lý lỗi lúc init và đường thoát dùng chung code, nên cả hai cùng được kiểm tra.</p>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Hàm tiêu biểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bộ nhớ</td>
+<td><code>devm_kzalloc()</code>, <code>devm_kmalloc()</code>, <code>devm_kcalloc()</code>, <code>devm_kstrdup()</code>, <code>devm_kfree()</code></td>
+</tr>
+<tr>
+<td>I/O memory</td>
+<td><code>devm_ioremap()</code>, <code>devm_ioremap_resource()</code>, <code>devm_platform_ioremap_resource()</code></td>
+</tr>
+<tr>
+<td>IRQ</td>
+<td><code>devm_request_irq()</code>, <code>devm_request_threaded_irq()</code></td>
+</tr>
+<tr>
+<td>Clock</td>
+<td><code>devm_clk_get()</code>, <code>devm_clk_get_optional()</code>, <code>devm_clk_bulk_get()</code></td>
+</tr>
+<tr>
+<td>DMA</td>
+<td><code>dmam_alloc_attrs()</code>, <code>dmam_pool_create()</code></td>
+</tr>
+<tr>
+<td>Workqueue</td>
+<td><code>devm_alloc_workqueue()</code></td>
+</tr>
+</tbody>
+</table>
+<p>Tài liệu còn liệt kê nhóm GPIO, I2C, SPI, regulator, PWM, PHY, pinctrl, PCI và các nhóm khác. Với PCI có thể dùng họ <code>pcim_*()</code> (ví dụ <code>pcim_enable_device()</code>, <code>pcim_iomap()</code>).</p>
+<p><code>devm_ioremap_resource()</code> kiểm tra resource, yêu cầu vùng địa chỉ rồi mới ioremap. Một hàm managed được hiện thực bằng <code>devres_alloc()</code> (kèm hàm release), cấp phát tài nguyên thật, rồi <code>devres_add()</code>. Ví dụ <code>dmam_alloc_coherent()</code> có hàm release gọi <code>dma_free_coherent()</code>.</p>
+<p>Lưu ý khi dùng:</p>
+<ul>
+<li>Managed chỉ lo việc giải phóng. Driver vẫn phải kiểm tra lỗi, ví dụ cấp phát thất bại.</li>
+<li>Devres không đếm tham chiếu: mục tồn tại đến khi được release hoặc remove.</li>
+<li>Truy cập đồng thời vào dữ liệu phía sau mục là trách nhiệm của người gọi.</li>
+<li>Chi phí bookkeeping khoảng 16 byte (32 bit) hoặc 24 byte (64 bit) mỗi mục khi tắt debug.</li>
+</ul>
+<h3 id="devres-group">Devres group<a class="headerlink" href="#devres-group" title="Permanent link">¶</a></h3>
+<p>Group gom các mục để giải phóng hoặc giữ lại cùng lúc: <code>devres_open_group(dev, id, gfp)</code> mở group (id NULL thì tự tạo), <code>devres_close_group()</code> đóng group mà không giải phóng, <code>devres_release_group()</code> giải phóng group khi cần hoàn tác, <code>devres_remove_group()</code> bỏ bản ghi group nhưng giữ tài nguyên. Truyền NULL thì chọn group mở gần nhất. Các group lồng nhau được. Tài liệu cho biết group chủ yếu dành cho code midlayer (ví dụ libata), driver cấp thấp thường chỉ cần trả mã lỗi.</p>
 <div class="admonition todo">
-<p class="admonition-title">Trang chưa hoàn thành</p>
-<p>Các phần còn thiếu: kobject, kset và ktype, cách device model hiện ra trong sysfs, uevent và udev, quản lý tài nguyên theo vòng đời thiết bị (devres, các hàm <code>devm_*</code>), thứ tự probe và deferred probe (<code>-EPROBE_DEFER</code>), device link, bind và unbind driver từ user space.</p>
+<p class="admonition-title">Chưa kiểm chứng</p>
+<p>Tài liệu devres không nêu thứ tự giải phóng giữa các mục (có phải ngược thứ tự cấp phát hay không) và không có <code>devm_add_action()</code>, <code>devm_add_action_or_reset()</code>. Hai nội dung này cần đối chiếu với <code>drivers/base/devres.c</code> và <code>include/linux/device/devres.h</code> trước khi ghi vào trang.</p>
 </div>
+<h2 id="binding-va-deferred-probe">Binding và deferred probe<a class="headerlink" href="#binding-va-deferred-probe" title="Permanent link">¶</a></h2>
+<h3 id="binding-giua-device-va-driver">Binding giữa device và driver<a class="headerlink" href="#binding-giua-device-va-driver" title="Permanent link">¶</a></h3>
+<p>Binding là việc gắn một device với một driver. Hai sự kiện kích hoạt: <code>device_register</code> (device mới vào danh sách device của bus) và <code>driver_register</code> (driver mới vào danh sách driver của bus).</p>
+<ol>
+<li>Bus quét danh sách phía kia và gọi <code>match(dev, drv)</code>. Hàm trả về 1 nếu khớp, 0 nếu không. Định dạng ID phụ thuộc bus.</li>
+<li>Khi khớp, driver được gán cho device và callback <code>probe</code> chạy. Probe kiểm tra driver thật sự hỗ trợ phần cứng, rồi khởi tạo thiết bị và dữ liệu riêng của thiết bị.</li>
+<li>Khi <code>driver_register</code>, quá trình đi theo chiều ngược lại: quét các device chưa có driver và gắn nhiều nhất có thể.</li>
+<li>Khi bỏ binding, callback <code>remove</code> chạy. Các symlink tương ứng trong sysfs bị xóa.</li>
+</ol>
+<p><code>probe(struct device *dev)</code> chạy ở ngữ cảnh task, trả về 0 khi đã gắn xong, trả về mã lỗi âm thì driver phải trả lại những gì đã cấp phát. Dữ liệu riêng lưu bằng <code>dev_set_drvdata()</code>. Một <code>struct device_driver</code> đại diện cho cả driver chứ không phải cho từng device, tối thiểu phải đặt <code>.name</code> và <code>.bus</code>.</p>
+<p>Thuộc tính <code>driver_override</code> trên device (bus phải bật <code>.driver_override = true</code> trong <code>struct bus_type</code>) giới hạn việc bind chỉ cho driver có tên trùng giá trị đã ghi, bỏ qua so khớp OF, ACPI và ID table. Ghi chuỗi rỗng để xóa. Ghi vào thuộc tính không unbind driver hiện tại và không nạp driver được đặt tên. Chỉ một tên driver được chấp nhận, không phân tích dấu phân cách.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">echo</span><span class="w"> </span>vfio-platform<span class="w"> </span>&gt;<span class="w"> </span>/sys/bus/platform/devices/&lt;device&gt;/driver_override
+</code></pre></div>
+<div class="admonition todo">
+<p class="admonition-title">Chưa kiểm chứng</p>
+<p>Các file <code>bind</code>, <code>unbind</code>, <code>new_id</code>, <code>remove_id</code> và <code>drivers_autoprobe</code> của bus không có trong các tài liệu đã đối chiếu. Cách bind và unbind thủ công từ user space cần kiểm tra trên mã nguồn và ABI của từng bus trước khi viết.</p>
+</div>
+<h3 id="deferred-probe">Deferred probe<a class="headerlink" href="#deferred-probe" title="Permanent link">¶</a></h3>
+<p>Khi tài nguyên mà driver cần (clock, regulator, GPIO của driver khác) chưa sẵn sàng, <code>probe()</code> trả về <code>-EPROBE_DEFER</code>. Driver core đưa device vào danh sách deferred probe và thử lại sau.</p>
+<ul>
+<li>Trả về <code>-EPROBE_DEFER</code> càng sớm càng tốt, trước các bước khởi tạo cần hoàn tác.</li>
+<li>Không trả về <code>-EPROBE_DEFER</code> sau khi đã đăng ký device con, kể cả khi device con bị gỡ trong đường dọn dẹp, vì có thể gây vòng lặp <code>probe()</code> vô hạn.</li>
+</ul>
+<h2 id="device-link">Device link<a class="headerlink" href="#device-link" title="Permanent link">¶</a></h2>
+<p>Mặc định driver core chỉ sắp thứ tự suspend, resume và shutdown theo quan hệ cha con, và không ép buộc sự phụ thuộc về việc driver đã có mặt. Device link thêm quan hệ supplier và consumer giữa hai device bất kỳ. Link tạo bằng <code>device_link_add()</code>.</p>
+<p>Link managed (không có <code>DL_FLAG_STATELESS</code>) đem lại hai điều: consumer không được probe trước khi supplier đã bind, và consumer bị unbind trước supplier. Suspend, resume và shutdown cũng sắp consumer sau các supplier của nó, theo đệ quy. <code>device_link_add()</code> kiểm tra vòng phụ thuộc bằng <code>device_is_dependent()</code>, nếu phát hiện thì trả về NULL và ghi WARNING.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DL_FLAG_STATELESS</code></td>
+<td>Chỉ sắp thứ tự suspend, resume, shutdown. Không phụ thuộc về driver. Người gọi tự xóa bằng <code>device_link_del()</code> hoặc <code>device_link_remove()</code></td>
+</tr>
+<tr>
+<td><code>DL_FLAG_PM_RUNTIME</code></td>
+<td>Supplier được runtime-resume và giữ active khi consumer đang runtime-resume</td>
+</tr>
+<tr>
+<td><code>DL_FLAG_RPM_ACTIVE</code></td>
+<td>Dùng khi thêm link từ <code>probe</code> của consumer: runtime-resume supplier và không cho supplier suspend trước consumer</td>
+</tr>
+<tr>
+<td><code>DL_FLAG_AUTOREMOVE_CONSUMER</code></td>
+<td>Link tự bị xóa khi consumer probe thất bại hoặc unbind</td>
+</tr>
+<tr>
+<td><code>DL_FLAG_AUTOREMOVE_SUPPLIER</code></td>
+<td>Link tự bị xóa khi supplier probe thất bại hoặc unbind</td>
+</tr>
+<tr>
+<td><code>DL_FLAG_AUTOPROBE_CONSUMER</code></td>
+<td>Tự probe driver cho consumer sau khi driver bind vào supplier. Chỉ hợp lệ khi không có cờ AUTOREMOVE</td>
+</tr>
+</tbody>
+</table>
+<p><code>DL_FLAG_STATELESS</code> không kết hợp được với <code>DL_FLAG_AUTOREMOVE_CONSUMER</code>, <code>DL_FLAG_AUTOREMOVE_SUPPLIER</code> hay <code>DL_FLAG_AUTOPROBE_CONSUMER</code>. Link managed không xóa trực tiếp được, driver core xóa theo các cờ AUTOREMOVE.</p>
+<p>Trạng thái của một link managed (<code>enum device_link_state</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Trạng thái</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DL_STATE_DORMANT</code></td>
+<td>Chưa có driver nào của supplier và consumer</td>
+</tr>
+<tr>
+<td><code>DL_STATE_AVAILABLE</code></td>
+<td>Driver của supplier đã có, consumer chưa</td>
+</tr>
+<tr>
+<td><code>DL_STATE_CONSUMER_PROBE</code></td>
+<td>Consumer đang probe, chặn supplier unbind</td>
+</tr>
+<tr>
+<td><code>DL_STATE_ACTIVE</code></td>
+<td>Cả hai driver đã có mặt</td>
+</tr>
+<tr>
+<td><code>DL_STATE_SUPPLIER_UNBIND</code></td>
+<td>Supplier đang unbind, chặn consumer bind</td>
+</tr>
+</tbody>
+</table>
+<p>Hệ quả cần lưu ý: link managed có thể làm consumer bị hoãn probe vô thời hạn, và nếu driver của supplier bị blacklist hoặc thiếu thì consumer không bao giờ được probe. Tài nguyên tùy chọn (ví dụ một SPI controller dùng DMA hoặc PIO) nằm ngoài phạm vi của device link, vì không thể quyết định hoãn probe một cách đáng tin cậy.</p>
+<p>Callback <code>sync_state</code> của driver được gọi một lần sau khi mọi consumer nối qua device link đã probe, lần thử đầu ở <code>late_initcall_sync()</code>. Callback dùng để tiếp quản thiết bị đã được bootloader cấu hình.</p>
 <h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../../../lnx_ldd/overview/">Linux Device Driver Overview</a>: mô hình bus, device, driver.</li>
 <li><a href="../../../lnx_ldd/platform_dev/platform_device/">Platform Device</a>: ví dụ một bus cụ thể.</li>
 <li><a href="../../kernel_user_space/pseudo_fs/">Pseudo Filesystem</a>: sysfs dưới góc độ giao tiếp với user space.</li>
+<li><a href="../../mm/memory/">Quản lý bộ nhớ trong driver</a>: <code>devm_kzalloc</code> và cấp phát gắn với vòng đời thiết bị.</li>
+</ul>
+<h2 id="tai-lieu-tham-khao">Tài liệu tham khảo<a class="headerlink" href="#tai-lieu-tham-khao" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="https://docs.kernel.org/7.3/core-api/kobject.html">Everything you never wanted to know about kobjects, ksets, and ktypes - docs.kernel.org</a></li>
+<li><a href="https://docs.kernel.org/7.3/filesystems/sysfs.html">sysfs - The filesystem for exporting kernel objects - docs.kernel.org</a></li>
+<li><a href="https://docs.kernel.org/7.3/driver-api/driver-model/devres.html">Devres - Managed Device Resource - docs.kernel.org</a></li>
+<li><a href="https://docs.kernel.org/7.3/driver-api/driver-model/driver.html">Device Drivers - docs.kernel.org</a></li>
+<li><a href="https://docs.kernel.org/7.0/driver-api/driver-model/binding.html">Driver Binding - docs.kernel.org</a></li>
+<li><a href="https://docs.kernel.org/7.3/driver-api/device_link.html">Device links - docs.kernel.org</a></li>
+<li><a href="https://www.kernel.org/doc/Documentation/ABI/testing/sysfs-bus-platform">sysfs-bus-platform (ABI testing)</a></li>
 </ul>
 
 
@@ -15434,7 +16101,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 17, 2026 07:01:44 UTC">November 17, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 21, 2026 04:44:34 UTC">December 21, 2026</span>
   </span>
 
     
