@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 562" role="img" font-family="DejaVu Sans, sans-serif">
+  <title>Simplified, not-to-scale system address map of the Zynq-7000 PS, from DDR at address zero up to OCM at the top of the 4 GB space, with example peripheral base addresses.</title>
+  <rect x="0" y="0" width="760" height="540" rx="8" fill="#ffffff"/>
+
+  <text x="380" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2d3d">Zynq-7000 system address map (simplified, not to scale)</text>
+
+  <g font-size="12.5" font-family="DejaVu Sans Mono, monospace" fill="#2c3a42" text-anchor="end">
+    <text x="150" y="56">0xFFFF_FFFF</text>
+    <text x="150" y="100">0xFFFC_0000</text>
+    <text x="150" y="160">0xFC00_0000</text>
+    <text x="150" y="210">0xF800_0000</text>
+    <text x="150" y="240">0xE100_0000</text>
+    <text x="150" y="310">0xE000_0000</text>
+    <text x="150" y="410">0x8000_0000</text>
+    <text x="150" y="470">0x4000_0000</text>
+    <text x="150" y="520">0x0000_0000</text>
+  </g>
+
+  <!-- column -->
+  <rect x="160" y="52" width="230" height="44" fill="#e6f2ea" stroke="#2e7d4f" stroke-width="1.5"/>
+  <text x="275" y="79" text-anchor="middle" font-size="13" fill="#2e7d4f">OCM, high location (256 KB)</text>
+
+  <rect x="160" y="96" width="230" height="30" fill="#f2f4f5" stroke="#78909c" stroke-width="1"/>
+  <text x="275" y="116" text-anchor="middle" font-size="12.5" fill="#2c3a42">not detailed here</text>
+
+  <rect x="160" y="126" width="230" height="30" fill="#fdf3e1" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="275" y="146" text-anchor="middle" font-size="13" fill="#6e4508">Quad-SPI linear window</text>
+
+  <rect x="160" y="156" width="230" height="30" fill="#f2f4f5" stroke="#78909c" stroke-width="1"/>
+  <text x="275" y="176" text-anchor="middle" font-size="12.5" fill="#2c3a42">not detailed here</text>
+
+  <rect x="160" y="186" width="230" height="20" fill="#fbe9f1" stroke="#a23b72" stroke-width="1.5"/>
+  <text x="275" y="201" text-anchor="middle" font-size="12.5" fill="#a23b72">SLCR, PS regs, CPU private</text>
+
+  <rect x="160" y="206" width="230" height="30" fill="#f2f4f5" stroke="#78909c" stroke-width="1"/>
+  <text x="275" y="226" text-anchor="middle" font-size="12.5" fill="#2c3a42">SMC (NOR, NAND, SRAM)</text>
+
+  <rect x="160" y="236" width="230" height="50" fill="#f2f4f5" stroke="#78909c" stroke-width="1"/>
+  <text x="275" y="266" text-anchor="middle" font-size="12.5" fill="#2c3a42">not detailed here</text>
+
+  <rect x="160" y="286" width="230" height="20" fill="#fbe9f1" stroke="#a23b72" stroke-width="1.5"/>
+  <text x="275" y="301" text-anchor="middle" font-size="12.5" fill="#a23b72">I/O peripherals (IOP)</text>
+
+  <rect x="160" y="306" width="230" height="40" fill="#f2f4f5" stroke="#78909c" stroke-width="1"/>
+  <text x="275" y="331" text-anchor="middle" font-size="12.5" fill="#2c3a42">not detailed here</text>
+
+  <rect x="160" y="346" width="230" height="60" fill="#e8eef8" stroke="#2f5d9e" stroke-width="1.5"/>
+  <text x="275" y="372" text-anchor="middle" font-size="13" fill="#2f5d9e">PL, M_AXI_GP1 (1 GB)</text>
+  <text x="275" y="392" text-anchor="middle" font-size="12.5" fill="#2f5d9e">AXI slaves in the FPGA fabric</text>
+
+  <rect x="160" y="406" width="230" height="60" fill="#e8eef8" stroke="#2f5d9e" stroke-width="1.5"/>
+  <text x="275" y="432" text-anchor="middle" font-size="13" fill="#2f5d9e">PL, M_AXI_GP0 (1 GB)</text>
+  <text x="275" y="452" text-anchor="middle" font-size="12.5" fill="#2f5d9e">AXI slaves in the FPGA fabric</text>
+
+  <rect x="160" y="466" width="230" height="50" fill="#e6f2ea" stroke="#2e7d4f" stroke-width="1.5"/>
+  <text x="275" y="488" text-anchor="middle" font-size="13" fill="#2e7d4f">DDR</text>
+  <text x="275" y="506" text-anchor="middle" font-size="12.5" fill="#2e7d4f">(OCM blocks may sit at 0x0)</text>
+
+  <!-- callout: CPU private / PS regs -->
+  <line x1="390" y1="196" x2="430" y2="110" stroke="#a23b72" stroke-width="1.2"/>
+  <rect x="430" y="56" width="310" height="150" rx="6" fill="#ffffff" stroke="#a23b72" stroke-width="1.2"/>
+  <g font-size="12.5" font-family="DejaVu Sans Mono, monospace" fill="#1f2d3d">
+    <text x="444" y="78">0xF800_0000  SLCR</text>
+    <text x="444" y="96">0xF800_3000  DMA (PL330)</text>
+    <text x="444" y="114">0xF800_6000  DDR controller</text>
+    <text x="444" y="132">0xF800_7000  devcfg</text>
+    <text x="444" y="150">0xF8F0_0000  SCU (MPCore)</text>
+    <text x="444" y="168">0xF8F0_0100  GIC CPU interface</text>
+    <text x="444" y="186">0xF8F0_1000  GIC distributor</text>
+  </g>
+
+  <!-- callout: IOP -->
+  <line x1="390" y1="296" x2="430" y2="320" stroke="#a23b72" stroke-width="1.2"/>
+  <rect x="430" y="226" width="310" height="168" rx="6" fill="#ffffff" stroke="#a23b72" stroke-width="1.2"/>
+  <g font-size="12.5" font-family="DejaVu Sans Mono, monospace" fill="#1f2d3d">
+    <text x="444" y="248">0xE000_0000  UART0</text>
+    <text x="444" y="266">0xE000_1000  UART1</text>
+    <text x="444" y="284">0xE000_4000  I2C0</text>
+    <text x="444" y="302">0xE000_6000  SPI0</text>
+    <text x="444" y="320">0xE000_A000  GPIO</text>
+    <text x="444" y="338">0xE000_B000  GEM0 (Ethernet)</text>
+    <text x="444" y="356">0xE000_D000  QSPI controller</text>
+    <text x="444" y="374">0xE010_0000  SDIO0</text>
+  </g>
+<text id="wm" x="751.2" y="555.4" text-anchor="end" font-size="11" font-family="DejaVu Sans, sans-serif" style="fill:#888;fill-opacity:0.55">note.vutang.dev</text>
+</svg>

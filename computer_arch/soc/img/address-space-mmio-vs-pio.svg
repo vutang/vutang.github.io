@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 422" role="img" font-family="DejaVu Sans, sans-serif">
+  <title>Memory-mapped I/O places device registers in the same address space as RAM, while port-mapped I/O on x86 adds a separate 64K port space reached with IN and OUT.</title>
+  <rect x="0" y="0" width="760" height="400" rx="8" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2c3a42"/>
+    </marker>
+  </defs>
+
+  <!-- Left panel: MMIO -->
+  <text x="190" y="32" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2d3d">Memory-mapped I/O</text>
+  <text x="190" y="52" text-anchor="middle" font-size="13" fill="#2c3a42">Arm, RISC-V, most SoCs</text>
+
+  <rect x="30" y="160" width="90" height="70" rx="6" fill="#e8eef8" stroke="#2f5d9e" stroke-width="1.5"/>
+  <text x="75" y="190" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2d3d">CPU</text>
+  <text x="75" y="210" text-anchor="middle" font-size="12.5" font-family="DejaVu Sans Mono, monospace" fill="#2f5d9e">load/store</text>
+
+  <text x="250" y="78" text-anchor="middle" font-size="13" fill="#2c3a42">physical address space</text>
+  <rect x="190" y="88" width="140" height="44" fill="#fdf3e1" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="260" y="115" text-anchor="middle" font-size="13" fill="#6e4508">ROM / flash</text>
+  <rect x="190" y="132" width="140" height="80" fill="#fbe9f1" stroke="#a23b72" stroke-width="1.5"/>
+  <text x="260" y="166" text-anchor="middle" font-size="13" fill="#a23b72">Device registers</text>
+  <text x="260" y="184" text-anchor="middle" font-size="13" fill="#a23b72">(UART, GPIO, ...)</text>
+  <rect x="190" y="212" width="140" height="100" fill="#e6f2ea" stroke="#2e7d4f" stroke-width="1.5"/>
+  <text x="260" y="266" text-anchor="middle" font-size="13" fill="#2e7d4f">RAM</text>
+  <text x="340" y="96" font-size="12.5" font-family="DejaVu Sans Mono, monospace" fill="#2c3a42">high</text>
+  <text x="340" y="312" font-size="12.5" font-family="DejaVu Sans Mono, monospace" fill="#2c3a42">0x0</text>
+
+  <line x1="120" y1="195" x2="186" y2="195" stroke="#2c3a42" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="190" y="345" text-anchor="middle" font-size="13" fill="#1f2d3d">One address space, one set of</text>
+  <text x="190" y="363" text-anchor="middle" font-size="13" fill="#1f2d3d">instructions for memory and devices</text>
+
+  <line x1="380" y1="20" x2="380" y2="380" stroke="#78909c" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- Right panel: port-mapped -->
+  <text x="570" y="32" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2d3d">Port-mapped I/O</text>
+  <text x="570" y="52" text-anchor="middle" font-size="13" fill="#2c3a42">x86 (in addition to MMIO)</text>
+
+  <rect x="400" y="160" width="80" height="70" rx="6" fill="#e8eef8" stroke="#2f5d9e" stroke-width="1.5"/>
+  <text x="440" y="200" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2d3d">CPU</text>
+
+  <text x="580" y="78" text-anchor="middle" font-size="13" fill="#2c3a42">memory space</text>
+  <rect x="530" y="88" width="100" height="70" fill="#fbe9f1" stroke="#a23b72" stroke-width="1.5"/>
+  <text x="580" y="120" text-anchor="middle" font-size="13" fill="#a23b72">MMIO</text>
+  <text x="580" y="138" text-anchor="middle" font-size="12.5" fill="#a23b72">(PCI BARs)</text>
+  <rect x="530" y="158" width="100" height="70" fill="#e6f2ea" stroke="#2e7d4f" stroke-width="1.5"/>
+  <text x="580" y="198" text-anchor="middle" font-size="13" fill="#2e7d4f">RAM</text>
+
+  <text x="580" y="262" text-anchor="middle" font-size="13" fill="#2c3a42">I/O space (64K ports)</text>
+  <rect x="530" y="272" width="100" height="56" fill="#fdf3e1" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="580" y="296" text-anchor="middle" font-size="12.5" font-family="DejaVu Sans Mono, monospace" fill="#6e4508">0x0000</text>
+  <text x="580" y="316" text-anchor="middle" font-size="12.5" font-family="DejaVu Sans Mono, monospace" fill="#6e4508">..0xFFFF</text>
+
+  <line x1="480" y1="180" x2="526" y2="140" stroke="#2c3a42" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="488" y="146" font-size="12.5" font-family="DejaVu Sans Mono, monospace" fill="#2f5d9e">MOV</text>
+  <line x1="460" y1="230" x2="526" y2="298" stroke="#2c3a42" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="440" y="290" font-size="12.5" font-family="DejaVu Sans Mono, monospace" fill="#c0392b">IN/OUT</text>
+
+  <text x="570" y="363" text-anchor="middle" font-size="13" fill="#1f2d3d">Two separate address spaces</text>
+<text id="wm" x="751.2" y="415.4" text-anchor="end" font-size="11" font-family="DejaVu Sans, sans-serif" style="fill:#888;fill-opacity:0.55">note.vutang.dev</text>
+</svg>
