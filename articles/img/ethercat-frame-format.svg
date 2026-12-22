@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 382" role="img" font-family="DejaVu Sans, sans-serif">
+  <title>EtherCAT frame layout: a standard Ethernet frame with EtherType 0x88A4, a 2-byte EtherCAT header and one or more datagrams, each with a header, data and a working counter.</title>
+  <rect x="0" y="0" width="760" height="360" rx="8" fill="#ffffff"/>
+
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2d3d">EtherCAT frame inside a standard Ethernet frame</text>
+
+  <!-- Ethernet frame row -->
+  <g font-size="12" text-anchor="middle">
+    <rect x="40" y="52" width="120" height="48" fill="#eef1f4" stroke="#78909c"/>
+    <text x="100" y="72" fill="#1f2d3d">Dest + Src MAC</text>
+    <text x="100" y="90" fill="#2c3a42">12 B</text>
+
+    <rect x="160" y="52" width="100" height="48" fill="#e8eef8" stroke="#2f5d9e"/>
+    <text x="210" y="72" fill="#2f5d9e" font-weight="bold">EtherType</text>
+    <text x="210" y="90" fill="#2f5d9e">0x88A4</text>
+
+    <rect x="260" y="52" width="110" height="48" fill="#fdf3e1" stroke="#b7791f"/>
+    <text x="315" y="72" fill="#6e4508" font-weight="bold">EtherCAT hdr</text>
+    <text x="315" y="90" fill="#6e4508">2 B</text>
+
+    <rect x="370" y="52" width="140" height="48" fill="#e7f4ec" stroke="#2e7d4f"/>
+    <text x="440" y="72" fill="#2e7d4f" font-weight="bold">Datagram 1</text>
+    <text x="440" y="90" fill="#2e7d4f">e.g. process data</text>
+
+    <rect x="510" y="52" width="110" height="48" fill="#e7f4ec" stroke="#2e7d4f"/>
+    <text x="565" y="72" fill="#2e7d4f" font-weight="bold">Datagram 2</text>
+    <text x="565" y="90" fill="#2e7d4f">...</text>
+
+    <rect x="620" y="52" width="40" height="48" fill="#ffffff" stroke="#78909c"/>
+    <text x="640" y="81" fill="#2c3a42">...</text>
+
+    <rect x="660" y="52" width="70" height="48" fill="#eef1f4" stroke="#78909c"/>
+    <text x="695" y="72" fill="#1f2d3d">FCS</text>
+    <text x="695" y="90" fill="#2c3a42">4 B</text>
+  </g>
+
+  <!-- EtherCAT header detail -->
+  <line x1="260" y1="100" x2="60" y2="150" stroke="#b7791f" stroke-dasharray="4 3"/>
+  <line x1="370" y1="100" x2="400" y2="150" stroke="#b7791f" stroke-dasharray="4 3"/>
+  <g font-size="12" text-anchor="middle">
+    <rect x="60" y="150" width="200" height="40" fill="#fdf3e1" stroke="#b7791f"/>
+    <text x="160" y="175" fill="#6e4508">Length (11 bit)</text>
+    <rect x="260" y="150" width="40" height="40" fill="#fdf3e1" stroke="#b7791f"/>
+    <text x="280" y="175" fill="#6e4508">R</text>
+    <rect x="300" y="150" width="100" height="40" fill="#fdf3e1" stroke="#b7791f"/>
+    <text x="350" y="175" fill="#6e4508">Type (4 bit)</text>
+  </g>
+  <text x="420" y="168" font-size="12" fill="#2c3a42">Type 0x1 = EtherCAT commands</text>
+  <text x="420" y="186" font-size="12" fill="#2c3a42">R = reserved</text>
+
+  <!-- Datagram detail -->
+  <text x="40" y="230" font-size="13" font-weight="bold" fill="#2e7d4f">Each datagram:</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="40" y="240" width="64" height="48" fill="#e7f4ec" stroke="#2e7d4f"/>
+    <text x="72" y="260" fill="#1f2d3d">Cmd</text>
+    <text x="72" y="278" fill="#2c3a42">1 B</text>
+    <rect x="104" y="240" width="64" height="48" fill="#e7f4ec" stroke="#2e7d4f"/>
+    <text x="136" y="260" fill="#1f2d3d">Idx</text>
+    <text x="136" y="278" fill="#2c3a42">1 B</text>
+    <rect x="168" y="240" width="110" height="48" fill="#e7f4ec" stroke="#2e7d4f"/>
+    <text x="223" y="260" fill="#1f2d3d">Address</text>
+    <text x="223" y="278" fill="#2c3a42">4 B</text>
+    <rect x="278" y="240" width="100" height="48" fill="#e7f4ec" stroke="#2e7d4f"/>
+    <text x="328" y="260" fill="#1f2d3d">Len + flags</text>
+    <text x="328" y="278" fill="#2c3a42">2 B</text>
+    <rect x="378" y="240" width="74" height="48" fill="#e7f4ec" stroke="#2e7d4f"/>
+    <text x="415" y="260" fill="#1f2d3d">IRQ</text>
+    <text x="415" y="278" fill="#2c3a42">2 B</text>
+    <rect x="452" y="240" width="190" height="48" fill="#ffffff" stroke="#2e7d4f"/>
+    <text x="547" y="260" fill="#1f2d3d">Data</text>
+    <text x="547" y="278" fill="#2c3a42">Len bytes</text>
+    <rect x="642" y="240" width="88" height="48" fill="#e8eef8" stroke="#2f5d9e"/>
+    <text x="686" y="260" fill="#2f5d9e" font-weight="bold">WKC</text>
+    <text x="686" y="278" fill="#2f5d9e">2 B</text>
+  </g>
+  <text x="40" y="318" font-size="12" fill="#1f2d3d">Cmd: read, write or read/write; addressing by position, station address, broadcast or logical address.</text>
+  <text x="40" y="338" font-size="12" fill="#1f2d3d">WKC (working counter): incremented by each slave that processed the datagram successfully.</text>
+<text id="wm" x="751.2" y="375.4" text-anchor="end" font-size="11" font-family="DejaVu Sans, sans-serif" style="fill:#888;fill-opacity:0.55">note.vutang.dev</text>
+</svg>

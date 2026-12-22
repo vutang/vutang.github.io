@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 362" role="img" font-family="DejaVu Sans, sans-serif">
+  <title>An EtherCAT frame leaves the master, passes through every slave controller, which reads and writes its own bytes on the fly, and returns from the last slave through the loop-back path.</title>
+  <rect x="0" y="0" width="760" height="340" rx="8" fill="#ffffff"/>
+  <defs>
+    <marker id="ecArrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f5d9e"/>
+    </marker>
+    <marker id="ecArrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d4f"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2d3d">One frame, processed on the fly by every slave</text>
+
+  <!-- Master -->
+  <rect x="16" y="96" width="132" height="128" rx="8" fill="#e8eef8" stroke="#2f5d9e" stroke-width="1.5"/>
+  <text x="82" y="132" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2d3d">Master</text>
+  <text x="82" y="152" text-anchor="middle" font-size="12" fill="#2c3a42">(MainDevice)</text>
+  <text x="82" y="180" text-anchor="middle" font-size="12" fill="#2c3a42">Linux PC with</text>
+  <text x="82" y="197" text-anchor="middle" font-size="12" fill="#2c3a42">standard NIC</text>
+
+  <!-- Slaves -->
+  <g>
+    <rect x="196" y="76" width="150" height="168" rx="8" fill="#fdf3e1" stroke="#b7791f" stroke-width="1.5"/>
+    <text x="271" y="98" text-anchor="middle" font-size="13" font-weight="bold" fill="#6e4508">Slave 1 (ESC)</text>
+    <rect x="236" y="112" width="70" height="34" rx="5" fill="#ffffff" stroke="#b7791f"/>
+    <text x="271" y="134" text-anchor="middle" font-size="12" fill="#1f2d3d">EPU</text>
+    <text x="271" y="226" text-anchor="middle" font-size="12" fill="#2c3a42">pass-through</text>
+  </g>
+  <g>
+    <rect x="386" y="76" width="150" height="168" rx="8" fill="#fdf3e1" stroke="#b7791f" stroke-width="1.5"/>
+    <text x="461" y="98" text-anchor="middle" font-size="13" font-weight="bold" fill="#6e4508">Slave 2 (ESC)</text>
+    <rect x="426" y="112" width="70" height="34" rx="5" fill="#ffffff" stroke="#b7791f"/>
+    <text x="461" y="134" text-anchor="middle" font-size="12" fill="#1f2d3d">EPU</text>
+    <text x="461" y="226" text-anchor="middle" font-size="12" fill="#2c3a42">pass-through</text>
+  </g>
+  <g>
+    <rect x="576" y="76" width="150" height="168" rx="8" fill="#fdf3e1" stroke="#b7791f" stroke-width="1.5"/>
+    <text x="651" y="98" text-anchor="middle" font-size="13" font-weight="bold" fill="#6e4508">Slave 3 (ESC)</text>
+    <rect x="616" y="112" width="70" height="34" rx="5" fill="#ffffff" stroke="#b7791f"/>
+    <text x="651" y="134" text-anchor="middle" font-size="12" fill="#1f2d3d">EPU</text>
+    <text x="651" y="226" text-anchor="middle" font-size="12" fill="#2c3a42">loop-back</text>
+  </g>
+
+  <!-- Outgoing path -->
+  <line x1="148" y1="129" x2="234" y2="129" stroke="#2f5d9e" stroke-width="2.5" marker-end="url(#ecArrB)"/>
+  <line x1="306" y1="129" x2="424" y2="129" stroke="#2f5d9e" stroke-width="2.5" marker-end="url(#ecArrB)"/>
+  <line x1="496" y1="129" x2="614" y2="129" stroke="#2f5d9e" stroke-width="2.5" marker-end="url(#ecArrB)"/>
+  <!-- Loop-back in last slave -->
+  <path d="M686,129 L706,129 L706,196 L590,196" fill="none" stroke="#2e7d4f" stroke-width="2.5"/>
+  <!-- Return path -->
+  <line x1="590" y1="196" x2="150" y2="196" stroke="#2e7d4f" stroke-width="2.5" marker-end="url(#ecArrG)"/>
+
+  <text x="191" y="121" text-anchor="middle" font-size="12" fill="#2f5d9e">out</text>
+  <text x="365" y="121" text-anchor="middle" font-size="12" fill="#2f5d9e">out</text>
+  <text x="550" y="121" text-anchor="middle" font-size="12" fill="#2f5d9e">out</text>
+  <text x="365" y="188" text-anchor="middle" font-size="12" fill="#2e7d4f">back</text>
+  <text x="191" y="188" text-anchor="middle" font-size="12" fill="#2e7d4f">back</text>
+
+  <!-- Legend -->
+  <text x="20" y="276" font-size="12" fill="#1f2d3d">EPU: EtherCAT Processing Unit. Each ESC reads the outputs addressed to it and inserts its inputs</text>
+  <text x="20" y="294" font-size="12" fill="#1f2d3d">while the frame passes, delayed only by hardware. The last port with no link closes the loop.</text>
+  <text x="20" y="318" font-size="12" fill="#2c3a42">Full duplex 100BASE-TX: the forward and return paths share the same cables.</text>
+<text id="wm" x="751.2" y="355.4" text-anchor="end" font-size="11" font-family="DejaVu Sans, sans-serif" style="fill:#888;fill-opacity:0.55">note.vutang.dev</text>
+</svg>
