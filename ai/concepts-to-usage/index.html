@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Technical notes on embedded Linux, kernel drivers, FPGA and programming.">
+        <meta name="description" content="Các khái niệm khi dùng LLM trong thực tế: prompt, prompt engineering, RAG, tool use, agent, Model Context Protocol, đánh giá đầu ra và các rủi ro như hallucination, prompt injection, lộ dữ liệu.">
       
       
         <meta name="author" content="Vu Tang">
@@ -26,7 +26,7 @@
     
     
       
-        <title>Từ khái niệm tới sử dụng (WIP) - Vu Tang's Docs</title>
+        <title>Từ khái niệm tới sử dụng - Vu Tang's Docs</title>
       
     
     
@@ -72,16 +72,16 @@
     
   
 <meta property="og:type" content="website">
-<meta property="og:title" content="Từ khái niệm tới sử dụng (WIP) - Vu Tang's Docs">
-<meta property="og:description" content="Technical notes on embedded Linux, kernel drivers, FPGA and programming.">
+<meta property="og:title" content="Từ khái niệm tới sử dụng - Vu Tang's Docs">
+<meta property="og:description" content="Các khái niệm khi dùng LLM trong thực tế: prompt, prompt engineering, RAG, tool use, agent, Model Context Protocol, đánh giá đầu ra và các rủi ro như hallucination, prompt injection, lộ dữ liệu.">
 <meta property="og:image" content="https://note.vutang.dev/assets/images/social/ai/concepts-to-usage.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://note.vutang.dev/ai/concepts-to-usage/">
 <meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:title" content="Từ khái niệm tới sử dụng (WIP) - Vu Tang's Docs">
-<meta property="twitter:description" content="Technical notes on embedded Linux, kernel drivers, FPGA and programming.">
+<meta property="twitter:title" content="Từ khái niệm tới sử dụng - Vu Tang's Docs">
+<meta property="twitter:description" content="Các khái niệm khi dùng LLM trong thực tế: prompt, prompt engineering, RAG, tool use, agent, Model Context Protocol, đánh giá đầu ra và các rủi ro như hallucination, prompt injection, lộ dữ liệu.">
 <meta property="twitter:image" content="https://note.vutang.dev/assets/images/social/ai/concepts-to-usage.png">
 <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
@@ -145,7 +145,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Từ khái niệm tới sử dụng (WIP)
+              Từ khái niệm tới sử dụng
             
           </span>
         </div>
@@ -12824,7 +12824,7 @@
   <span class="md-ellipsis">
     
   
-    Từ khái niệm tới sử dụng (WIP)
+    Từ khái niệm tới sử dụng
   
 
     
@@ -12842,7 +12842,7 @@
   <span class="md-ellipsis">
     
   
-    Từ khái niệm tới sử dụng (WIP)
+    Từ khái niệm tới sử dụng
   
 
     
@@ -12868,10 +12868,237 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#ung-dung-llm-nhin-tu-ben-ngoai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ứng dụng LLM nhìn từ bên ngoài
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prompt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cac-vai-tro-trong-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Các vai trò trong prompt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zero-shot-va-few-shot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zero-shot và few-shot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chain-of-thought" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chain-of-thought
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nguyen-tac-prompt-engineering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nguyên tắc prompt engineering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retrieval-augmented-generation-rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retrieval-augmented generation (RAG)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Retrieval-augmented generation (RAG)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#embedding-va-o-tuong-ong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Embedding và độ tương đồng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vector-database-va-tim-kiem-lan-can-gan-nhat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vector database và tìm kiếm lân cận gần nhất
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quy-trinh-rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quy trình RAG
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tool-use-function-calling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tool use (function calling)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-context-protocol-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model Context Protocol (MCP)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anh-gia-au-ra-cua-llm-eval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đánh giá đầu ra của LLM (eval)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rui-ro-khi-su-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rủi ro khi sử dụng
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Rủi ro khi sử dụng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hallucination" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hallucination
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prompt-injection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt injection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lo-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lộ dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
         Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tài liệu tham khảo
       
     </span>
   </a>
@@ -15622,10 +15849,237 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#ung-dung-llm-nhin-tu-ben-ngoai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ứng dụng LLM nhìn từ bên ngoài
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prompt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cac-vai-tro-trong-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Các vai trò trong prompt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zero-shot-va-few-shot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zero-shot và few-shot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chain-of-thought" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chain-of-thought
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nguyen-tac-prompt-engineering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nguyên tắc prompt engineering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retrieval-augmented-generation-rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retrieval-augmented generation (RAG)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Retrieval-augmented generation (RAG)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#embedding-va-o-tuong-ong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Embedding và độ tương đồng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vector-database-va-tim-kiem-lan-can-gan-nhat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vector database và tìm kiếm lân cận gần nhất
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quy-trinh-rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quy trình RAG
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tool-use-function-calling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tool use (function calling)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-context-protocol-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model Context Protocol (MCP)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anh-gia-au-ra-cua-llm-eval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đánh giá đầu ra của LLM (eval)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rui-ro-khi-su-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rủi ro khi sử dụng
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Rủi ro khi sử dụng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hallucination" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hallucination
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prompt-injection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt injection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lo-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lộ dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
         Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tài liệu tham khảo
       
     </span>
   </a>
@@ -15664,25 +16118,356 @@
 
 
 <h1 id="tu-khai-niem-toi-su-dung">Từ khái niệm tới sử dụng<a class="headerlink" href="#tu-khai-niem-toi-su-dung" title="Permanent link">¶</a></h1>
-<p>Trang này định nghĩa các khái niệm dùng khi làm việc với LLM trong thực tế: prompt, retrieval-augmented generation (RAG), tool use và agent. Mỗi khái niệm được giải thích dựa trên kiến thức LLM ở trang trước, làm cầu nối sang việc sử dụng các công cụ AI.</p>
-<div class="admonition todo">
-<p class="admonition-title">Trang chưa hoàn thành</p>
-<p>Dàn ý dự kiến:</p>
+<p>Trang này định nghĩa các khái niệm dùng khi làm việc với large language model (LLM) trong thực tế, dựa trên kiến thức ở trang <a href="../llm/">Large Language Model</a>. Thứ tự trình bày đi từ trong ra ngoài: trước hết là mô hình chung của một ứng dụng dùng LLM, sau đó là prompt và các nguyên tắc viết prompt, retrieval-augmented generation (RAG), tool use, agent, Model Context Protocol (MCP), cách đánh giá đầu ra, và cuối cùng là các rủi ro khi sử dụng. Trang chỉ trình bày định nghĩa và cơ chế, không hướng dẫn một công cụ cụ thể.</p>
+<h2 id="ung-dung-llm-nhin-tu-ben-ngoai">Ứng dụng LLM nhìn từ bên ngoài<a class="headerlink" href="#ung-dung-llm-nhin-tu-ben-ngoai" title="Permanent link">¶</a></h2>
+<p>Xét từ phía ứng dụng, một LLM là một hàm: đầu vào là một chuỗi token, đầu ra là token tiếp theo, lặp lại cho tới khi model sinh token kết thúc. Hàm này không có trạng thái giữa các lần gọi. Trong một lần gọi, model chỉ dựa vào hai nguồn thông tin: trọng số (weight) đã học trong quá trình huấn luyện, và nội dung nằm trong context window của lần gọi đó.</p>
+<p>Từ đó, phần lớn khái niệm trên trang này là cách trả lời hai câu hỏi: đưa thông tin gì vào context, và làm gì với đầu ra của model.</p>
+<table>
+<thead>
+<tr>
+<th>Khái niệm</th>
+<th>Đưa gì vào context</th>
+<th>Làm gì với đầu ra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompt</td>
+<td>Chỉ thị, ví dụ, dữ liệu cần xử lý</td>
+<td>Đọc trực tiếp</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>Thêm các đoạn tài liệu liên quan tìm được từ kho dữ liệu</td>
+<td>Đọc trực tiếp, kèm nguồn</td>
+</tr>
+<tr>
+<td>Tool use</td>
+<td>Thêm mô tả các hàm được phép gọi, và kết quả của lần gọi trước</td>
+<td>Nếu là yêu cầu gọi hàm thì ứng dụng thực thi</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>Toàn bộ lịch sử các bước đã làm và kết quả quan sát được</td>
+<td>Lặp lại cho tới khi model báo đã xong</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>Như tool use, nhưng danh sách tool và dữ liệu lấy từ server theo một giao thức chuẩn</td>
+<td>Như tool use</td>
+</tr>
+</tbody>
+</table>
+<p>Vì model không nhớ gì giữa các lần gọi, một cuộc hội thoại nhiều lượt thực chất là ứng dụng gửi lại toàn bộ lịch sử hội thoại ở mỗi lượt. Khi lịch sử dài hơn context window, ứng dụng phải cắt bớt hoặc tóm tắt phần cũ.</p>
+<h2 id="prompt">Prompt<a class="headerlink" href="#prompt" title="Permanent link">¶</a></h2>
+<p>Prompt là toàn bộ văn bản đầu vào gửi cho model trong một lần gọi. Với các model đã qua instruction tuning (xem <a href="../llm/">Large Language Model</a>), prompt được tổ chức thành các message, mỗi message gắn với một vai trò (role).</p>
+<h3 id="cac-vai-tro-trong-prompt">Các vai trò trong prompt<a class="headerlink" href="#cac-vai-tro-trong-prompt" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Vai trò</th>
+<th>Nội dung</th>
+<th>Ai viết</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System</td>
+<td>Chỉ thị chung cho cả phiên: vai trò của model, phạm vi, định dạng đầu ra, ràng buộc</td>
+<td>Nhà phát triển ứng dụng</td>
+</tr>
+<tr>
+<td>User</td>
+<td>Yêu cầu cụ thể và dữ liệu đầu vào của lượt hiện tại</td>
+<td>Người dùng, hoặc ứng dụng thay mặt người dùng</td>
+</tr>
+<tr>
+<td>Assistant</td>
+<td>Câu trả lời của model ở các lượt trước</td>
+<td>Model (ứng dụng gửi lại khi hội thoại có nhiều lượt)</td>
+</tr>
+</tbody>
+</table>
+<p>Trước khi đưa vào model, các message được ghép thành một chuỗi token duy nhất theo một mẫu (chat template), trong đó các token đặc biệt đánh dấu chỗ bắt đầu và kết thúc của từng vai trò. Model thường được huấn luyện để ưu tiên chỉ thị trong system prompt hơn nội dung trong user message, nhưng đây là hành vi học được chứ không phải một cơ chế phân quyền. Điểm này là gốc của rủi ro prompt injection trình bày ở cuối trang.</p>
+<p>Ví dụ một prompt hai vai trò cho tác vụ đọc log kernel:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>[system]
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>You classify Linux kernel log lines. For each line, reply with exactly one
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>label from {driver, memory, network, other} and nothing else.
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>[user]
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>[   12.345678] eth0: link up, 1000Mbps, full-duplex
+</code></pre></div>
+<h3 id="zero-shot-va-few-shot">Zero-shot và few-shot<a class="headerlink" href="#zero-shot-va-few-shot" title="Permanent link">¶</a></h3>
+<p>Khi prompt chỉ mô tả tác vụ mà không kèm ví dụ, cách dùng này gọi là zero-shot. Khi prompt kèm thêm vài cặp đầu vào và đầu ra mẫu, cách dùng này gọi là few-shot (một ví dụ thì gọi là one-shot).</p>
+<p>Few-shot dựa trên khả năng học trong ngữ cảnh (in-context learning): model suy ra quy luật từ các ví dụ nằm trong prompt và áp dụng cho đầu vào mới, mà không cập nhật trọng số. Brown và cộng sự (2020) mô tả hiện tượng này khi giới thiệu GPT-3, model 175 tỷ tham số được dùng cho nhiều tác vụ chỉ bằng cách mô tả tác vụ và đưa ví dụ dưới dạng văn bản, không qua fine-tuning.</p>
+<p>Tiếp tục ví dụ trên, phiên bản few-shot thêm ba dòng log đã gán nhãn trước dòng cần phân loại:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>[   3.210000] mmcblk0: mmc0:0001 8GTF4R 7.28 GiB      -&gt; driver
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>[ 101.000000] Out of memory: Killed process 1234       -&gt; memory
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>[  55.120000] TCP: request_sock_TCP: Possible SYN flooding -&gt; network
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>[  12.345678] eth0: link up, 1000Mbps, full-duplex    -&gt;
+</code></pre></div>
+<p>Các ví dụ vừa chỉ ra định dạng đầu ra mong muốn, vừa giúp model hiểu ranh giới giữa các nhãn. Đổi lại, chúng chiếm thêm token trong context, và model có thể bắt chước cả những đặc điểm không mong muốn của ví dụ (ví dụ cùng độ dài, cùng thứ tự nhãn).</p>
+<h3 id="chain-of-thought">Chain-of-thought<a class="headerlink" href="#chain-of-thought" title="Permanent link">¶</a></h3>
+<p>Chain-of-thought (CoT) là kỹ thuật cho model viết ra các bước suy luận trung gian trước khi đưa ra câu trả lời cuối. Wei và cộng sự (2022) cho thấy khi các ví dụ few-shot có kèm chuỗi suy luận, model lớn giải các bài toán nhiều bước (số học, suy luận thông thường) tốt hơn rõ rệt so với ví dụ chỉ có đáp án, và mức cải thiện tăng theo kích thước model.</p>
+<p>Cách giải thích trực quan: model sinh từng token dựa trên các token trước đó, nên các bước trung gian được viết ra trở thành một phần của context, làm "bộ nhớ nháp" cho các bước sau.</p>
+<h2 id="nguyen-tac-prompt-engineering">Nguyên tắc prompt engineering<a class="headerlink" href="#nguyen-tac-prompt-engineering" title="Permanent link">¶</a></h2>
+<p>Prompt engineering là việc thiết kế và chỉnh sửa prompt để model cho ra kết quả đúng yêu cầu một cách ổn định. Các nguyên tắc dưới đây không gắn với một model cụ thể; lý do của từng nguyên tắc đều xuất phát từ việc model chỉ biết những gì nằm trong context.</p>
+<table>
+<thead>
+<tr>
+<th>Nguyên tắc</th>
+<th>Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nêu rõ tác vụ, đối tượng đọc và tiêu chí hoàn thành</td>
+<td>Model không biết ngữ cảnh mà người viết prompt mặc định là hiển nhiên</td>
+</tr>
+<tr>
+<td>Cung cấp đủ dữ liệu cần thiết thay vì để model tự nhớ</td>
+<td>Kiến thức trong trọng số có thể sai hoặc đã cũ (knowledge cutoff)</td>
+</tr>
+<tr>
+<td>Tách chỉ thị khỏi dữ liệu bằng dấu phân cách hoặc thẻ (ví dụ <code>&lt;log&gt;...&lt;/log&gt;</code>)</td>
+<td>Giảm khả năng model hiểu nhầm dữ liệu là chỉ thị</td>
+</tr>
+<tr>
+<td>Chỉ định định dạng đầu ra (bảng, JSON theo schema)</td>
+<td>Đầu ra có cấu trúc thì chương trình kiểm tra và xử lý tiếp được</td>
+</tr>
+<tr>
+<td>Đưa ví dụ khi định dạng hoặc ranh giới giữa các trường hợp khó mô tả bằng lời</td>
+<td>Tận dụng in-context learning</td>
+</tr>
+<tr>
+<td>Cho phép model trả lời "không đủ thông tin"</td>
+<td>Giảm xu hướng đoán khi thiếu dữ liệu (xem mục Hallucination)</td>
+</tr>
+<tr>
+<td>Chia tác vụ lớn thành nhiều bước, mỗi lần gọi một bước</td>
+<td>Mỗi lần gọi có mục tiêu hẹp, dễ kiểm tra từng bước</td>
+</tr>
+</tbody>
+</table>
+<p>Prompt được cải thiện bằng vòng lặp: viết, chạy trên một tập đầu vào mẫu, đánh giá, sửa. Bước đánh giá được trình bày ở mục Đánh giá đầu ra của LLM bên dưới. Anthropic khuyến nghị bắt đầu bằng prompt đơn giản và tối ưu dựa trên đánh giá, chỉ thêm độ phức tạp (nhiều bước, tool, agent) khi cách đơn giản không đạt yêu cầu.</p>
+<h2 id="retrieval-augmented-generation-rag">Retrieval-augmented generation (RAG)<a class="headerlink" href="#retrieval-augmented-generation-rag" title="Permanent link">¶</a></h2>
+<p>Kiến thức của LLM bị giới hạn ở dữ liệu huấn luyện: không có tài liệu nội bộ, không có thông tin sau mốc knowledge cutoff, và khó chỉ ra nguồn của một câu trả lời. Retrieval-augmented generation (RAG) giải quyết vấn đề này bằng cách tìm các đoạn tài liệu liên quan tới câu hỏi rồi đưa chúng vào prompt, để model trả lời dựa trên tài liệu đó.</p>
+<p>Lewis và cộng sự (2020) đặt tên cho cách tiếp cận này và mô tả nó như sự kết hợp hai loại bộ nhớ. Bộ nhớ tham số (parametric memory) là kiến thức nằm trong trọng số của model. Bộ nhớ phi tham số (non-parametric memory) là một chỉ mục vector của kho tài liệu (trong bài báo là Wikipedia), truy cập qua một retriever. Ưu điểm của bộ nhớ phi tham số là cập nhật được bằng cách thay tài liệu trong chỉ mục, không cần huấn luyện lại model.</p>
+<h3 id="embedding-va-o-tuong-ong">Embedding và độ tương đồng<a class="headerlink" href="#embedding-va-o-tuong-ong" title="Permanent link">¶</a></h3>
+<p>Embedding là một vector số thực biểu diễn ý nghĩa của một đoạn văn bản, do một embedding model sinh ra. Embedding model được huấn luyện sao cho hai đoạn có nghĩa gần nhau cho ra hai vector gần nhau, kể cả khi chúng không dùng chung từ nào. Ví dụ, "board không boot được sau khi nạp U-Boot mới" và "lỗi khởi động sau khi cập nhật bootloader" có embedding gần nhau.</p>
+<p>Độ gần giữa hai vector thường đo bằng cosine similarity, tức cosin của góc giữa hai vector:</p>
+<div class="arithmatex">\[
+\cos(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\lVert \mathbf{a} \rVert \, \lVert \mathbf{b} \rVert}
+\]</div>
+<p>Giá trị gần 1 nghĩa là hai vector cùng hướng, tức hai đoạn văn bản có nghĩa gần nhau. Tích vô hướng và chuẩn của vector được trình bày ở trang <a href="../../math_physics/linear_algebra/">Linear Algebra</a>. Embedding dùng trong RAG thường do một model riêng sinh ra, khác với lớp embedding bên trong LLM nhưng cùng ý tưởng.</p>
+<h3 id="vector-database-va-tim-kiem-lan-can-gan-nhat">Vector database và tìm kiếm lân cận gần nhất<a class="headerlink" href="#vector-database-va-tim-kiem-lan-can-gan-nhat" title="Permanent link">¶</a></h3>
+<p>Vector database lưu embedding của các đoạn tài liệu cùng với nội dung văn bản và metadata (tên file, mục, ngày cập nhật). Truy vấn chính của nó là tìm <span class="arithmatex">\(k\)</span> vector gần nhất với một vector cho trước (k-nearest neighbor, kNN).</p>
+<p>So sánh vector truy vấn với từng vector trong kho cho kết quả chính xác nhưng chi phí tăng tuyến tính theo số vector, không phù hợp với kho hàng triệu đoạn. Vì vậy vector database dùng thuật toán tìm lân cận gần đúng (approximate nearest neighbor, ANN), chấp nhận đôi khi bỏ sót một kết quả để đổi lấy tốc độ. Một thuật toán thường dùng là Hierarchical Navigable Small World (HNSW) của Malkov và Yashunin: các vector được nối thành nhiều lớp đồ thị lân cận, lớp trên thưa để di chuyển nhanh tới vùng gần đích, lớp dưới dày để tìm chính xác. Bài báo cho biết độ phức tạp tìm kiếm tăng theo logarit của số phần tử.</p>
+<h3 id="quy-trinh-rag">Quy trình RAG<a class="headerlink" href="#quy-trinh-rag" title="Permanent link">¶</a></h3>
+<p>Một hệ thống RAG gồm hai giai đoạn: lập chỉ mục (indexing) chạy trước, và truy vấn (query) chạy mỗi khi có câu hỏi.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/ai-rag-pipeline.svg" data-desc-position="bottom"><img alt="RAG pipeline with an offline indexing stage (documents, chunking, embedding, vector database) and an online query stage (question embedding, top-k similarity search, LLM, answer with sources)" src="../img/ai-rag-pipeline.svg"></a></p>
+<ol>
+<li><strong>Chia đoạn (chunking).</strong> Tài liệu được chia thành các đoạn ngắn (thường vài trăm token), thường theo ranh giới mục hoặc đoạn văn. Đoạn quá dài làm loãng ý nghĩa của embedding; đoạn quá ngắn mất ngữ cảnh.</li>
+<li><strong>Tạo embedding và lưu.</strong> Mỗi đoạn được đưa qua embedding model, vector kết quả được lưu vào vector database cùng nội dung đoạn.</li>
+<li><strong>Embedding câu hỏi.</strong> Khi có câu hỏi, câu hỏi được đưa qua cùng embedding model.</li>
+<li><strong>Truy xuất.</strong> Vector database trả về <span class="arithmatex">\(k\)</span> đoạn gần nhất với câu hỏi.</li>
+<li><strong>Sinh câu trả lời.</strong> Ứng dụng ghép chỉ thị, các đoạn tìm được và câu hỏi thành prompt. Chỉ thị thường yêu cầu model chỉ trả lời dựa trên các đoạn được cung cấp và ghi rõ nguồn.</li>
+</ol>
+<p>Chất lượng của RAG phụ thuộc trước hết vào bước truy xuất: nếu đoạn chứa câu trả lời không nằm trong top-<span class="arithmatex">\(k\)</span>, model không có căn cứ để trả lời đúng. Các hệ thống thực tế thường bổ sung tìm kiếm theo từ khóa bên cạnh tìm kiếm vector, hoặc dùng một model thứ hai để sắp xếp lại (rerank) các đoạn tìm được. Chỉ mục cũng cần được cập nhật khi tài liệu gốc thay đổi, nếu không model sẽ trả lời theo phiên bản cũ.</p>
+<h2 id="tool-use-function-calling">Tool use (function calling)<a class="headerlink" href="#tool-use-function-calling" title="Permanent link">¶</a></h2>
+<p>Tool use, còn gọi là function calling, cho phép model yêu cầu ứng dụng gọi một hàm hoặc API bên ngoài, ví dụ đọc cảm biến, truy vấn database, chạy một lệnh. Model không tự thực thi gì: nó chỉ sinh ra một đoạn văn bản có cấu trúc nêu tên hàm và tham số, còn ứng dụng mới là bên quyết định có thực thi hay không.</p>
+<p>Mỗi tool được khai báo cho model bằng tên, mô tả bằng ngôn ngữ tự nhiên, và schema của tham số (thường theo JSON Schema). Mô tả này nằm trong context, nên chất lượng của mô tả quyết định model có chọn đúng tool và truyền đúng tham số hay không. Ví dụ khai báo một tool đọc nhiệt độ board:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"read_board_temperature"</span><span class="p">,</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Đọc nhiệt độ hiện tại (độ C) của một vùng nhiệt trên board qua sysfs."</span><span class="p">,</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">"input_schema"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">      </span><span class="nt">"zone"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"integer"</span><span class="p">,</span><span class="w"> </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Chỉ số thermal zone, ví dụ 0"</span><span class="p">}</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="nt">"required"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"zone"</span><span class="p">]</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="p">}</span>
+</code></pre></div>
+<p>Trình tự một lần dùng tool:</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant U as User
+    participant A as Application
+    participant M as LLM
+    participant T as Tool
+    U-&gt;&gt;A: Is the SoC overheating?
+    A-&gt;&gt;M: prompt + tool definitions
+    M--&gt;&gt;A: tool call: read_board_temperature(zone=0)
+    A-&gt;&gt;T: execute
+    T--&gt;&gt;A: 87.5
+    A-&gt;&gt;M: prompt + tool call + tool result
+    M--&gt;&gt;A: Final answer
+    A--&gt;&gt;U: The SoC is at 87.5 °C ...</code></pre>
+<p>Kết quả của tool được đưa vào context như một message mới, sau đó model được gọi lại để sinh câu trả lời. Một lượt trả lời có thể gồm nhiều lần gọi tool liên tiếp. Vì ứng dụng nằm giữa model và tool, đây là chỗ đặt các kiểm soát: kiểm tra tham số theo schema, giới hạn tool theo quyền của người dùng, và yêu cầu người dùng xác nhận trước các thao tác có tác động (ghi file, gửi lệnh tới thiết bị).</p>
+<h2 id="agent">Agent<a class="headerlink" href="#agent" title="Permanent link">¶</a></h2>
+<p>Khi số bước gọi tool không cố định mà do model tự quyết định, hệ thống được gọi là agent. Anthropic phân biệt hai cách tổ chức hệ thống dùng LLM và tool:</p>
+<table>
+<thead>
+<tr>
+<th>Cách tổ chức</th>
+<th>Định nghĩa</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Workflow</td>
+<td>LLM và tool được điều phối theo luồng định sẵn trong code</td>
+<td>Tóm tắt log, rồi phân loại, rồi tạo ticket: ba bước cố định</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>LLM tự quyết định bước tiếp theo và tool cần dùng, dựa trên kết quả các bước trước</td>
+<td>Tìm nguyên nhân build lỗi: đọc log, mở file, sửa, build lại, cho tới khi build thành công</td>
+</tr>
+</tbody>
+</table>
+<p>Agent hoạt động theo một vòng lặp: model xem mục tiêu và các kết quả đã có, quyết định hành động tiếp theo, ứng dụng thực hiện hành động đó, kết quả (observation) được đưa lại vào context. Vòng lặp dừng khi model báo đã hoàn thành, hoặc khi chạm giới hạn số bước hay chi phí do ứng dụng đặt ra. Yao và cộng sự (2022) mô tả cách tiếp cận này với tên ReAct (reasoning and acting): model xen kẽ bước suy luận bằng lời với bước hành động, và dùng kết quả hành động để điều chỉnh kế hoạch.</p>
+<pre class="mermaid"><code>flowchart LR
+    G[Goal] --&gt; D{LLM decides next step}
+    D -- tool call --&gt; X[Application executes tool]
+    X -- observation --&gt; D
+    D -- done --&gt; R[Result]
+    D -- step or cost limit --&gt; S[Stop and report]</code></pre>
+<p>Điểm mạnh của agent nằm ở việc mỗi bước có phản hồi thực tế từ môi trường (kết quả chạy lệnh, nội dung file, kết quả test), nên model có thể phát hiện và sửa lỗi của chính nó. Điểm yếu là sai sót tích lũy qua nhiều bước, chi phí và thời gian khó dự đoán, và phạm vi tác động lớn hơn vì model được tự quyết định hành động. Anthropic khuyến nghị chỉ dùng agent cho các tác vụ mở, khi không thể xác định trước số bước, và dùng workflow hoặc một lần gọi model khi tác vụ cho phép. Khi dùng agent, quyền của các tool cần giới hạn ở mức tối thiểu (xem mục Prompt injection).</p>
+<h2 id="model-context-protocol-mcp">Model Context Protocol (MCP)<a class="headerlink" href="#model-context-protocol-mcp" title="Permanent link">¶</a></h2>
+<p>Khi mỗi ứng dụng AI tự viết code tích hợp riêng cho từng nguồn dữ liệu và từng tool, số bộ tích hợp tăng theo tích của số ứng dụng và số nguồn. Model Context Protocol (MCP) là một giao thức mở do Anthropic công bố ngày 25/11/2024, chuẩn hóa cách ứng dụng AI kết nối với nguồn dữ liệu và tool bên ngoài. Mỗi nguồn chỉ cần một MCP server, và mọi ứng dụng hỗ trợ MCP đều dùng được server đó. Cách tiếp cận này tương tự một chuẩn bus: thiết bị tuân theo chuẩn thì gắn được vào mọi host hỗ trợ chuẩn đó mà không cần driver riêng cho từng cặp.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/ai-mcp-architecture.svg" data-desc-position="bottom"><img alt="MCP architecture with a host containing the LLM and three MCP clients, each connected to one MCP server over stdio or HTTP" src="../img/ai-mcp-architecture.svg"></a></p>
+<p>Đặc tả MCP định nghĩa ba vai trò:</p>
+<table>
+<thead>
+<tr>
+<th>Vai trò</th>
+<th>Chức năng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host</td>
+<td>Ứng dụng AI mà người dùng tương tác (ứng dụng chat, IDE). Host tạo và quản lý các client, áp dụng chính sách bảo mật và xin sự đồng ý của người dùng.</td>
+</tr>
+<tr>
+<td>Client</td>
+<td>Thành phần nằm trong host, mỗi client kết nối với đúng một server.</td>
+</tr>
+<tr>
+<td>Server</td>
+<td>Chương trình cung cấp dữ liệu và chức năng cho host, có thể là process cục bộ hoặc dịch vụ từ xa.</td>
+</tr>
+</tbody>
+</table>
+<p>Server cung cấp ba loại thành phần (primitive) chính:</p>
 <ul>
-<li>Prompt: system prompt, user prompt, few-shot example</li>
-<li>Prompt engineering ở mức nguyên tắc</li>
-<li>RAG: embedding, vector database, truy xuất tài liệu đưa vào context</li>
-<li>Tool use (function calling): model gọi hàm hoặc API bên ngoài</li>
-<li>Agent: vòng lặp lập kế hoạch, gọi tool, đọc kết quả</li>
-<li>Model Context Protocol (MCP) ở mức khái niệm</li>
-<li>Đánh giá đầu ra của LLM (eval)</li>
-<li>Rủi ro khi sử dụng: hallucination, prompt injection, lộ dữ liệu</li>
-<li>Tài liệu tham khảo</li>
+<li><strong>Tool:</strong> hàm mà model có thể yêu cầu gọi, theo cơ chế tool use ở mục trước.</li>
+<li><strong>Resource:</strong> dữ liệu để đưa vào context, ví dụ nội dung file, bản ghi trong database.</li>
+<li><strong>Prompt:</strong> mẫu prompt có sẵn, thường do người dùng chọn để bắt đầu một tác vụ.</li>
 </ul>
-</div>
+<p>Các message giữa client và server theo định dạng JSON-RPC. Đặc tả định nghĩa hai phương thức truyền (transport) chuẩn: stdio, trong đó client chạy server như một process con và trao đổi message qua standard input và output; và Streamable HTTP, trong đó mỗi message là một HTTP POST tới endpoint của server. Phiên bản đặc tả 2026-07-28 chuyển giao thức sang dạng không trạng thái (stateless): mỗi request tự mang phiên bản giao thức và các khả năng (capability) của client, thay cho bước bắt tay khởi tạo phiên ở các phiên bản trước.</p>
+<p>Một nguyên tắc thiết kế trong đặc tả là cách ly: server không đọc được toàn bộ hội thoại và không thấy các server khác, còn host giữ quyền quyết định cái gì được gửi tới server nào. Dù vậy, mô tả tool và dữ liệu trả về từ một server vẫn đi vào context của model, nên một server không tin cậy là một nguồn prompt injection (xem mục Rủi ro).</p>
+<h2 id="anh-gia-au-ra-cua-llm-eval">Đánh giá đầu ra của LLM (eval)<a class="headerlink" href="#anh-gia-au-ra-cua-llm-eval" title="Permanent link">¶</a></h2>
+<p>Đầu ra của LLM không cố định: cùng một prompt có thể cho kết quả khác nhau giữa các lần chạy, và một thay đổi nhỏ ở prompt, ở model hoặc ở dữ liệu RAG có thể làm hỏng những trường hợp trước đó đang đúng. Đánh giá (evaluation, thường gọi tắt là eval) là việc chạy hệ thống trên một tập đầu vào mẫu và chấm điểm đầu ra theo tiêu chí định trước. Vai trò của eval tương tự bộ test hồi quy (regression test) trong phát triển phần mềm: chạy lại mỗi khi thay đổi để biết thay đổi đó tốt hơn hay tệ hơn.</p>
+<table>
+<thead>
+<tr>
+<th>Cách chấm</th>
+<th>Cơ chế</th>
+<th>Phù hợp khi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiểm tra bằng code</td>
+<td>So khớp chính xác, kiểm tra JSON theo schema, chạy unit test trên code model sinh ra</td>
+<td>Đầu ra có đáp án xác định hoặc kiểm tra được tự động</td>
+</tr>
+<tr>
+<td>So với đáp án tham chiếu</td>
+<td>Đo độ trùng khớp với câu trả lời mẫu</td>
+<td>Có sẵn đáp án chuẩn nhưng cách diễn đạt có thể khác</td>
+</tr>
+<tr>
+<td>Người chấm</td>
+<td>Chuyên gia đánh giá theo thang điểm</td>
+<td>Tiêu chí khó định lượng, cần độ tin cậy cao; chi phí lớn</td>
+</tr>
+<tr>
+<td>LLM-as-a-judge</td>
+<td>Một LLM khác chấm đầu ra theo tiêu chí viết trong prompt</td>
+<td>Cần chấm số lượng lớn với tiêu chí mở</td>
+</tr>
+</tbody>
+</table>
+<p>Zheng và cộng sự (2023) cho thấy LLM mạnh dùng làm người chấm đạt mức đồng thuận trên 80% với đánh giá của con người, tương đương mức đồng thuận giữa hai người chấm. Bài báo cũng chỉ ra các thiên lệch của cách chấm này: ưu tiên câu trả lời ở một vị trí nhất định khi so sánh cặp (position bias), ưu tiên câu trả lời dài hơn (verbosity bias), và ưu tiên câu trả lời do chính nó sinh ra (self-enhancement bias). Vì vậy kết quả của LLM-as-a-judge cần được đối chiếu định kỳ với một mẫu do người chấm.</p>
+<p>Tập eval nên lấy từ các đầu vào thực tế, gồm cả trường hợp biên và các lỗi đã gặp. Với RAG, nên đánh giá riêng bước truy xuất (đoạn đúng có nằm trong top-<span class="arithmatex">\(k\)</span> không) và bước sinh câu trả lời, để biết lỗi nằm ở bước nào.</p>
+<h2 id="rui-ro-khi-su-dung">Rủi ro khi sử dụng<a class="headerlink" href="#rui-ro-khi-su-dung" title="Permanent link">¶</a></h2>
+<p>OWASP duy trì danh sách mười rủi ro hàng đầu cho ứng dụng LLM; phiên bản 2025 xếp prompt injection ở vị trí đầu tiên, tiếp theo là lộ thông tin nhạy cảm. Mục này trình bày ba rủi ro gắn trực tiếp với các khái niệm trên trang.</p>
+<h3 id="hallucination">Hallucination<a class="headerlink" href="#hallucination" title="Permanent link">¶</a></h3>
+<p>Hallucination là hiện tượng model sinh ra nội dung nghe hợp lý nhưng sai hoặc không có căn cứ, ví dụ trích một tham số kernel không tồn tại, hoặc dẫn một tài liệu không có thật. Nguyên nhân nằm ở cơ chế sinh văn bản: model chọn token có xác suất cao dựa trên quy luật thống kê đã học, và không có cơ chế nội tại để phân biệt điều nó biết chắc với điều nó suy đoán. Khi dữ liệu huấn luyện ít hoặc mâu thuẫn về một chủ đề, model vẫn sinh ra câu trả lời với giọng văn chắc chắn như khi dữ liệu đầy đủ.</p>
+<p>Các biện pháp giảm thiểu đều dựa trên việc đưa căn cứ vào context và kiểm tra đầu ra: dùng RAG và yêu cầu model dẫn nguồn, cho phép model trả lời "không đủ thông tin", dùng tool để lấy dữ liệu thực thay vì để model nhớ, và kiểm tra lại các chi tiết quan trọng (tên hàm, số liệu, phiên bản) với nguồn gốc. Không biện pháp nào loại bỏ hoàn toàn hallucination; OWASP xếp hậu quả của việc tin vào nội dung sai này vào mục Misinformation (LLM09).</p>
+<h3 id="prompt-injection">Prompt injection<a class="headerlink" href="#prompt-injection" title="Permanent link">¶</a></h3>
+<p>Prompt injection xảy ra khi văn bản đầu vào làm thay đổi hành vi của model theo hướng người xây dựng ứng dụng không mong muốn. Nguyên nhân gốc là chỉ thị và dữ liệu cùng nằm trong một chuỗi token, và model không có ranh giới cứng giữa hai loại này. OWASP phân biệt hai dạng:</p>
+<ul>
+<li><strong>Direct prompt injection:</strong> người dùng tự đưa chỉ thị vào prompt để vượt qua ràng buộc trong system prompt, ví dụ yêu cầu model bỏ qua các chỉ thị trước đó.</li>
+<li><strong>Indirect prompt injection:</strong> chỉ thị nằm trong dữ liệu bên ngoài mà model đọc, ví dụ trang web, email, file README, đoạn tài liệu trong RAG hoặc kết quả trả về từ một tool. Người tấn công không cần tương tác trực tiếp với ứng dụng.</li>
+</ul>
+<p>Greshake và cộng sự (2023) chỉ ra rằng ứng dụng tích hợp LLM làm mờ ranh giới giữa dữ liệu và chỉ thị, và minh họa indirect prompt injection trên các ứng dụng thực tế với hậu quả như đánh cắp dữ liệu. Rủi ro tăng theo quyền của hệ thống: với chatbot chỉ trả lời văn bản, hậu quả là câu trả lời sai; với agent có tool ghi file hoặc gửi request ra ngoài, chỉ thị chèn vào có thể dẫn tới hành động thật. OWASP gọi trường hợp hệ thống được cấp quá nhiều quyền, chức năng hoặc mức tự chủ là Excessive Agency (LLM06).</p>
+<p>OWASP nêu rằng chưa rõ có phương pháp nào ngăn chặn prompt injection một cách tuyệt đối, và đề xuất các biện pháp giảm thiểu: giới hạn hành vi của model trong system prompt, quy định và kiểm tra định dạng đầu ra, lọc đầu vào và đầu ra, cấp quyền tối thiểu cho tool, yêu cầu người dùng xác nhận các thao tác rủi ro cao, đánh dấu và tách riêng nội dung đến từ bên ngoài, và kiểm thử tấn công định kỳ. Trong các biện pháp này, quyền tối thiểu và xác nhận của người dùng không phụ thuộc vào việc model có bị lừa hay không, nên là lớp bảo vệ đáng tin cậy nhất.</p>
+<h3 id="lo-du-lieu">Lộ dữ liệu<a class="headerlink" href="#lo-du-lieu" title="Permanent link">¶</a></h3>
+<p>Mọi nội dung đưa vào context đều được gửi tới nơi chạy model. Với model chạy trên dịch vụ cloud, điều đó có nghĩa là mã nguồn, log, tài liệu nội bộ được dán vào prompt sẽ rời khỏi hạ tầng của tổ chức, và việc chúng được lưu trữ hay dùng để huấn luyện phụ thuộc vào điều khoản của nhà cung cấp. Các dạng lộ dữ liệu thường gặp:</p>
+<table>
+<thead>
+<tr>
+<th>Dạng</th>
+<th>Cơ chế</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gửi dữ liệu nhạy cảm cho dịch vụ bên ngoài</td>
+<td>Người dùng dán khóa bí mật, thông tin khách hàng hoặc mã nguồn nội bộ vào prompt</td>
+</tr>
+<tr>
+<td>Model tiết lộ dữ liệu trong context</td>
+<td>Dữ liệu của người dùng khác hoặc tài liệu mà người hỏi không có quyền xem lọt vào context qua RAG, rồi xuất hiện trong câu trả lời</td>
+</tr>
+<tr>
+<td>Lộ system prompt</td>
+<td>System prompt chứa thông tin không nên công khai (cấu hình, khóa API) và bị khai thác bằng prompt injection (OWASP LLM07)</td>
+</tr>
+<tr>
+<td>Rò rỉ qua tool</td>
+<td>Prompt injection khiến agent gửi dữ liệu trong context ra ngoài qua một tool có quyền truy cập mạng</td>
+</tr>
+</tbody>
+</table>
+<p>Các biện pháp tương ứng: không đặt khóa bí mật hay thông tin cấu hình nhạy cảm trong prompt; áp dụng phân quyền ở bước truy xuất của RAG để mỗi người dùng chỉ nhận được đoạn tài liệu mà họ có quyền đọc; giới hạn tool có khả năng gửi dữ liệu ra ngoài; và với dữ liệu không được phép rời hạ tầng, dùng model chạy cục bộ. OWASP xếp nhóm rủi ro này vào mục Sensitive Information Disclosure (LLM02).</p>
 <h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">¶</a></h2>
 <ul>
-<li><a href="../llm/">Large Language Model</a></li>
+<li><a href="../llm/">Large Language Model</a>: token, context window, quá trình huấn luyện và các giới hạn của LLM.</li>
+<li><a href="../glossary/">Thuật ngữ AI</a></li>
+<li><a href="../../math_physics/linear_algebra/">Linear Algebra</a>: vector, tích vô hướng, nền cho embedding và cosine similarity.</li>
+</ul>
+<h2 id="tai-lieu-tham-khao">Tài liệu tham khảo<a class="headerlink" href="#tai-lieu-tham-khao" title="Permanent link">¶</a></h2>
+<ul>
+<li>Brown, T. B. và cộng sự, <a href="https://arxiv.org/abs/2005.14165">Language Models are Few-Shot Learners</a>, arXiv:2005.14165, 2020</li>
+<li>Wei, J. và cộng sự, <a href="https://arxiv.org/abs/2201.11903">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a>, NeurIPS 2022</li>
+<li>Lewis, P. và cộng sự, <a href="https://arxiv.org/abs/2005.11401">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>, NeurIPS 2020</li>
+<li>Malkov, Yu. A., Yashunin, D. A., <a href="https://arxiv.org/abs/1603.09320">Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs</a>, arXiv:1603.09320</li>
+<li>Yao, S. và cộng sự, <a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a>, ICLR 2023</li>
+<li>Anthropic, <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>, 12/2024</li>
+<li>Anthropic, <a href="https://www.anthropic.com/news/model-context-protocol">Introducing the Model Context Protocol</a>, 25/11/2024</li>
+<li>Model Context Protocol, <a href="https://modelcontextprotocol.io/specification/2026-07-28/architecture">Specification 2026-07-28: Architecture</a></li>
+<li>Model Context Protocol, <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports.md">Specification 2026-07-28: Transports</a></li>
+<li>Model Context Protocol Blog, <a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/">MCP 2026-07-28</a>, 28/07/2026</li>
+<li>Zheng, L. và cộng sự, <a href="https://arxiv.org/abs/2306.05685">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a>, NeurIPS 2023 Datasets and Benchmarks Track</li>
+<li>Greshake, K. và cộng sự, <a href="https://arxiv.org/abs/2302.12173">Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection</a>, arXiv:2302.12173, 2023</li>
+<li>OWASP GenAI Security Project, <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">LLM01:2025 Prompt Injection</a>, OWASP Top 10 for LLM Applications 2025</li>
 </ul>
 
 
@@ -15706,7 +16491,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 21, 2026 09:05:29 UTC">December 21, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 22, 2026 01:43:04 UTC">December 22, 2026</span>
   </span>
 
     

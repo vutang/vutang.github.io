@@ -1,0 +1,46 @@
+<svg role="img" viewBox="0 0 760 402" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans, sans-serif">
+  <title>RAG pipeline: documents are chunked, embedded and stored in a vector database offline; at query time the question is embedded, the top-k chunks are retrieved and passed to the LLM together with the question.</title>
+  <rect x="0" y="0" width="760" height="380" rx="8" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2c3a42"/></marker></defs>
+
+  <text x="20" y="36" font-size="15" font-weight="700" fill="#1f2d3d">Indexing (offline)</text>
+  <rect x="20" y="55" width="150" height="56" rx="6" fill="#f3f5f7" stroke="#78909c"/>
+  <text x="95" y="88" font-size="13" text-anchor="middle" fill="#1f2d3d">Documents</text>
+  <rect x="210" y="55" width="150" height="56" rx="6" fill="#f3f5f7" stroke="#78909c"/>
+  <text x="285" y="80" font-size="13" text-anchor="middle" fill="#1f2d3d">Split into</text>
+  <text x="285" y="98" font-size="13" text-anchor="middle" fill="#1f2d3d">chunks</text>
+  <rect x="400" y="55" width="150" height="56" rx="6" fill="#e8eef8" stroke="#2f5d9e"/>
+  <text x="475" y="88" font-size="13" text-anchor="middle" fill="#1f2d3d">Embedding model</text>
+  <rect x="590" y="55" width="150" height="56" rx="6" fill="#eef6f0" stroke="#2e7d4f"/>
+  <text x="665" y="80" font-size="13" text-anchor="middle" fill="#1f2d3d">Vector database</text>
+  <text x="665" y="98" font-size="13" text-anchor="middle" fill="#2c3a42">(vector + text)</text>
+  <line x1="170" y1="83" x2="208" y2="83" stroke="#2c3a42" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="360" y1="83" x2="398" y2="83" stroke="#2c3a42" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="550" y1="83" x2="588" y2="83" stroke="#2c3a42" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <line x1="20" y1="150" x2="740" y2="150" stroke="#78909c" stroke-dasharray="5 4"/>
+
+  <text x="20" y="186" font-size="15" font-weight="700" fill="#1f2d3d">Query (online)</text>
+  <rect x="20" y="205" width="150" height="56" rx="6" fill="#f3f5f7" stroke="#78909c"/>
+  <text x="95" y="238" font-size="13" text-anchor="middle" fill="#1f2d3d">User question</text>
+  <rect x="210" y="205" width="150" height="56" rx="6" fill="#e8eef8" stroke="#2f5d9e"/>
+  <text x="285" y="238" font-size="13" text-anchor="middle" fill="#1f2d3d">Embedding model</text>
+  <rect x="400" y="205" width="150" height="56" rx="6" fill="#eef6f0" stroke="#2e7d4f"/>
+  <text x="475" y="230" font-size="13" text-anchor="middle" fill="#1f2d3d">Similarity search</text>
+  <text x="475" y="248" font-size="13" text-anchor="middle" fill="#2c3a42">(top-k chunks)</text>
+  <rect x="590" y="205" width="150" height="56" rx="6" fill="#fbf1e4" stroke="#b7791f"/>
+  <text x="665" y="238" font-size="13" font-weight="700" text-anchor="middle" fill="#1f2d3d">LLM</text>
+  <line x1="170" y1="233" x2="208" y2="233" stroke="#2c3a42" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="360" y1="233" x2="398" y2="233" stroke="#2c3a42" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="550" y1="233" x2="588" y2="233" stroke="#2c3a42" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="640" y1="111" x2="500" y2="203" stroke="#2e7d4f" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <text x="586" y="172" font-size="13" fill="#2e7d4f">lookup</text>
+
+  <path d="M95,261 L95,300 L665,300 L665,263" fill="none" stroke="#2c3a42" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="380" y="292" font-size="13" text-anchor="middle" fill="#2c3a42">prompt = instructions + retrieved chunks + question</text>
+
+  <rect x="590" y="318" width="150" height="46" rx="6" fill="#f3f5f7" stroke="#78909c"/>
+  <text x="665" y="346" font-size="13" text-anchor="middle" fill="#1f2d3d">Answer + sources</text>
+  <line x1="700" y1="261" x2="700" y2="316" stroke="#2c3a42" stroke-width="1.5" marker-end="url(#a)"/>
+<text id="wm" x="751.2" y="395.4" text-anchor="end" font-size="11" font-family="DejaVu Sans, sans-serif" style="fill:#888;fill-opacity:0.55">note.vutang.dev</text>
+</svg>
