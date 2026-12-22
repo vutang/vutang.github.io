@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 414" role="img" font-family="DejaVu Sans">
+  <rect x="0" y="0" width="760" height="392" rx="8" fill="#ffffff"/>
+  <title>ESP32 software stacks: frameworks built on ESP-IDF on the left, Zephyr and bare-metal Rust (esp-hal) that do not use ESP-IDF on the right.</title>
+
+  <!-- Group labels -->
+  <text x="252" y="30" font-size="15" font-weight="bold" fill="#1f2d3d" text-anchor="middle">Built on ESP-IDF</text>
+  <text x="628" y="30" font-size="15" font-weight="bold" fill="#1f2d3d" text-anchor="middle">Independent of ESP-IDF</text>
+
+  <!-- Application row -->
+  <rect x="20" y="46" width="464" height="50" rx="6" fill="#f4f6f8" stroke="#78909c"/>
+  <text x="252" y="76" font-size="14" fill="#2c3a42" text-anchor="middle">Application (C, C++, Arduino sketch, Python script, Rust)</text>
+  <rect x="504" y="46" width="236" height="50" rx="6" fill="#f4f6f8" stroke="#78909c"/>
+  <text x="622" y="76" font-size="14" fill="#2c3a42" text-anchor="middle">Application (C, Rust)</text>
+
+  <!-- Framework row (left) -->
+  <rect x="20" y="110" width="106" height="78" rx="6" fill="#fdf3e1" stroke="#b7791f"/>
+  <text x="73" y="144" font-size="14" fill="#6e4508" text-anchor="middle">Arduino</text>
+  <text x="73" y="164" font-size="14" fill="#6e4508" text-anchor="middle">core</text>
+  <rect x="136" y="110" width="106" height="78" rx="6" fill="#fdf3e1" stroke="#b7791f"/>
+  <text x="189" y="154" font-size="14" fill="#6e4508" text-anchor="middle">MicroPython</text>
+  <rect x="252" y="110" width="106" height="78" rx="6" fill="#fdf3e1" stroke="#b7791f"/>
+  <text x="305" y="144" font-size="14" fill="#6e4508" text-anchor="middle">Rust std</text>
+  <text x="305" y="164" font-size="13" fill="#6e4508" text-anchor="middle">esp-idf-svc</text>
+  <rect x="368" y="110" width="116" height="78" rx="6" fill="#fdf3e1" stroke="#b7791f"/>
+  <text x="426" y="134" font-size="13" fill="#6e4508" text-anchor="middle">ESP-ADF</text>
+  <text x="426" y="154" font-size="13" fill="#6e4508" text-anchor="middle">ESP-DL</text>
+  <text x="426" y="174" font-size="13" fill="#6e4508" text-anchor="middle">esp-matter</text>
+
+  <!-- ESP-IDF block -->
+  <rect x="20" y="202" width="464" height="118" rx="6" fill="#e8eef8" stroke="#2f5d9e"/>
+  <text x="252" y="228" font-size="16" font-weight="bold" fill="#2f5d9e" text-anchor="middle">ESP-IDF</text>
+  <rect x="34" y="242" width="140" height="62" rx="4" fill="#ffffff" stroke="#2f5d9e"/>
+  <text x="104" y="270" font-size="13" fill="#1f2d3d" text-anchor="middle">FreeRTOS</text>
+  <text x="104" y="289" font-size="13" fill="#1f2d3d" text-anchor="middle">kernel</text>
+  <rect x="182" y="242" width="140" height="62" rx="4" fill="#ffffff" stroke="#2f5d9e"/>
+  <text x="252" y="270" font-size="13" fill="#1f2d3d" text-anchor="middle">Drivers, HAL,</text>
+  <text x="252" y="289" font-size="13" fill="#1f2d3d" text-anchor="middle">bootloader, OTA</text>
+  <rect x="330" y="242" width="140" height="62" rx="4" fill="#ffffff" stroke="#2f5d9e"/>
+  <text x="400" y="270" font-size="13" fill="#1f2d3d" text-anchor="middle">Wi-Fi, Bluetooth,</text>
+  <text x="400" y="289" font-size="13" fill="#1f2d3d" text-anchor="middle">802.15.4 stacks</text>
+
+  <!-- Right column -->
+  <rect x="504" y="110" width="114" height="210" rx="6" fill="#eaf5ee" stroke="#2e7d4f"/>
+  <text x="561" y="196" font-size="15" font-weight="bold" fill="#2e7d4f" text-anchor="middle">Zephyr</text>
+  <text x="561" y="218" font-size="13" fill="#2e7d4f" text-anchor="middle">RTOS</text>
+  <text x="561" y="238" font-size="13" fill="#2e7d4f" text-anchor="middle">(C)</text>
+  <rect x="626" y="110" width="114" height="210" rx="6" fill="#f6e9f0" stroke="#a23b72"/>
+  <text x="683" y="186" font-size="15" font-weight="bold" fill="#a23b72" text-anchor="middle">esp-hal</text>
+  <text x="683" y="208" font-size="13" fill="#a23b72" text-anchor="middle">no_std Rust</text>
+  <text x="683" y="228" font-size="13" fill="#a23b72" text-anchor="middle">Embassy,</text>
+  <text x="683" y="248" font-size="13" fill="#a23b72" text-anchor="middle">esp-radio</text>
+
+  <!-- Hardware row -->
+  <rect x="20" y="334" width="720" height="40" rx="6" fill="#2c3a42"/>
+  <text x="380" y="359" font-size="14" fill="#ffffff" text-anchor="middle">ESP32 series SoC (Xtensa or RISC-V cores, radio, peripherals)</text>
+<text id="wm" x="751.2" y="407.4" text-anchor="end" font-size="11" font-family="DejaVu Sans, sans-serif" style="fill:#888;fill-opacity:0.55">note.vutang.dev</text>
+</svg>
