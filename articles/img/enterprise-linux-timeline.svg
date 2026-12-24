@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 402" role="img" font-family="DejaVu Sans, sans-serif" font-size="13">
+<title>Timeline of the main Enterprise Linux events from 2014 to 2026</title>
+<rect x="0" y="0" width="760" height="380" rx="8" fill="#ffffff"/>
+<line x1="140" y1="34" x2="140" y2="340" stroke="#78909c" stroke-width="2"/>
+<circle cx="140" cy="34" r="6" fill="#2f5d9e"/><text x="118" y="39" text-anchor="end" font-size="14" font-weight="700" fill="#2f5d9e">Jan 2014</text><text x="162" y="39" font-size="14" fill="#1f2d3d">Red Hat and the CentOS Project join forces</text>
+<circle cx="140" cy="68" r="6" fill="#c0392b"/><text x="118" y="73" text-anchor="end" font-size="14" font-weight="700" fill="#c0392b">Dec 2020</text><text x="162" y="73" font-size="14" fill="#1f2d3d">CentOS shifts focus to CentOS Stream; Rocky Linux is announced</text>
+<circle cx="140" cy="102" r="6" fill="#2e7d4f"/><text x="118" y="107" text-anchor="end" font-size="14" font-weight="700" fill="#2e7d4f">Mar 2021</text><text x="162" y="107" font-size="14" fill="#1f2d3d">First stable AlmaLinux release</text>
+<circle cx="140" cy="136" r="6" fill="#c0392b"/><text x="118" y="141" text-anchor="end" font-size="14" font-weight="700" fill="#c0392b">Dec 2021</text><text x="162" y="141" font-size="14" fill="#1f2d3d">CentOS Linux 8 ends</text>
+<circle cx="140" cy="170" r="6" fill="#c0392b"/><text x="118" y="175" text-anchor="end" font-size="14" font-weight="700" fill="#c0392b">Jun 2023</text><text x="162" y="175" font-size="14" fill="#1f2d3d">CentOS Stream becomes the only public RHEL-related source</text>
+<circle cx="140" cy="204" r="6" fill="#2e7d4f"/><text x="118" y="209" text-anchor="end" font-size="14" font-weight="700" fill="#2e7d4f">Jul 2023</text><text x="162" y="209" font-size="14" fill="#1f2d3d">AlmaLinux moves from 1:1 to ABI compatibility</text>
+<circle cx="140" cy="238" r="6" fill="#2e7d4f"/><text x="118" y="243" text-anchor="end" font-size="14" font-weight="700" fill="#2e7d4f">Aug 2023</text><text x="162" y="243" font-size="14" fill="#1f2d3d">CIQ, Oracle and SUSE announce OpenELA</text>
+<circle cx="140" cy="272" r="6" fill="#c0392b"/><text x="118" y="277" text-anchor="end" font-size="14" font-weight="700" fill="#c0392b">Jun 2024</text><text x="162" y="277" font-size="14" fill="#1f2d3d">CentOS Linux 7 reaches end of life</text>
+<circle cx="140" cy="306" r="6" fill="#2f5d9e"/><text x="118" y="311" text-anchor="end" font-size="14" font-weight="700" fill="#2f5d9e">May 2025</text><text x="162" y="311" font-size="14" fill="#1f2d3d">RHEL 10 and AlmaLinux 10; Rocky Linux 10 follows in June</text>
+<circle cx="140" cy="340" r="6" fill="#2f5d9e"/><text x="118" y="345" text-anchor="end" font-size="14" font-weight="700" fill="#2f5d9e">Apr 2026</text><text x="162" y="345" font-size="14" fill="#1f2d3d">Red Hat announces Extended Life Cycle Premium</text>
+<text id="wm" x="751.2" y="395.4" text-anchor="end" font-size="11" font-family="DejaVu Sans, sans-serif" style="fill:#888;fill-opacity:0.55">note.vutang.dev</text>
+</svg>
