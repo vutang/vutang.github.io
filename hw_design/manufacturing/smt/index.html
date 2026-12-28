@@ -26,7 +26,7 @@
     
     
       
-        <title>SMT (WIP) - Vu Tang's Docs</title>
+        <title>SMT - Vu Tang's Docs</title>
       
     
     
@@ -72,7 +72,7 @@
     
   
 <meta property="og:type" content="website">
-<meta property="og:title" content="SMT (WIP) - Vu Tang's Docs">
+<meta property="og:title" content="SMT - Vu Tang's Docs">
 <meta property="og:description" content="Technical notes on embedded Linux, kernel drivers, FPGA and programming.">
 <meta property="og:image" content="https://note.vutang.dev/assets/images/social/hw_design/manufacturing/smt.png">
 <meta property="og:image:type" content="image/png">
@@ -80,7 +80,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://note.vutang.dev/hw_design/manufacturing/smt/">
 <meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:title" content="SMT (WIP) - Vu Tang's Docs">
+<meta property="twitter:title" content="SMT - Vu Tang's Docs">
 <meta property="twitter:description" content="Technical notes on embedded Linux, kernel drivers, FPGA and programming.">
 <meta property="twitter:image" content="https://note.vutang.dev/assets/images/social/hw_design/manufacturing/smt.png">
 <link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
@@ -145,7 +145,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              SMT (WIP)
+              SMT
             
           </span>
         </div>
@@ -14789,7 +14789,7 @@
   <span class="md-ellipsis">
     
   
-    SMT (WIP)
+    SMT
   
 
     
@@ -14807,7 +14807,7 @@
   <span class="md-ellipsis">
     
   
-    SMT (WIP)
+    SMT
   
 
     
@@ -14833,10 +14833,232 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Package
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Package">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chip-passive-0402-va-0603" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chip passive 0402 và 0603
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#qfn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        QFN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bga" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BGA
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quy-trinh-smt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quy trình SMT
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quy trình SMT">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#in-solder-paste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In solder paste
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pick-and-place" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pick and place
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dfm-va-dfa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DFM và DFA
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DFM và DFA">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stencil" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stencil
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#panelization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Panelization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#loi-han-thuong-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lỗi hàn thường gặp
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lỗi hàn thường gặp">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tombstoning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tombstoning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bridging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bridging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bga-void" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BGA void
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
         Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tài liệu tham khảo
       
     </span>
   </a>
@@ -15689,10 +15911,232 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Package
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Package">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chip-passive-0402-va-0603" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chip passive 0402 và 0603
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#qfn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        QFN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bga" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BGA
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quy-trinh-smt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quy trình SMT
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quy trình SMT">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#in-solder-paste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In solder paste
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pick-and-place" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pick and place
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dfm-va-dfa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DFM và DFA
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DFM và DFA">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stencil" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stencil
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#panelization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Panelization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#loi-han-thuong-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lỗi hàn thường gặp
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lỗi hàn thường gặp">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tombstoning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tombstoning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bridging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bridging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bga-void" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BGA void
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
         Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tài liệu tham khảo
       
     </span>
   </a>
@@ -15720,23 +16164,163 @@
 
 
 <h1 id="manufacturing-smt">Manufacturing &amp; SMT<a class="headerlink" href="#manufacturing-smt" title="Permanent link">¶</a></h1>
-<p>Từ file thiết kế đến board hoàn chỉnh: chế tạo PCB và lắp ráp linh kiện SMT.</p>
-<div class="admonition todo">
-<p class="admonition-title">Trang chưa hoàn thành</p>
-<p>Các phần còn thiếu:</p>
+<p>Trang này trình bày công nghệ gắn linh kiện lên bề mặt board (Surface Mount Technology, SMT). Nội dung đi từ các loại package thường gặp, quy trình lắp ráp gồm in solder paste, pick and place và reflow, các điểm cần lưu ý khi thiết kế để board lắp ráp được (DFM và DFA), các lỗi hàn thường gặp, và cuối cùng là các phương pháp kiểm tra sau reflow.</p>
+<p>Hình dưới minh họa thứ tự các công đoạn trên dây chuyền SMT.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/smt-process-flow.svg" data-desc-position="bottom"><img alt="SMT assembly line from solder paste printing to reflow and inspection" src="../img/smt-process-flow.svg"></a></p>
+<h2 id="package">Package<a class="headerlink" href="#package" title="Permanent link">¶</a></h2>
+<p>Linh kiện SMT khác nhau ở cách kết nối với board. Chip passive hai đầu (điện trở, tụ điện) có điện cực ở hai đầu thân. QFN có terminal ở mép dưới package. BGA có mảng bi hàn nằm hoàn toàn dưới package. Cách kết nối quyết định cách thiết kế stencil và cách kiểm tra mối hàn.</p>
+<h3 id="chip-passive-0402-va-0603">Chip passive 0402 và 0603<a class="headerlink" href="#chip-passive-0402-va-0603" title="Permanent link">¶</a></h3>
+<p>Mã kích thước của chip passive tồn tại ở hai hệ: imperial (đơn vị 0,01 inch) và metric (đơn vị 0,1 mm). Hai hệ dùng cùng chữ số nhưng chỉ các kích thước khác nhau, nên dễ nhầm khi tạo footprint và đặt mua linh kiện.</p>
+<table>
+<thead>
+<tr>
+<th>Mã imperial</th>
+<th>Mã metric</th>
+<th>Chiều dài × rộng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01005</td>
+<td>0402</td>
+<td>0,4 mm × 0,2 mm</td>
+</tr>
+<tr>
+<td>0201</td>
+<td>0603</td>
+<td>0,6 mm × 0,3 mm</td>
+</tr>
+<tr>
+<td>0402</td>
+<td>1005</td>
+<td>1,0 mm × 0,5 mm</td>
+</tr>
+<tr>
+<td>0603</td>
+<td>1608</td>
+<td>1,6 mm × 0,8 mm</td>
+</tr>
+</tbody>
+</table>
+<p>Theo bảng trên, linh kiện "0402" theo hệ imperial (1,0 mm × 0,5 mm) lớn hơn "0402" theo hệ metric (0,4 mm × 0,2 mm). Datasheet và BOM cần ghi rõ hệ mã đang dùng. Các kích thước này do JEDEC duy trì [1].</p>
+<h3 id="qfn">QFN<a class="headerlink" href="#qfn" title="Permanent link">¶</a></h3>
+<p>Quad Flat No-leads (QFN) là package không có chân thò ra ngoài. Kết nối nằm ở các terminal ở mặt dưới, kèm một exposed pad ở giữa. Exposed pad được hàn xuống thermal pad trên board, thường kèm thermal via, để dẫn nhiệt [2].</p>
+<p>QFN tiêu chuẩn không có phần mối hàn nào nhìn thấy được từ bên ngoài, nên kiểm tra sau reflow thường dùng X-ray. Một số biến thể có terminal cho phép thấm hàn ở cạnh (side-wettable) để kiểm tra fillet bằng quang học [2].</p>
+<h3 id="bga">BGA<a class="headerlink" href="#bga" title="Permanent link">¶</a></h3>
+<p>Ball Grid Array (BGA) có mảng bi hàn ở mặt dưới. Substrate trong package dẫn tín hiệu từ die ra các bi, và các bi được reflow lên pad của board [3]. Toàn bộ mối hàn nằm dưới package nên không kiểm tra được bằng mắt hoặc AOI thông thường, cần X-ray [3][4].</p>
+<h2 id="quy-trinh-smt">Quy trình SMT<a class="headerlink" href="#quy-trinh-smt" title="Permanent link">¶</a></h2>
+<p>Dây chuyền SMT gồm ba công đoạn chính theo thứ tự: in solder paste lên pad, đặt linh kiện, rồi đưa board qua lò reflow. Kiểm tra (AOI, X-ray) đặt sau reflow, và có thể đặt thêm sau công đoạn in và đặt linh kiện.</p>
+<h3 id="in-solder-paste">In solder paste<a class="headerlink" href="#in-solder-paste" title="Permanent link">¶</a></h3>
+<p>Solder paste là hỗn hợp bột hợp kim hàn và flux. Paste được in lên pad qua stencil, là tấm kim loại mỏng có lỗ (aperture) đúng vị trí các pad. Lượng paste lắng xuống pad được quyết định bởi diện tích aperture và độ dày stencil.</p>
+<h3 id="pick-and-place">Pick and place<a class="headerlink" href="#pick-and-place" title="Permanent link">¶</a></h3>
+<p>Máy pick and place hút linh kiện từ feeder (cuộn tape, tray) rồi đặt lên các deposit paste theo chương trình. Máy căn chỉnh vị trí dựa trên fiducial trên board. Paste còn dính giữ linh kiện tại chỗ cho tới khi hàn xong.</p>
+<h3 id="reflow">Reflow<a class="headerlink" href="#reflow" title="Permanent link">¶</a></h3>
+<p>Board đi qua lò reflow theo một profile nhiệt độ theo thời gian. Indium Corporation chia profile thành bốn giai đoạn [5]:</p>
+<table>
+<thead>
+<tr>
+<th>Giai đoạn</th>
+<th>Mục đích</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preheat</td>
+<td>Chuẩn bị nhiệt cho board, đuổi chất bay hơi của flux và giảm sốc nhiệt. Tốc độ tăng nhiệt (ramp rate) thường được xác lập ở giai đoạn này</td>
+</tr>
+<tr>
+<td>Pre-reflow (soak)</td>
+<td>Kích hoạt flux để loại oxide. Có thể dùng làm đoạn soak của profile</td>
+</tr>
+<tr>
+<td>Reflow</td>
+<td>Hợp kim nóng chảy và tạo liên kết kim loại (intermetallic) giữa chân linh kiện và pad</td>
+</tr>
+<tr>
+<td>Cooling</td>
+<td>Quyết định cấu trúc hạt của mối hàn. Làm nguội nhanh là mong muốn nhưng bị giới hạn bởi chênh lệch hệ số giãn nở nhiệt (CTE) giữa các vật liệu</td>
+</tr>
+</tbody>
+</table>
+<p>Cùng nguồn đó nêu giá trị thường dùng: nhiệt độ đỉnh cao hơn nhiệt độ liquidus (nhiệt độ hợp kim nóng chảy hoàn toàn) từ 20 đến 40 °C, thời gian trên liquidus (Time Above Liquidus, TAL) từ 30 đến 90 giây, và tốc độ làm nguội khoảng 4 °C/s [5]. Profile cụ thể phụ thuộc vào paste, kích thước board và linh kiện nặng nhất, nên lấy từ datasheet của paste và của linh kiện.</p>
+<h2 id="dfm-va-dfa">DFM và DFA<a class="headerlink" href="#dfm-va-dfa" title="Permanent link">¶</a></h2>
+<p>Design for Manufacturing (DFM) và Design for Assembly (DFA) là các quy tắc thiết kế để board chế tạo và lắp ráp được với yield cao. Quy tắc tổng quát (độ rộng đường mạch tối thiểu, khoảng cách tới mép board, fiducial) nằm ở trang <a href="../../product_dev/product-dev/">Quy trình phát triển sản phẩm phần cứng</a>. Phần này chỉ nêu các điểm liên quan trực tiếp tới SMT.</p>
+<h3 id="pad">Pad<a class="headerlink" href="#pad" title="Permanent link">¶</a></h3>
+<p>Kích thước pad theo khuyến nghị của nhà sản xuất package và quy trình của nhà máy. Loại pad NSMD và SMD được mô tả ở trang <a href="../../pcb/pcb/">PCB Design</a>. Với QFN, pad trên board gồm các pad terminal và một thermal pad ở giữa khớp với exposed pad của package [2].</p>
+<h3 id="stencil">Stencil<a class="headerlink" href="#stencil" title="Permanent link">¶</a></h3>
+<p>Khả năng nhả paste khỏi aperture được đánh giá bằng hai tỷ số [6]:</p>
 <ul>
-<li>Package: 0402/0603, QFN, BGA</li>
-<li>Quy trình SMT: in solder paste, pick and place, reflow</li>
-<li>DFM và DFA: pad, stencil, panelization</li>
-<li>Lỗi hàn thường gặp: tombstoning, bridging, BGA void</li>
-<li>Kiểm tra: AOI, X-ray, ICT</li>
+<li>Area ratio: diện tích lỗ mở chia cho diện tích thành trong của lỗ. Với lỗ chữ nhật L × W và stencil dày T, area ratio bằng L·W / [2·(L + W)·T].</li>
+<li>Aspect ratio (chỉ cho lỗ chữ nhật): cạnh ngắn của lỗ chia cho độ dày stencil.</li>
+</ul>
+<p>Giá trị khởi đầu thường dùng là area ratio khoảng 0,66 trở lên và aspect ratio trên 1,5 [6]. Tài liệu ứng dụng QFN của Analog Devices cũng yêu cầu area ratio lớn hơn 0,66 [2]. Ví dụ theo [6]: lỗ 0,25 mm × 0,60 mm trên stencil dày 0,12 mm có area ratio 0,735, còn trên stencil dày 0,15 mm là 0,588, tức không đạt ngưỡng. Khi package có pitch nhỏ, lỗ nhỏ buộc phải dùng stencil mỏng hơn.</p>
+<p>Với exposed pad của QFN, tài liệu [2] khuyến nghị dùng nhiều lỗ nhỏ thay cho một lỗ lớn để giảm void, với độ phủ paste từ 50% đến 80%.</p>
+<h3 id="panelization">Panelization<a class="headerlink" href="#panelization" title="Permanent link">¶</a></h3>
+<p>Panelization là ghép nhiều board trên một tấm để đi qua dây chuyền cùng lúc.</p>
+<h2 id="loi-han-thuong-gap">Lỗi hàn thường gặp<a class="headerlink" href="#loi-han-thuong-gap" title="Permanent link">¶</a></h2>
+<h3 id="tombstoning">Tombstoning<a class="headerlink" href="#tombstoning" title="Permanent link">¶</a></h3>
+<p>Tombstoning là hiện tượng một đầu của chip passive nhổ lên khỏi pad, chỉ còn một đầu dính. Nguyên nhân chính là lực thấm ướt (wetting) không đều giữa hai điện cực, thường do gia nhiệt không đều [7].</p>
+<p>Theo [7], các yếu tố góp phần gồm hợp kim eutectic nóng chảy nhanh, flux thấm ướt mạnh, pad có diện tích lớn vượt quá vùng điện cực, lượng solder nhiều, linh kiện đặt lệch và linh kiện nhỏ (0201, 01005). Biện pháp được nêu: giảm ramp rate để board nóng đều hơn, thêm đoạn soak ngay dưới nhiệt độ nóng chảy (ví dụ 205 đến 210 °C trong 30 đến 120 giây với SAC305), dùng hợp kim không eutectic, giảm lượng solder và đặt paste, linh kiện đúng tâm pad.</p>
+<h3 id="bridging">Bridging<a class="headerlink" href="#bridging" title="Permanent link">¶</a></h3>
+<p>Bridging là solder nối hai pad hoặc hai chân liền kề, gây ngắn mạch. Với BGA, bridging giữa các bi là lỗi thường được X-ray phát hiện nhất, và X-ray cũng phát hiện được bridging ở QFN [2][4].</p>
+<h3 id="bga-void">BGA void<a class="headerlink" href="#bga-void" title="Permanent link">¶</a></h3>
+<p>Void là bọt khí bị giữ trong mối hàn. Theo [8], nguyên nhân gồm chất bay hơi của flux chưa thoát hết ở giai đoạn soak, thời gian soak hoặc TAL ngắn, via hở trên pad (via-in-pad), paste quá nhiều làm tăng lượng flux, độ ẩm trong package hoặc board. Void được phát hiện bằng X-ray, hiện ra là vùng sáng hơn trong bi hàn [8].</p>
+<p>Ngưỡng void phụ thuộc vào tiêu chuẩn và yêu cầu của sản phẩm. Một nguồn nêu giới hạn 30% hoặc thấp hơn trên mỗi bi trong ảnh X-ray, và có thể thấp tới 10% với ứng dụng quan trọng [4]. Nguồn khác nêu mức dưới 25% diện tích mối hàn [8]. Hai nguồn không thống nhất, nên ngưỡng áp dụng cần lấy từ tiêu chuẩn và yêu cầu khách hàng.</p>
+<h2 id="kiem-tra">Kiểm tra<a class="headerlink" href="#kiem-tra" title="Permanent link">¶</a></h2>
+<p>Kiểm tra sau SMT chia theo loại mối hàn cần xem. Bảng dưới tóm tắt ba phương pháp. Vị trí của các trạm này trong luồng NPI và FPY được mô tả ở trang <a href="../../product_dev/product-dev/">Quy trình phát triển sản phẩm phần cứng</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Phương pháp</th>
+<th>Kiểm tra gì</th>
+<th>Hạn chế</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AOI (Automated Optical Inspection)</td>
+<td>Vị trí, hướng linh kiện và hình dạng mối hàn nhìn thấy được</td>
+<td>Không thấy mối hàn dưới BGA và QFN [3][4]</td>
+</tr>
+<tr>
+<td>X-ray</td>
+<td>Mối hàn bị che khuất: bridging, hở mạch, void trong bi hàn và pad dưới QFN [2][4]</td>
+<td>Hở mạch và void đôi khi khó phân biệt trên ảnh 2D [4]</td>
+</tr>
+<tr>
+<td>ICT (In-Circuit Test)</td>
+<td>Đo điện từng net qua test point: ngắn mạch, hở mạch, giá trị linh kiện</td>
+<td>Cần test point; fixture riêng với ICT kim</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition todo">
+<p class="admonition-title">Chưa kiểm chứng</p>
+<ul>
+<li>Mô tả ICT dựa trên trang product-dev của site này, chưa đối chiếu với nguồn ngoài.</li>
+<li>Giá trị ngưỡng void của IPC-7095 và IPC-A-610 chưa đọc trực tiếp từ tiêu chuẩn; hai nguồn thứ cấp nêu số khác nhau.</li>
+<li>Nguyên nhân bridging và quy tắc panelization (rãnh V-cut, tab-route, fiducial trên panel) chưa có nguồn.</li>
+<li>Profile reflow cụ thể (ramp rate, nhiệt độ soak) chưa đối chiếu với datasheet paste.</li>
 </ul>
 </div>
 <h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">¶</a></h2>
 <ul>
 <li>Tổng quan: <a href="../../">Hardware Design</a>.</li>
 <li><a href="../quality-control/">Kiểm soát chất lượng trong sản xuất</a>: IQC, IPQC, FQC, OQC.</li>
+<li><a href="../../product_dev/product-dev/">Quy trình phát triển sản phẩm phần cứng</a>: NPI, DFM, các trạm test trên dây chuyền.</li>
+<li><a href="../../pcb/pcb/">PCB Design</a>: loại pad NSMD và SMD.</li>
 </ul>
+<h2 id="tai-lieu-tham-khao">Tài liệu tham khảo<a class="headerlink" href="#tai-lieu-tham-khao" title="Permanent link">¶</a></h2>
+<ol>
+<li>DigiKey TechForum, <a href="https://forum.digikey.com/t/standard-package-sizing-for-two-terminal-smds/5104">Standard Package Sizing for Two-Terminal SMDs</a>.</li>
+<li>Analog Devices, <a href="https://www.analog.com/en/resources/app-notes/smt-assembly-and-pcb-design-guidelines-for-maxims-standard-wirebonded-quad-flatpack.html">SMT Assembly and PCB Design Guidelines for Maxim's Standard Wire-Bonded QFN Packages</a>.</li>
+<li>JLCPCB, <a href="https://jlcpcb.com/blog/bga-technology-pcb-assembly">Ball Grid Array (BGA) in PCB Assembly</a>.</li>
+<li>I-Connect007, <a href="https://iconnect007.com/article/151020/knocking-down-the-bone-pile-xray-inspection-of-ball-grid-array-solder-joints/151017/pcb">Knocking Down the Bone Pile: X-ray Inspection of Ball Grid Array Solder Joints</a>.</li>
+<li>Indium Corporation, <a href="https://www.indium.com/blog/profiling-basics-reflow-phases/">Profiling Basics: Reflow Phases</a>.</li>
+<li>JLCPCB, <a href="https://jlcpcb.com/blog/stencil-aperture-design-geometry-area-ratio-tips">Stencil Aperture Design: Geometry, Area Ratio and Tips</a>.</li>
+<li>Indium Corporation, <a href="https://www.indium.com/blog/tombstoning-the-death-of-a-pcba/">Tombstoning: The Death of a PCBA</a>.</li>
+<li>JLCPCB, <a href="https://jlcpcb.com/blog/bga-void-ultimate-guide">What Is BGA Void? Causes, IPC Limits, and Solutions</a>.</li>
+</ol>
 
 
 
@@ -15759,7 +16343,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 17, 2026 07:01:44 UTC">November 17, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 00:44:01 UTC">December 28, 2026</span>
   </span>
 
     

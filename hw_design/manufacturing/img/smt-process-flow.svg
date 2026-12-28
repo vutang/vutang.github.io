@@ -1,0 +1,26 @@
+<svg role="img" viewBox="0 0 760 212" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans, sans-serif">
+  <title>SMT assembly line: solder paste printing, pick and place, reflow, then AOI, with X-ray for hidden joints</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+  <rect x="0" y="0" width="760" height="190" rx="8" fill="#ffffff"/>
+  <rect x="16" y="50" width="130" height="70" rx="6" fill="#eaf1fb" stroke="#2f5d9e" stroke-width="1.5"/>
+  <text x="81" y="80" font-size="13" text-anchor="middle" fill="#1f2d3d" font-weight="700">Solder paste</text>
+  <text x="81" y="99" font-size="13" text-anchor="middle" fill="#2c3a42">printing</text>
+  <line x1="146" y1="85" x2="171" y2="85" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="172" y="50" width="130" height="70" rx="6" fill="#eaf1fb" stroke="#2f5d9e" stroke-width="1.5"/>
+  <text x="237" y="80" font-size="13" text-anchor="middle" fill="#1f2d3d" font-weight="700">Pick and</text>
+  <text x="237" y="99" font-size="13" text-anchor="middle" fill="#1f2d3d" font-weight="700">place</text>
+  <line x1="302" y1="85" x2="327" y2="85" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="328" y="50" width="130" height="70" rx="6" fill="#eaf1fb" stroke="#2f5d9e" stroke-width="1.5"/>
+  <text x="393" y="80" font-size="13" text-anchor="middle" fill="#1f2d3d" font-weight="700">Reflow</text>
+  <text x="393" y="99" font-size="13" text-anchor="middle" fill="#2c3a42">oven</text>
+  <line x1="458" y1="85" x2="483" y2="85" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="484" y="50" width="130" height="70" rx="6" fill="#f3f3f3" stroke="#7a7a7a" stroke-width="1.5"/>
+  <text x="549" y="80" font-size="13" text-anchor="middle" fill="#1f2d3d" font-weight="700">AOI</text>
+  <text x="549" y="99" font-size="13" text-anchor="middle" fill="#2c3a42">visible joints</text>
+  <line x1="614" y1="85" x2="639" y2="85" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="640" y="50" width="104" height="70" rx="6" fill="#f3f3f3" stroke="#7a7a7a" stroke-width="1.5"/>
+  <text x="692" y="80" font-size="13" text-anchor="middle" fill="#1f2d3d" font-weight="700">X-ray</text>
+  <text x="692" y="99" font-size="13" text-anchor="middle" fill="#2c3a42">hidden joints</text>
+  <text x="380" y="160" font-size="13" text-anchor="middle" fill="#2c3a42">Board flows left to right; inspection follows reflow</text>
+<text id="wm" x="751.2" y="205.4" text-anchor="end" font-size="11" font-family="DejaVu Sans, sans-serif" style="fill:#888;fill-opacity:0.55">note.vutang.dev</text>
+</svg>
