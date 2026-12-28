@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Technical notes on embedded Linux, kernel drivers, FPGA and programming.">
+        <meta name="description" content="Mạng neuron nhân tạo: neuron, activation function, multilayer perceptron, forward pass, backpropagation và chain rule, khởi tạo trọng số và vanishing gradient, các optimizer SGD, momentum, Adam, cùng dropout và batch normalization, kèm ví dụ tính tay và ví dụ học hàm XOR.">
       
       
         <meta name="author" content="Vu Tang">
@@ -26,7 +26,7 @@
     
     
       
-        <title>Neural Network (WIP) - Vu Tang's Docs</title>
+        <title>Neural Network - Vu Tang's Docs</title>
       
     
     
@@ -72,16 +72,16 @@
     
   
 <meta property="og:type" content="website">
-<meta property="og:title" content="Neural Network (WIP) - Vu Tang's Docs">
-<meta property="og:description" content="Technical notes on embedded Linux, kernel drivers, FPGA and programming.">
+<meta property="og:title" content="Neural Network - Vu Tang's Docs">
+<meta property="og:description" content="Mạng neuron nhân tạo: neuron, activation function, multilayer perceptron, forward pass, backpropagation và chain rule, khởi tạo trọng số và vanishing gradient, các optimizer SGD, momentum, Adam, cùng dropout và batch normalization, kèm ví dụ tính tay và ví dụ học hàm XOR.">
 <meta property="og:image" content="https://note.vutang.dev/assets/images/social/ai/neural-network.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://note.vutang.dev/ai/neural-network/">
 <meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:title" content="Neural Network (WIP) - Vu Tang's Docs">
-<meta property="twitter:description" content="Technical notes on embedded Linux, kernel drivers, FPGA and programming.">
+<meta property="twitter:title" content="Neural Network - Vu Tang's Docs">
+<meta property="twitter:description" content="Mạng neuron nhân tạo: neuron, activation function, multilayer perceptron, forward pass, backpropagation và chain rule, khởi tạo trọng số và vanishing gradient, các optimizer SGD, momentum, Adam, cùng dropout và batch normalization, kèm ví dụ tính tay và ví dụ học hàm XOR.">
 <meta property="twitter:image" content="https://note.vutang.dev/assets/images/social/ai/neural-network.png">
 <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
@@ -145,7 +145,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Neural Network (WIP)
+              Neural Network
             
           </span>
         </div>
@@ -12796,7 +12796,7 @@
   <span class="md-ellipsis">
     
   
-    Neural Network (WIP)
+    Neural Network
   
 
     
@@ -12814,7 +12814,7 @@
   <span class="md-ellipsis">
     
   
-    Neural Network (WIP)
+    Neural Network
   
 
     
@@ -12840,10 +12840,371 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#neuron-nhan-tao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neuron nhân tạo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Neuron nhân tạo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cau-tao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cấu tạo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vi-du-mot-neuron" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ một neuron
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#activation-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Activation function
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Activation function">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ly-do-can-ham-phi-tuyen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lý do cần hàm phi tuyến
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cac-ham-thong-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Các hàm thông dụng
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multilayer-perceptron" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multilayer perceptron
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Multilayer perceptron">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cac-lop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Các lớp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ky-hieu-va-so-tham-so" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ký hiệu và số tham số
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kha-nang-bieu-dien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khả năng biểu diễn
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#forward-pass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forward pass
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#backpropagation-va-chain-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backpropagation và chain rule
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Backpropagation và chain rule">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#y-tuong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ý tưởng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cac-quy-tac-cuc-bo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Các quy tắc cục bộ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vi-du-tinh-tay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ tính tay
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-hoc-ham-xor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ: học hàm XOR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#khoi-tao-trong-so-vanishing-gradient-va-exploding-gradient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khởi tạo trọng số, vanishing gradient và exploding gradient
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Khởi tạo trọng số, vanishing gradient và exploding gradient">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pha-vo-oi-xung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phá vỡ đối xứng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vanishing-gradient-va-exploding-gradient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vanishing gradient và exploding gradient
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xavier-initialization-va-he-initialization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xavier initialization và He initialization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optimizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optimizer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Optimizer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sgd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SGD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#momentum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Momentum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adam
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#so-sanh-tren-mot-ham-loss-on-gian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So sánh trên một hàm loss đơn giản
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dropout-va-batch-normalization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dropout và batch normalization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dropout và batch normalization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dropout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dropout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#batch-normalization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batch normalization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
         Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tài liệu tham khảo
       
     </span>
   </a>
@@ -15678,10 +16039,371 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#neuron-nhan-tao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neuron nhân tạo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Neuron nhân tạo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cau-tao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cấu tạo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vi-du-mot-neuron" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ một neuron
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#activation-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Activation function
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Activation function">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ly-do-can-ham-phi-tuyen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lý do cần hàm phi tuyến
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cac-ham-thong-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Các hàm thông dụng
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multilayer-perceptron" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multilayer perceptron
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Multilayer perceptron">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cac-lop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Các lớp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ky-hieu-va-so-tham-so" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ký hiệu và số tham số
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kha-nang-bieu-dien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khả năng biểu diễn
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#forward-pass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forward pass
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#backpropagation-va-chain-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backpropagation và chain rule
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Backpropagation và chain rule">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#y-tuong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ý tưởng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cac-quy-tac-cuc-bo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Các quy tắc cục bộ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vi-du-tinh-tay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ tính tay
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-hoc-ham-xor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ: học hàm XOR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#khoi-tao-trong-so-vanishing-gradient-va-exploding-gradient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khởi tạo trọng số, vanishing gradient và exploding gradient
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Khởi tạo trọng số, vanishing gradient và exploding gradient">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pha-vo-oi-xung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phá vỡ đối xứng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vanishing-gradient-va-exploding-gradient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vanishing gradient và exploding gradient
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xavier-initialization-va-he-initialization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xavier initialization và He initialization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optimizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optimizer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Optimizer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sgd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SGD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#momentum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Momentum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adam
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#so-sanh-tren-mot-ham-loss-on-gian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So sánh trên một hàm loss đơn giản
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dropout-va-batch-normalization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dropout và batch normalization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dropout và batch normalization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dropout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dropout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#batch-normalization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batch normalization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
         Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tài liệu tham khảo
       
     </span>
   </a>
@@ -15720,25 +16442,562 @@
 
 
 <h1 id="neural-network">Neural Network<a class="headerlink" href="#neural-network" title="Permanent link">¶</a></h1>
-<p>Trang này trình bày mạng neuron nhân tạo (neural network): cấu tạo một neuron, cách ghép neuron thành các layer, vai trò của activation function, và cách mạng được huấn luyện bằng backpropagation.</p>
-<div class="admonition todo">
-<p class="admonition-title">Trang chưa hoàn thành</p>
-<p>Dàn ý dự kiến:</p>
+<p>Trang này trình bày mạng neuron nhân tạo (neural network): cấu tạo một neuron, vai trò của activation function, cách ghép neuron thành mạng nhiều lớp, và cách mạng được huấn luyện bằng backpropagation. Thứ tự trình bày đi từ một neuron, qua activation function và multilayer perceptron, tới forward pass và backpropagation, kèm một ví dụ tính tay và ví dụ học hàm XOR. Phần sau của trang trình bày các vấn đề khi huấn luyện mạng sâu và cách xử lý: khởi tạo trọng số, vanishing gradient và exploding gradient, các optimizer (SGD, momentum, Adam), dropout và batch normalization. Trang dựa trên các khái niệm ở trang <a href="../ml-basics/">Machine Learning cơ bản</a>: model và tham số, hàm loss, gradient descent, batch và overfitting. Kiến thức toán cần dùng (ma trận, đạo hàm) nằm ở các trang <a href="../../math_physics/linear_algebra/">Linear Algebra</a> và <a href="../../math_physics/calculus_fourier/">Calculus &amp; Fourier</a>.</p>
+<h2 id="neuron-nhan-tao">Neuron nhân tạo<a class="headerlink" href="#neuron-nhan-tao" title="Permanent link">¶</a></h2>
+<h3 id="cau-tao">Cấu tạo<a class="headerlink" href="#cau-tao" title="Permanent link">¶</a></h3>
+<p>Một neuron nhân tạo nhận nhiều giá trị đầu vào, nhân mỗi giá trị với một weight, cộng tất cả với một bias, rồi đưa tổng đó qua một hàm phi tuyến gọi là activation function (hàm kích hoạt). Kết quả là một số duy nhất, gọi là activation (giá trị kích hoạt) của neuron.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/nn-artificial-neuron.svg" data-desc-position="bottom"><img alt="An artificial neuron: inputs x1 to x3 are multiplied by weights w1 to w3, summed with a bias b into z, and passed through an activation function phi to produce the output a" src="../img/nn-artificial-neuron.svg"></a></p>
+<p>Viết dưới dạng công thức, với <span class="arithmatex">\(\mathbf{x} = (x_1, \ldots, x_n)\)</span> là vector đầu vào và <span class="arithmatex">\(\varphi\)</span> là activation function:</p>
+<div class="arithmatex">\[
+z = \sum_{i=1}^{n} w_i x_i + b = \mathbf{w}^\top \mathbf{x} + b
+\qquad
+a = \varphi(z)
+\]</div>
+<p>Phần <span class="arithmatex">\(z\)</span> chính là model tuyến tính ở trang <a href="../ml-basics/#model-va-tham-so">Machine Learning cơ bản</a>. Khi <span class="arithmatex">\(\varphi\)</span> là hàm sigmoid, một neuron có cấu tạo giống hệt logistic regression. Điểm khác biệt của neural network không nằm ở từng neuron, mà ở việc ghép nhiều neuron thành nhiều lớp, trong đó đầu ra của lớp trước là đầu vào của lớp sau.</p>
+<h3 id="vi-du-mot-neuron">Ví dụ một neuron<a class="headerlink" href="#vi-du-mot-neuron" title="Permanent link">¶</a></h3>
+<p>Xét một neuron có hai đầu vào, <span class="arithmatex">\(\mathbf{w} = (0{,}25;\ 0{,}5)\)</span>, <span class="arithmatex">\(b = 0\)</span> và activation là ReLU, <span class="arithmatex">\(\varphi(z) = \max(0, z)\)</span>. Với đầu vào <span class="arithmatex">\(\mathbf{x} = (1;\ 2)\)</span>:</p>
+<div class="arithmatex">\[
+z = 0{,}25 \times 1 + 0{,}5 \times 2 + 0 = 1{,}25
+\qquad
+a = \max(0;\ 1{,}25) = 1{,}25
+\]</div>
+<p>Nếu đổi weight thành <span class="arithmatex">\(\mathbf{w} = (0{,}5;\ -0{,}5)\)</span> thì <span class="arithmatex">\(z = -0{,}5\)</span> và <span class="arithmatex">\(a = 0\)</span>: neuron "tắt" với đầu vào này. Neuron này xuất hiện lại trong <a href="#vi-du-tinh-tay">ví dụ tính tay</a> ở cuối mục backpropagation.</p>
+<h2 id="activation-function">Activation function<a class="headerlink" href="#activation-function" title="Permanent link">¶</a></h2>
+<h3 id="ly-do-can-ham-phi-tuyen">Lý do cần hàm phi tuyến<a class="headerlink" href="#ly-do-can-ham-phi-tuyen" title="Permanent link">¶</a></h3>
+<p>Nếu bỏ activation function, mỗi lớp chỉ là một phép biến đổi tuyến tính (nhân ma trận cộng vector). Ghép hai lớp tuyến tính <span class="arithmatex">\(\mathbf{h} = \mathbf{W}_1\mathbf{x} + \mathbf{b}_1\)</span> và <span class="arithmatex">\(\mathbf{o} = \mathbf{W}_2\mathbf{h} + \mathbf{b}_2\)</span> cho:</p>
+<div class="arithmatex">\[
+\mathbf{o} = \mathbf{W}_2\mathbf{W}_1\mathbf{x} + (\mathbf{W}_2\mathbf{b}_1 + \mathbf{b}_2) = \mathbf{W}\mathbf{x} + \mathbf{b}
+\]</div>
+<p>Kết quả vẫn là một model tuyến tính, dù ghép bao nhiêu lớp. Một model tuyến tính chỉ vẽ được ranh giới phân lớp là đường thẳng (hoặc mặt phẳng), nên không giải được các bài toán có ranh giới cong. Ví dụ đơn giản nhất là hàm XOR: bốn điểm <span class="arithmatex">\((0,0)\)</span> và <span class="arithmatex">\((1,1)\)</span> thuộc lớp 0, <span class="arithmatex">\((0,1)\)</span> và <span class="arithmatex">\((1,0)\)</span> thuộc lớp 1, và không có đường thẳng nào tách được hai lớp. Đặt một hàm phi tuyến sau mỗi lớp ẩn làm cho phép ghép không còn rút gọn được về một ma trận, và mạng có thể biểu diễn ranh giới cong. Mục <a href="#vi-du-hoc-ham-xor">Ví dụ: học hàm XOR</a> minh họa điều này bằng số liệu.</p>
+<h3 id="cac-ham-thong-dung">Các hàm thông dụng<a class="headerlink" href="#cac-ham-thong-dung" title="Permanent link">¶</a></h3>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/nn-activation-functions.svg" data-desc-position="bottom"><img alt="Sigmoid, tanh and ReLU activation functions drawn as solid lines with their derivatives as dashed lines, for inputs from -4 to 4" src="../img/nn-activation-functions.svg"></a></p>
+<table>
+<thead>
+<tr>
+<th>Hàm</th>
+<th>Công thức</th>
+<th>Khoảng giá trị</th>
+<th>Đạo hàm</th>
+<th>Dùng ở đâu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sigmoid</td>
+<td><span class="arithmatex">\(\sigma(z) = \dfrac{1}{1 + e^{-z}}\)</span></td>
+<td><span class="arithmatex">\((0, 1)\)</span></td>
+<td><span class="arithmatex">\(\sigma(z)\,(1 - \sigma(z))\)</span>, lớn nhất 0,25 tại <span class="arithmatex">\(z = 0\)</span></td>
+<td>Lớp output của binary classification</td>
+</tr>
+<tr>
+<td>Tanh</td>
+<td><span class="arithmatex">\(\tanh(z) = \dfrac{e^{z} - e^{-z}}{e^{z} + e^{-z}}\)</span></td>
+<td><span class="arithmatex">\((-1, 1)\)</span></td>
+<td><span class="arithmatex">\(1 - \tanh^2(z)\)</span>, lớn nhất 1 tại <span class="arithmatex">\(z = 0\)</span></td>
+<td>Lớp ẩn của các mạng cũ, bên trong RNN</td>
+</tr>
+<tr>
+<td>ReLU</td>
+<td><span class="arithmatex">\(\max(0, z)\)</span></td>
+<td><span class="arithmatex">\([0, +\infty)\)</span></td>
+<td>0 khi <span class="arithmatex">\(z &lt; 0\)</span>, 1 khi <span class="arithmatex">\(z &gt; 0\)</span></td>
+<td>Lớp ẩn, lựa chọn mặc định</td>
+</tr>
+<tr>
+<td>Softmax</td>
+<td><span class="arithmatex">\(\text{softmax}(\mathbf{z})_k = \dfrac{e^{z_k}}{\sum_j e^{z_j}}\)</span></td>
+<td>Mỗi phần tử trong <span class="arithmatex">\((0, 1)\)</span>, tổng bằng 1</td>
+<td>Phụ thuộc mọi phần tử của <span class="arithmatex">\(\mathbf{z}\)</span></td>
+<td>Lớp output của classification nhiều lớp</td>
+</tr>
+</tbody>
+</table>
+<p>Sigmoid và tanh là hai hàm trơn, có dạng chữ S. Cả hai bị bão hòa (saturate) khi <span class="arithmatex">\(|z|\)</span> lớn: đồ thị gần như nằm ngang, nên đạo hàm gần bằng 0. Đạo hàm nhỏ làm gradient truyền ngược qua neuron bị thu nhỏ, đây là nguồn gốc của vanishing gradient ở mục <a href="#vanishing-gradient-va-exploding-gradient">Vanishing gradient và exploding gradient</a>. Tanh có đầu ra đối xứng quanh 0 và đạo hàm lớn nhất bằng 1, gấp bốn lần sigmoid.</p>
+<p>ReLU (rectified linear unit) giữ nguyên giá trị dương và đưa giá trị âm về 0. Khóa học Machine Learning Crash Course của Google khuyến nghị bắt đầu với ReLU, vì ReLU ít bị vanishing gradient hơn sigmoid và tanh, và tính toán đơn giản hơn nhiều. Tại <span class="arithmatex">\(z = 0\)</span>, ReLU không có đạo hàm; các thư viện quy ước đạo hàm tại điểm này bằng 0. Nhược điểm của ReLU là một neuron có <span class="arithmatex">\(z &lt; 0\)</span> với mọi mẫu dữ liệu sẽ có gradient bằng 0 và không còn được cập nhật, hiện tượng này thường được gọi là dead ReLU.</p>
+<p>Softmax áp dụng cho cả một vector thay vì từng phần tử, biến vector điểm số (logit) thành phân bố xác suất trên các lớp. Ví dụ với <span class="arithmatex">\(\mathbf{z} = (2;\ 1;\ 0)\)</span>, softmax cho <span class="arithmatex">\((0{,}665;\ 0{,}245;\ 0{,}090)\)</span>: lớp có điểm cao nhất nhận xác suất lớn nhất, và tổng ba xác suất bằng 1. Softmax đi kèm hàm loss cross-entropy nhiều lớp ở trang <a href="../ml-basics/#loss-cho-classification">Machine Learning cơ bản</a>.</p>
+<h2 id="multilayer-perceptron">Multilayer perceptron<a class="headerlink" href="#multilayer-perceptron" title="Permanent link">¶</a></h2>
+<h3 id="cac-lop">Các lớp<a class="headerlink" href="#cac-lop" title="Permanent link">¶</a></h3>
+<p>Multilayer perceptron (MLP) là dạng neural network cơ bản nhất: các neuron được xếp thành các lớp (layer), mỗi neuron của một lớp nối với mọi neuron của lớp kế tiếp. Lớp kiểu này gọi là fully connected layer hoặc dense layer. Một MLP gồm ba loại lớp:</p>
 <ul>
-<li>Neuron nhân tạo: tổng có trọng số, bias, activation</li>
-<li>Activation function: sigmoid, tanh, ReLU, softmax</li>
-<li>Mạng nhiều lớp (multilayer perceptron): input layer, hidden layer, output layer</li>
-<li>Forward pass</li>
-<li>Backpropagation và chain rule</li>
-<li>Khởi tạo trọng số, vanishing gradient và exploding gradient</li>
-<li>Optimizer: SGD, momentum, Adam</li>
-<li>Dropout và batch normalization</li>
-<li>Tài liệu tham khảo</li>
+<li><strong>Input layer:</strong> không tính toán, chỉ chứa các feature đầu vào.</li>
+<li><strong>Hidden layer (lớp ẩn):</strong> các lớp nằm giữa input và output, mỗi neuron tính tổng có trọng số rồi qua activation function. Gọi là "ẩn" vì giá trị của chúng không có trong dữ liệu, mạng tự học cách tính chúng.</li>
+<li><strong>Output layer:</strong> cho ra dự đoán <span class="arithmatex">\(\hat{y}\)</span>. Activation của lớp này chọn theo bài toán: không dùng activation (hàm đồng nhất) cho regression, sigmoid cho binary classification, softmax cho classification nhiều lớp.</li>
 </ul>
-</div>
+<p>Số lớp ẩn gọi là độ sâu (depth), số neuron trong một lớp gọi là độ rộng (width). Deep learning là tên gọi chung cho các mạng có nhiều lớp ẩn.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/nn-mlp-forward-backward.svg" data-desc-position="bottom"><img alt="A multilayer perceptron with two inputs, a hidden layer of three neurons and one output: the forward pass goes from left to right up to the loss, the backward pass carries gradients from the loss back to every weight" src="../img/nn-mlp-forward-backward.svg"></a></p>
+<h3 id="ky-hieu-va-so-tham-so">Ký hiệu và số tham số<a class="headerlink" href="#ky-hieu-va-so-tham-so" title="Permanent link">¶</a></h3>
+<p>Mỗi lớp <span class="arithmatex">\(l\)</span> có một ma trận weight <span class="arithmatex">\(\mathbf{W}^{(l)}\)</span> và một vector bias <span class="arithmatex">\(\mathbf{b}^{(l)}\)</span>. Lớp có <span class="arithmatex">\(n_{\text{in}}\)</span> đầu vào và <span class="arithmatex">\(n_{\text{out}}\)</span> neuron thì <span class="arithmatex">\(\mathbf{W}^{(l)}\)</span> có kích thước <span class="arithmatex">\(n_{\text{out}} \times n_{\text{in}}\)</span> và <span class="arithmatex">\(\mathbf{b}^{(l)}\)</span> có <span class="arithmatex">\(n_{\text{out}}\)</span> phần tử, tổng cộng <span class="arithmatex">\(n_{\text{out}}(n_{\text{in}} + 1)\)</span> tham số.</p>
+<p>Ví dụ trong Machine Learning Crash Course: mạng có 3 input, một lớp ẩn 4 neuron và 1 output. Mỗi neuron ẩn có 3 weight và 1 bias, nên lớp ẩn có 16 tham số; neuron output có 4 weight và 1 bias, tức 5 tham số; tổng cộng 21 tham số. Với một MLP phân loại ảnh chữ số <span class="arithmatex">\(28 \times 28\)</span> điểm ảnh (784 input), một lớp ẩn 256 neuron và 10 output, số tham số là <span class="arithmatex">\(256 \times 785 + 10 \times 257 = 203\,530\)</span>.</p>
+<h3 id="kha-nang-bieu-dien">Khả năng biểu diễn<a class="headerlink" href="#kha-nang-bieu-dien" title="Permanent link">¶</a></h3>
+<p>Định lý xấp xỉ phổ quát (universal approximation theorem) cho biết một MLP chỉ với một lớp ẩn, đủ rộng và có activation phi tuyến phù hợp, có thể xấp xỉ bất kỳ hàm liên tục nào trên một miền giới hạn với độ chính xác tùy ý. Định lý này chỉ khẳng định model như vậy tồn tại. Nó không cho biết cần bao nhiêu neuron, và không đảm bảo gradient descent tìm được bộ tham số đó. Trong thực tế, mạng sâu với nhiều lớp vừa phải thường dễ huấn luyện và cần ít tham số hơn mạng nông nhưng rất rộng.</p>
+<h2 id="forward-pass">Forward pass<a class="headerlink" href="#forward-pass" title="Permanent link">¶</a></h2>
+<p>Forward pass (lan truyền xuôi) là quá trình tính đầu ra từ đầu vào, lần lượt qua từng lớp. Với MLP một lớp ẩn ở hình trên, activation <span class="arithmatex">\(\varphi\)</span> ở lớp ẩn và sigmoid ở lớp output:</p>
+<div class="arithmatex">\[
+\mathbf{z}^{(1)} = \mathbf{W}^{(1)}\mathbf{x} + \mathbf{b}^{(1)}
+\qquad
+\mathbf{h} = \varphi\big(\mathbf{z}^{(1)}\big)
+\qquad
+z^{(2)} = \mathbf{w}^{(2)\top}\mathbf{h} + b^{(2)}
+\qquad
+\hat{y} = \sigma\big(z^{(2)}\big)
+\]</div>
+<p>Sau đó hàm loss <span class="arithmatex">\(L(\hat{y}, y)\)</span> so dự đoán với nhãn. Khi xử lý một batch <span class="arithmatex">\(N\)</span> mẫu, các vector đầu vào được xếp thành ma trận và mỗi lớp trở thành một phép nhân ma trận lớn. Đây là lý do neural network chạy hiệu quả trên GPU và các bộ tăng tốc chuyên cho phép nhân ma trận.</p>
+<p>Ở giai đoạn inference, forward pass là toàn bộ công việc. Ở giai đoạn training, forward pass còn phải lưu lại các giá trị trung gian (<span class="arithmatex">\(\mathbf{z}^{(1)}\)</span>, <span class="arithmatex">\(\mathbf{h}\)</span>, <span class="arithmatex">\(z^{(2)}\)</span>) để backpropagation dùng tới. Vì vậy training cần nhiều bộ nhớ hơn inference đáng kể: inference có thể bỏ activation của một lớp ngay khi lớp sau đã dùng xong, còn training phải giữ activation của mọi lớp cho tới khi tính xong gradient.</p>
+<h2 id="backpropagation-va-chain-rule">Backpropagation và chain rule<a class="headerlink" href="#backpropagation-va-chain-rule" title="Permanent link">¶</a></h2>
+<h3 id="y-tuong">Ý tưởng<a class="headerlink" href="#y-tuong" title="Permanent link">¶</a></h3>
+<p>Để huấn luyện bằng gradient descent, cần đạo hàm riêng của loss theo <strong>mọi</strong> tham số trong mạng. Với model tuyến tính ở trang <a href="../ml-basics/#gradient-descent">Machine Learning cơ bản</a>, đạo hàm được viết trực tiếp. Với mạng nhiều lớp, mỗi weight ảnh hưởng tới loss gián tiếp qua các lớp phía sau, nên đạo hàm được tính bằng quy tắc dây chuyền (chain rule). Nếu <span class="arithmatex">\(L\)</span> phụ thuộc vào <span class="arithmatex">\(u\)</span>, và <span class="arithmatex">\(u\)</span> phụ thuộc vào <span class="arithmatex">\(w\)</span>, thì:</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial w} = \frac{\partial L}{\partial u} \cdot \frac{\partial u}{\partial w}
+\]</div>
+<p>Backpropagation (lan truyền ngược) là cách áp dụng chain rule có hệ thống cho cả mạng: bắt đầu từ loss, đi ngược từng lớp về phía input. Tại mỗi lớp, gradient của loss theo đầu ra của lớp đó (đã tính ở bước trước) được nhân với đạo hàm cục bộ của lớp, cho ra gradient theo tham số của lớp và gradient theo đầu vào của lớp. Gradient theo đầu vào lại là gradient theo đầu ra của lớp phía trước, và quá trình lặp lại. Nhờ dùng lại kết quả trung gian, chi phí tính toàn bộ gradient chỉ cùng bậc với chi phí của forward pass, thay vì phải tính riêng cho từng tham số. Bài báo của Rumelhart, Hinton và Williams trên tạp chí Nature năm 1986 đã phổ biến phương pháp này cho việc huấn luyện mạng nhiều lớp.</p>
+<h3 id="cac-quy-tac-cuc-bo">Các quy tắc cục bộ<a class="headerlink" href="#cac-quy-tac-cuc-bo" title="Permanent link">¶</a></h3>
+<p>Ký hiệu <span class="arithmatex">\(\delta\)</span> là gradient của loss theo một đại lượng. Với một lớp <span class="arithmatex">\(\mathbf{z} = \mathbf{W}\mathbf{x} + \mathbf{b}\)</span> và <span class="arithmatex">\(\mathbf{h} = \varphi(\mathbf{z})\)</span>, khi đã biết <span class="arithmatex">\(\partial L / \partial \mathbf{h}\)</span>:</p>
+<table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Công thức</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qua activation</td>
+<td><span class="arithmatex">\(\dfrac{\partial L}{\partial \mathbf{z}} = \dfrac{\partial L}{\partial \mathbf{h}} \odot \varphi'(\mathbf{z})\)</span></td>
+<td>Nhân từng phần tử với đạo hàm của activation</td>
+</tr>
+<tr>
+<td>Theo weight</td>
+<td><span class="arithmatex">\(\dfrac{\partial L}{\partial \mathbf{W}} = \dfrac{\partial L}{\partial \mathbf{z}}\,\mathbf{x}^\top\)</span></td>
+<td>Gradient đầu ra nhân với đầu vào của lớp (đã lưu ở forward pass)</td>
+</tr>
+<tr>
+<td>Theo bias</td>
+<td><span class="arithmatex">\(\dfrac{\partial L}{\partial \mathbf{b}} = \dfrac{\partial L}{\partial \mathbf{z}}\)</span></td>
+<td>Với batch thì cộng theo các mẫu</td>
+</tr>
+<tr>
+<td>Về lớp trước</td>
+<td><span class="arithmatex">\(\dfrac{\partial L}{\partial \mathbf{x}} = \mathbf{W}^\top \dfrac{\partial L}{\partial \mathbf{z}}\)</span></td>
+<td>Truyền gradient ngược qua ma trận weight</td>
+</tr>
+</tbody>
+</table>
+<p>Ký hiệu <span class="arithmatex">\(\odot\)</span> là phép nhân từng phần tử. Công thức theo weight cho thấy lý do phải lưu đầu vào <span class="arithmatex">\(\mathbf{x}\)</span> của mỗi lớp từ forward pass. Ở lớp output, tổ hợp sigmoid với cross-entropy (hoặc softmax với cross-entropy nhiều lớp) cho gradient có dạng rất gọn: <span class="arithmatex">\(\partial L / \partial z^{(2)} = \hat{y} - y\)</span>, tức là sai số giữa dự đoán và nhãn.</p>
+<p>Các framework như PyTorch và TensorFlow ghi lại đồ thị tính toán (computational graph) trong forward pass và tự động áp dụng các quy tắc trên khi gọi lệnh tính gradient. Cơ chế này gọi là automatic differentiation, nên người dùng chỉ cần định nghĩa forward pass.</p>
+<h3 id="vi-du-tinh-tay">Ví dụ tính tay<a class="headerlink" href="#vi-du-tinh-tay" title="Permanent link">¶</a></h3>
+<p>Xét mạng 2-2-1: 2 input, 2 neuron ẩn dùng ReLU, 1 neuron output dùng sigmoid, loss là cross-entropy. Tham số khởi tạo và mẫu dữ liệu (số liệu chọn để minh họa):</p>
+<div class="arithmatex">\[
+\mathbf{W}^{(1)} = \begin{pmatrix} 0{,}5 &amp; -0{,}5 \\ 0{,}25 &amp; 0{,}5 \end{pmatrix}
+\quad
+\mathbf{b}^{(1)} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+\quad
+\mathbf{w}^{(2)} = \begin{pmatrix} 1 \\ -1 \end{pmatrix}
+\quad
+b^{(2)} = 0
+\quad
+\mathbf{x} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}
+\quad
+y = 1
+\]</div>
+<p><strong>Forward pass:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Đại lượng</th>
+<th>Tính</th>
+<th>Giá trị</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\mathbf{z}^{(1)}\)</span></td>
+<td><span class="arithmatex">\(\mathbf{W}^{(1)}\mathbf{x} + \mathbf{b}^{(1)}\)</span></td>
+<td><span class="arithmatex">\((-0{,}5;\ 1{,}25)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\mathbf{h}\)</span></td>
+<td><span class="arithmatex">\(\text{ReLU}(\mathbf{z}^{(1)})\)</span></td>
+<td><span class="arithmatex">\((0;\ 1{,}25)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(z^{(2)}\)</span></td>
+<td><span class="arithmatex">\(1 \times 0 + (-1) \times 1{,}25 + 0\)</span></td>
+<td><span class="arithmatex">\(-1{,}25\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\hat{y}\)</span></td>
+<td><span class="arithmatex">\(\sigma(-1{,}25)\)</span></td>
+<td><span class="arithmatex">\(0{,}223\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(L\)</span></td>
+<td><span class="arithmatex">\(-\log 0{,}223\)</span></td>
+<td><span class="arithmatex">\(1{,}502\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Nhãn là 1 nhưng mạng dự đoán xác suất 0,223, nên loss lớn.</p>
+<p><strong>Backward pass</strong>, đi ngược từ loss:</p>
+<table>
+<thead>
+<tr>
+<th>Đại lượng</th>
+<th>Tính</th>
+<th>Giá trị</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\partial L / \partial z^{(2)}\)</span></td>
+<td><span class="arithmatex">\(\hat{y} - y\)</span></td>
+<td><span class="arithmatex">\(-0{,}777\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\partial L / \partial \mathbf{w}^{(2)}\)</span></td>
+<td><span class="arithmatex">\((\hat{y} - y)\,\mathbf{h}\)</span></td>
+<td><span class="arithmatex">\((0;\ -0{,}972)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\partial L / \partial b^{(2)}\)</span></td>
+<td><span class="arithmatex">\(\hat{y} - y\)</span></td>
+<td><span class="arithmatex">\(-0{,}777\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\partial L / \partial \mathbf{h}\)</span></td>
+<td><span class="arithmatex">\((\hat{y} - y)\,\mathbf{w}^{(2)}\)</span></td>
+<td><span class="arithmatex">\((-0{,}777;\ 0{,}777)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\partial L / \partial \mathbf{z}^{(1)}\)</span></td>
+<td><span class="arithmatex">\(\partial L / \partial \mathbf{h} \odot \text{ReLU}'(\mathbf{z}^{(1)})\)</span>, với <span class="arithmatex">\(\text{ReLU}'(\mathbf{z}^{(1)}) = (0;\ 1)\)</span></td>
+<td><span class="arithmatex">\((0;\ 0{,}777)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\partial L / \partial \mathbf{W}^{(1)}\)</span></td>
+<td><span class="arithmatex">\(\partial L / \partial \mathbf{z}^{(1)}\ \mathbf{x}^\top\)</span></td>
+<td><span class="arithmatex">\(\begin{pmatrix} 0 &amp; 0 \\ 0{,}777 &amp; 1{,}555 \end{pmatrix}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Neuron ẩn thứ nhất có <span class="arithmatex">\(z_1^{(1)} = -0{,}5 &lt; 0\)</span>, nên đạo hàm ReLU tại đó bằng 0 và mọi gradient đi qua nó bằng 0: với mẫu này, weight của neuron đó không được cập nhật. Đây là cơ chế của dead ReLU ở mục <a href="#cac-ham-thong-dung">Activation function</a> khi xảy ra với mọi mẫu.</p>
+<p>Sau một bước gradient descent với learning rate <span class="arithmatex">\(\eta = 0{,}5\)</span>, chạy lại forward pass cho <span class="arithmatex">\(\hat{y} = 0{,}596\)</span> và loss giảm từ 1,502 xuống 0,518. Có thể kiểm tra gradient bằng sai phân hữu hạn (finite difference): tăng <span class="arithmatex">\(W^{(1)}_{21}\)</span> thêm <span class="arithmatex">\(10^{-6}\)</span> rồi chia độ thay đổi của loss cho <span class="arithmatex">\(10^{-6}\)</span>, kết quả là 0,7773, trùng với giá trị backpropagation cho. Cách kiểm tra này (gradient checking) thường dùng khi tự viết code backpropagation.</p>
+<h2 id="vi-du-hoc-ham-xor">Ví dụ: học hàm XOR<a class="headerlink" href="#vi-du-hoc-ham-xor" title="Permanent link">¶</a></h2>
+<p>Ví dụ này so sánh logistic regression (một neuron) với MLP 2-4-1 (4 neuron ẩn dùng ReLU, output sigmoid) trên bốn mẫu của hàm XOR, cùng loss cross-entropy và gradient descent full-batch với <span class="arithmatex">\(\eta = 0{,}5\)</span>.</p>
+<p>Logistic regression khởi tạo từ 0 cho ra xác suất 0,5 cho cả bốn mẫu ngay từ đầu, và giữ nguyên như vậy sau 5000 vòng lặp, với loss bằng <span class="arithmatex">\(\ln 2 \approx 0{,}693\)</span>. Do tính đối xứng của dữ liệu XOR, gradient theo weight và bias đều bằng 0 tại điểm này, và không có đường thẳng nào cho kết quả tốt hơn. MLP khởi tạo ngẫu nhiên học được hàm XOR:</p>
+<table>
+<thead>
+<tr>
+<th>Epoch</th>
+<th>Loss</th>
+<th><span class="arithmatex">\(\hat{y}\)</span> tại <span class="arithmatex">\((0,0)\)</span></th>
+<th><span class="arithmatex">\(\hat{y}\)</span> tại <span class="arithmatex">\((0,1)\)</span></th>
+<th><span class="arithmatex">\(\hat{y}\)</span> tại <span class="arithmatex">\((1,0)\)</span></th>
+<th><span class="arithmatex">\(\hat{y}\)</span> tại <span class="arithmatex">\((1,1)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0,774</td>
+<td>0,500</td>
+<td>0,295</td>
+<td>0,415</td>
+<td>0,263</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0,668</td>
+<td>0,536</td>
+<td>0,519</td>
+<td>0,517</td>
+<td>0,444</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0,210</td>
+<td>0,365</td>
+<td>0,877</td>
+<td>0,845</td>
+<td>0,084</td>
+</tr>
+<tr>
+<td>500</td>
+<td>0,012</td>
+<td>0,030</td>
+<td>0,994</td>
+<td>0,994</td>
+<td>0,004</td>
+</tr>
+<tr>
+<td>2000</td>
+<td>0,002</td>
+<td>0,006</td>
+<td>0,999</td>
+<td>0,999</td>
+<td>0,001</td>
+</tr>
+</tbody>
+</table>
+<p>Nhãn đúng là 0, 1, 1, 0. Sau 500 epoch, mạng dự đoán đúng cả bốn mẫu với độ tự tin cao. Đoạn code Python dưới đây (dùng NumPy) cho ra các số trong bảng, với phần backward viết tay theo các quy tắc ở mục trước:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">sigmoid</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">z</span><span class="p">:</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">z</span><span class="p">))</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">W1</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">));</span> <span class="n">b1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>   <span class="c1"># He init</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">W2</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">4</span><span class="p">),</span> <span class="mi">4</span><span class="p">);</span>      <span class="n">b2</span> <span class="o">=</span> <span class="mf">0.0</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">lr</span> <span class="o">=</span> <span class="mf">0.5</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2001</span><span class="p">):</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="c1"># forward pass</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">Z</span> <span class="o">=</span> <span class="n">X</span> <span class="o">@</span> <span class="n">W1</span> <span class="o">+</span> <span class="n">b1</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">H</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>                      <span class="c1"># ReLU</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="n">p</span> <span class="o">=</span> <span class="n">sigmoid</span><span class="p">(</span><span class="n">H</span> <span class="o">@</span> <span class="n">W2</span> <span class="o">+</span> <span class="n">b2</span><span class="p">)</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="n">loss</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">y</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">))</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="c1"># backward pass</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="n">g</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>                      <span class="c1"># dL/dz2 for sigmoid + cross-entropy</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="n">dW2</span><span class="p">,</span> <span class="n">db2</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">g</span><span class="p">,</span> <span class="n">g</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    <span class="n">dZ</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">W2</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">Z</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>            <span class="c1"># through ReLU</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="n">dW1</span><span class="p">,</span> <span class="n">db1</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">dZ</span><span class="p">,</span> <span class="n">dZ</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="c1"># gradient descent update</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>    <span class="n">W1</span> <span class="o">-=</span> <span class="n">lr</span> <span class="o">*</span> <span class="n">dW1</span><span class="p">;</span> <span class="n">b1</span> <span class="o">-=</span> <span class="n">lr</span> <span class="o">*</span> <span class="n">db1</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>    <span class="n">W2</span> <span class="o">-=</span> <span class="n">lr</span> <span class="o">*</span> <span class="n">dW2</span><span class="p">;</span> <span class="n">b2</span> <span class="o">-=</span> <span class="n">lr</span> <span class="o">*</span> <span class="n">db2</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">loss</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>   <span class="c1"># 0.002 [0.006 0.999 0.999 0.001]</span>
+</code></pre></div>
+<p>Kết quả phụ thuộc vào giá trị khởi tạo ngẫu nhiên. Chạy cùng đoạn code với 20 giá trị seed từ 0 tới 19, có 15 lần loss xuống dưới 0,05 sau 2000 epoch; các lần còn lại dừng ở cực tiểu cục bộ, thường do một số neuron ReLU bị tắt với mọi mẫu. Mặt loss của neural network không lồi, nên khác với model tuyến tính, gradient descent không đảm bảo tìm được cực tiểu toàn cục. Mạng rộng hơn hoặc nhiều dữ liệu hơn thường giảm khả năng này.</p>
+<h2 id="khoi-tao-trong-so-vanishing-gradient-va-exploding-gradient">Khởi tạo trọng số, vanishing gradient và exploding gradient<a class="headerlink" href="#khoi-tao-trong-so-vanishing-gradient-va-exploding-gradient" title="Permanent link">¶</a></h2>
+<h3 id="pha-vo-oi-xung">Phá vỡ đối xứng<a class="headerlink" href="#pha-vo-oi-xung" title="Permanent link">¶</a></h3>
+<p>Model tuyến tính có thể khởi tạo mọi tham số bằng 0, nhưng neural network thì không. Nếu mọi neuron trong một lớp ẩn có cùng weight ban đầu, chúng tính ra cùng một giá trị, nhận cùng một gradient, và được cập nhật giống nhau ở mọi bước. Các neuron đó mãi mãi giống hệt nhau, và cả lớp chỉ hoạt động như một neuron. Vì vậy weight phải được khởi tạo ngẫu nhiên để phá vỡ đối xứng (symmetry breaking). Bias thường vẫn khởi tạo bằng 0.</p>
+<h3 id="vanishing-gradient-va-exploding-gradient">Vanishing gradient và exploding gradient<a class="headerlink" href="#vanishing-gradient-va-exploding-gradient" title="Permanent link">¶</a></h3>
+<p>Theo các quy tắc ở mục backpropagation, gradient về tới lớp thứ nhất của một mạng <span class="arithmatex">\(K\)</span> lớp là tích của <span class="arithmatex">\(K\)</span> thừa số, mỗi thừa số gồm ma trận weight và đạo hàm activation của một lớp. Tích của nhiều số nhỏ hơn 1 tiến về 0 rất nhanh, tích của nhiều số lớn hơn 1 tăng rất nhanh. Hai hiện tượng tương ứng là:</p>
+<ul>
+<li><strong>Vanishing gradient:</strong> gradient ở các lớp gần input nhỏ tới mức các lớp đó gần như không học được. Sigmoid có đạo hàm không vượt quá 0,25, nên mỗi lớp sigmoid làm gradient nhỏ đi ít nhất bốn lần nếu weight không đủ lớn để bù.</li>
+<li><strong>Exploding gradient:</strong> gradient tăng theo cấp số nhân qua các lớp, làm bước cập nhật quá lớn, loss dao động hoặc thành vô cùng (<code>NaN</code> trong code).</li>
+</ul>
+<p>Bảng dưới là kết quả đo chuẩn (norm) của gradient theo weight ở lớp 1 (gần input) và lớp 10 (gần output) của một MLP 10 lớp ẩn, mỗi lớp 256 neuron, với cùng một batch 64 mẫu ngẫu nhiên. Chỉ khác nhau ở activation và độ lệch chuẩn khi khởi tạo weight:</p>
+<table>
+<thead>
+<tr>
+<th>Activation</th>
+<th>Khởi tạo weight</th>
+<th>Gradient lớp 1</th>
+<th>Gradient lớp 10</th>
+<th>Nhận xét</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sigmoid</td>
+<td>Xavier, độ lệch chuẩn <span class="arithmatex">\(\sqrt{1/256}\)</span></td>
+<td><span class="arithmatex">\(1{,}3 \times 10^{-5}\)</span></td>
+<td><span class="arithmatex">\(31\)</span></td>
+<td>Lớp 1 nhỏ hơn lớp 10 khoảng 2 triệu lần</td>
+</tr>
+<tr>
+<td>ReLU</td>
+<td>Độ lệch chuẩn 0,01</td>
+<td><span class="arithmatex">\(2{,}5 \times 10^{-7}\)</span></td>
+<td><span class="arithmatex">\(6{,}4 \times 10^{-7}\)</span></td>
+<td>Mọi lớp đều gần bằng 0</td>
+</tr>
+<tr>
+<td>ReLU</td>
+<td>Độ lệch chuẩn 1</td>
+<td><span class="arithmatex">\(2{,}5 \times 10^{11}\)</span></td>
+<td><span class="arithmatex">\(6{,}4 \times 10^{11}\)</span></td>
+<td>Bùng nổ</td>
+</tr>
+<tr>
+<td>ReLU</td>
+<td>He, độ lệch chuẩn <span class="arithmatex">\(\sqrt{2/256}\)</span></td>
+<td><span class="arithmatex">\(81\)</span></td>
+<td><span class="arithmatex">\(210\)</span></td>
+<td>Cùng bậc độ lớn giữa các lớp</td>
+</tr>
+</tbody>
+</table>
+<p>Với sigmoid, gradient giảm dần từ output về input: đây là vanishing gradient theo đúng nghĩa. Với ReLU, đạo hàm bằng 1 ở vùng dương nên không có sự thu nhỏ do activation, nhưng độ lớn chung của gradient vẫn phụ thuộc vào mức khởi tạo: weight quá nhỏ làm cả tín hiệu xuôi lẫn gradient tắt dần, weight quá lớn làm chúng bùng nổ. Bảng được tạo bằng script NumPy viết cho trang này; giá trị cụ thể thay đổi theo seed, nhưng bậc độ lớn giữ nguyên.</p>
+<h3 id="xavier-initialization-va-he-initialization">Xavier initialization và He initialization<a class="headerlink" href="#xavier-initialization-va-he-initialization" title="Permanent link">¶</a></h3>
+<p>Ý tưởng của các phương pháp khởi tạo là chọn phương sai của weight sao cho phương sai của activation (khi đi xuôi) và của gradient (khi đi ngược) giữ được gần như không đổi qua các lớp. Với lớp có <span class="arithmatex">\(n_{\text{in}}\)</span> đầu vào và <span class="arithmatex">\(n_{\text{out}}\)</span> đầu ra, weight được lấy ngẫu nhiên với trung bình 0 và phương sai:</p>
+<table>
+<thead>
+<tr>
+<th>Phương pháp</th>
+<th>Phương sai của weight</th>
+<th>Dùng với</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Xavier (Glorot), 2010</td>
+<td><span class="arithmatex">\(\dfrac{2}{n_{\text{in}} + n_{\text{out}}}\)</span></td>
+<td>Activation tuyến tính, tanh, sigmoid</td>
+</tr>
+<tr>
+<td>He (Kaiming), 2015</td>
+<td><span class="arithmatex">\(\dfrac{2}{n_{\text{in}}}\)</span></td>
+<td>ReLU và các biến thể</td>
+</tr>
+</tbody>
+</table>
+<p>Xavier initialization trung hòa hai điều kiện <span class="arithmatex">\(n_{\text{in}}\,\text{Var}(w) = 1\)</span> (giữ phương sai khi đi xuôi) và <span class="arithmatex">\(n_{\text{out}}\,\text{Var}(w) = 1\)</span> (giữ phương sai khi đi ngược), với giả thiết activation gần tuyến tính quanh 0. ReLU đưa một nửa giá trị về 0, nên He initialization nhân đôi phương sai để bù lại. Các framework chọn sẵn một cách khởi tạo cho mỗi loại lớp, nhưng khi mạng không học được, khởi tạo là một trong những điểm cần kiểm tra đầu tiên. Ngoài khởi tạo, dùng ReLU thay sigmoid ở lớp ẩn, batch normalization (mục cuối trang) và residual connection (xem trang <a href="../architectures/">Kiến trúc mạng</a>) cũng là các cách giảm vanishing gradient. Exploding gradient còn được xử lý bằng gradient clipping, tức là giới hạn chuẩn của gradient trước khi cập nhật.</p>
+<h2 id="optimizer">Optimizer<a class="headerlink" href="#optimizer" title="Permanent link">¶</a></h2>
+<p>Optimizer là thuật toán dùng gradient để cập nhật tham số. Trang <a href="../ml-basics/#batch-sgd-va-epoch">Machine Learning cơ bản</a> đã trình bày gradient descent và mini-batch SGD. Mục này trình bày hai cải tiến được dùng rộng rãi nhất: momentum và Adam.</p>
+<h3 id="sgd">SGD<a class="headerlink" href="#sgd" title="Permanent link">¶</a></h3>
+<p>Mini-batch SGD cập nhật tham số <span class="arithmatex">\(\theta\)</span> theo gradient <span class="arithmatex">\(\mathbf{g}_t\)</span> tính trên batch thứ <span class="arithmatex">\(t\)</span>:</p>
+<div class="arithmatex">\[
+\theta_t = \theta_{t-1} - \eta\,\mathbf{g}_t
+\]</div>
+<p>SGD có hai điểm yếu. Thứ nhất, gradient trên một batch nhỏ có nhiễu. Thứ hai, khi mặt loss dốc theo một hướng và thoải theo hướng khác (ill-conditioned), learning rate phải đủ nhỏ để không phân kỳ theo hướng dốc, nên tiến rất chậm theo hướng thoải và tham số đi theo đường zíc zắc.</p>
+<h3 id="momentum">Momentum<a class="headerlink" href="#momentum" title="Permanent link">¶</a></h3>
+<p>Momentum cộng dồn gradient của các bước trước vào một biến vận tốc <span class="arithmatex">\(\mathbf{b}\)</span>, giống một viên bi lăn xuống dốc giữ lại quán tính. Công thức theo cách PyTorch hiện thực, với hệ số momentum <span class="arithmatex">\(\mu\)</span>:</p>
+<div class="arithmatex">\[
+\mathbf{b}_t = \mu\,\mathbf{b}_{t-1} + \mathbf{g}_t
+\qquad
+\theta_t = \theta_{t-1} - \eta\,\mathbf{b}_t
+\]</div>
+<p>Khai triển ra, <span class="arithmatex">\(\mathbf{b}_t = \mathbf{g}_t + \mu\,\mathbf{g}_{t-1} + \mu^2\,\mathbf{g}_{t-2} + \cdots\)</span>, tức là trung bình có trọng số giảm dần của các gradient trước đó. Tổng các trọng số <span class="arithmatex">\(1 + \mu + \mu^2 + \cdots = 1/(1 - \mu)\)</span>, nên với <span class="arithmatex">\(\mu = 0{,}9\)</span> vận tốc phản ánh khoảng 10 gradient gần nhất. Theo hướng mà gradient đổi dấu liên tục (zíc zắc), các thành phần triệt tiêu nhau; theo hướng mà gradient luôn cùng dấu, chúng cộng dồn và bước đi dài hơn. Mini-batch SGD với momentum 0,9 là công thức chuẩn trong nhiều bài huấn luyện. Sutskever và các cộng sự (ICML 2013) cho thấy SGD với momentum, kết hợp khởi tạo ngẫu nhiên hợp lý, huấn luyện được các mạng sâu mà trước đó cần tới phương pháp bậc hai. Trong PyTorch, <code>torch.optim.SGD</code> có <code>momentum=0</code> theo mặc định, nên cần đặt giá trị này tường minh.</p>
+<h3 id="adam">Adam<a class="headerlink" href="#adam" title="Permanent link">¶</a></h3>
+<p>Adam (Kingma và Ba, ICLR 2015) kết hợp momentum với một learning rate riêng cho từng tham số. Optimizer giữ hai trung bình trượt cho mỗi tham số: <span class="arithmatex">\(\mathbf{m}\)</span> là trung bình của gradient (moment bậc một), <span class="arithmatex">\(\mathbf{v}\)</span> là trung bình của bình phương gradient (moment bậc hai):</p>
+<div class="arithmatex">\[
+\mathbf{m}_t = \beta_1 \mathbf{m}_{t-1} + (1 - \beta_1)\,\mathbf{g}_t
+\qquad
+\mathbf{v}_t = \beta_2 \mathbf{v}_{t-1} + (1 - \beta_2)\,\mathbf{g}_t^2
+\]</div>
+<div class="arithmatex">\[
+\hat{\mathbf{m}}_t = \frac{\mathbf{m}_t}{1 - \beta_1^t}
+\qquad
+\hat{\mathbf{v}}_t = \frac{\mathbf{v}_t}{1 - \beta_2^t}
+\qquad
+\theta_t = \theta_{t-1} - \eta\,\frac{\hat{\mathbf{m}}_t}{\sqrt{\hat{\mathbf{v}}_t} + \epsilon}
+\]</div>
+<p>Phép chia cho <span class="arithmatex">\(\sqrt{\hat{\mathbf{v}}_t}\)</span> chuẩn hóa độ lớn bước theo từng tham số: tham số có gradient thường xuyên lớn nhận bước nhỏ, tham số có gradient nhỏ nhận bước lớn hơn. Vì <span class="arithmatex">\(\mathbf{m}\)</span> và <span class="arithmatex">\(\mathbf{v}\)</span> khởi tạo bằng 0, ở các bước đầu chúng bị lệch về 0; phép chia cho <span class="arithmatex">\(1 - \beta^t\)</span> (bias correction) bù lại độ lệch này. <span class="arithmatex">\(\epsilon\)</span> là hằng số nhỏ tránh chia cho 0.</p>
+<p>Bài báo gốc đề xuất giá trị mặc định <span class="arithmatex">\(\eta = 0{,}001\)</span>, <span class="arithmatex">\(\beta_1 = 0{,}9\)</span>, <span class="arithmatex">\(\beta_2 = 0{,}999\)</span>, <span class="arithmatex">\(\epsilon = 10^{-8}\)</span>, cũng là giá trị mặc định của <code>torch.optim.Adam</code>. Adam ít nhạy với việc chọn learning rate hơn SGD nên thường là lựa chọn đầu tiên khi thử một model mới. AdamW là biến thể tách weight decay (L2 regularization) ra khỏi bước cập nhật thích nghi, vì với Adam, cộng L2 vào gradient làm mức phạt bị chia cho <span class="arithmatex">\(\sqrt{\hat{\mathbf{v}}}\)</span> và không còn đều giữa các tham số.</p>
+<h3 id="so-sanh-tren-mot-ham-loss-on-gian">So sánh trên một hàm loss đơn giản<a class="headerlink" href="#so-sanh-tren-mot-ham-loss-on-gian" title="Permanent link">¶</a></h3>
+<p>Bảng dưới là số bước cần để đưa hàm <span class="arithmatex">\(f(\theta_1, \theta_2) = \tfrac{1}{2}(\theta_1^2 + 50\,\theta_2^2)\)</span> từ điểm <span class="arithmatex">\((10;\ 1)\)</span>, nơi <span class="arithmatex">\(f = 75\)</span>, xuống dưới <span class="arithmatex">\(10^{-3}\)</span>. Hàm này dốc theo <span class="arithmatex">\(\theta_2\)</span> gấp 50 lần <span class="arithmatex">\(\theta_1\)</span>, đại diện cho mặt loss ill-conditioned:</p>
+<table>
+<thead>
+<tr>
+<th>Optimizer</th>
+<th>Learning rate</th>
+<th>Số bước</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SGD</td>
+<td>0,02</td>
+<td>268</td>
+</tr>
+<tr>
+<td>SGD</td>
+<td>0,039</td>
+<td>137</td>
+</tr>
+<tr>
+<td>SGD</td>
+<td>0,041</td>
+<td>Phân kỳ</td>
+</tr>
+<tr>
+<td>Momentum, <span class="arithmatex">\(\mu = 0{,}9\)</span></td>
+<td>0,02</td>
+<td>83</td>
+</tr>
+<tr>
+<td>Adam (mặc định <span class="arithmatex">\(\beta_1\)</span>, <span class="arithmatex">\(\beta_2\)</span>, <span class="arithmatex">\(\epsilon\)</span>)</td>
+<td>0,1</td>
+<td>234</td>
+</tr>
+<tr>
+<td>Adam (mặc định <span class="arithmatex">\(\beta_1\)</span>, <span class="arithmatex">\(\beta_2\)</span>, <span class="arithmatex">\(\epsilon\)</span>)</td>
+<td>0,5</td>
+<td>80</td>
+</tr>
+</tbody>
+</table>
+<p>SGD bị giới hạn bởi hướng dốc: với độ cong 50 theo <span class="arithmatex">\(\theta_2\)</span>, learning rate vượt <span class="arithmatex">\(2/50 = 0{,}04\)</span> thì phân kỳ, nên theo hướng <span class="arithmatex">\(\theta_1\)</span> mỗi bước chỉ giảm khoảng 4%. Momentum với cùng learning rate 0,02 nhanh hơn SGD hơn ba lần. Adam đạt tốc độ tương đương momentum nhưng cần chọn learning rate phù hợp với bài toán. Đây là một hàm hai biến không nhiễu, chỉ minh họa cơ chế; trên mạng thật, thứ hạng giữa các optimizer phụ thuộc vào model và dữ liệu.</p>
+<h2 id="dropout-va-batch-normalization">Dropout và batch normalization<a class="headerlink" href="#dropout-va-batch-normalization" title="Permanent link">¶</a></h2>
+<h3 id="dropout">Dropout<a class="headerlink" href="#dropout" title="Permanent link">¶</a></h3>
+<p>Dropout (Srivastava và các cộng sự, JMLR 2014) là kỹ thuật regularization riêng cho neural network. Trong mỗi bước training, mỗi neuron của lớp được áp dropout bị đặt đầu ra bằng 0 một cách ngẫu nhiên với xác suất <span class="arithmatex">\(p\)</span>. Mỗi batch vì thế được huấn luyện trên một mạng con khác nhau, và neuron không thể dựa vào sự có mặt của một vài neuron cụ thể khác. Kết quả là mạng học các đặc trưng bền vững hơn và ít overfitting hơn.</p>
+<p>Các framework hiện thực dạng inverted dropout: neuron được giữ lại thì nhân đầu ra với <span class="arithmatex">\(1/(1-p)\)</span>, để giá trị kỳ vọng của đầu ra không đổi:</p>
+<div class="arithmatex">\[
+h' =
+\begin{cases}
+0 &amp; \text{với xác suất } p \\
+\dfrac{h}{1 - p} &amp; \text{với xác suất } 1 - p
+\end{cases}
+\qquad
+\mathbb{E}[h'] = h
+\]</div>
+<p>Dropout chỉ áp dụng khi training. Khi inference, mọi neuron đều hoạt động và lớp dropout không làm gì. Trong PyTorch, việc chuyển giữa hai chế độ làm bằng <code>model.train()</code> và <code>model.eval()</code>; quên gọi <code>model.eval()</code> trước khi inference là lỗi thường gặp, làm kết quả dự đoán thay đổi giữa các lần chạy. Lưu ý về quy ước: bài báo gốc dùng <span class="arithmatex">\(p\)</span> là xác suất <strong>giữ lại</strong> neuron và khuyến nghị giữ 0,5 cho lớp ẩn, giữ khoảng 0,8 cho lớp input, còn tham số <code>p</code> trong PyTorch và trong công thức trên là xác suất <strong>bỏ đi</strong>.</p>
+<h3 id="batch-normalization">Batch normalization<a class="headerlink" href="#batch-normalization" title="Permanent link">¶</a></h3>
+<p>Batch normalization (Ioffe và Szegedy, 2015) chuẩn hóa đầu vào của activation theo thống kê của batch hiện tại. Với mỗi feature, tính trung bình <span class="arithmatex">\(\mu_B\)</span> và phương sai <span class="arithmatex">\(\sigma_B^2\)</span> trên <span class="arithmatex">\(m\)</span> mẫu của batch, rồi chuẩn hóa và biến đổi tuyến tính:</p>
+<div class="arithmatex">\[
+\hat{x}_i = \frac{x_i - \mu_B}{\sqrt{\sigma_B^2 + \epsilon}}
+\qquad
+y_i = \gamma\,\hat{x}_i + \beta
+\]</div>
+<p><span class="arithmatex">\(\epsilon\)</span> là hằng số nhỏ (thường <span class="arithmatex">\(10^{-5}\)</span>) tránh chia cho 0. <span class="arithmatex">\(\gamma\)</span> và <span class="arithmatex">\(\beta\)</span> là tham số học được, khởi tạo bằng 1 và 0, cho phép mạng khôi phục thang đo và độ lệch nếu việc chuẩn hóa không có lợi. Vì phép trừ trung bình đã loại bỏ hằng số cộng, lớp đứng ngay trước batch normalization không cần bias riêng. Batch normalization thường đặt giữa phép biến đổi tuyến tính và activation. Lợi ích thực tế là huấn luyện ổn định hơn, cho phép dùng learning rate lớn hơn và ít phụ thuộc vào cách khởi tạo.</p>
+<p>Batch normalization hoạt động khác nhau giữa hai giai đoạn:</p>
+<table>
+<thead>
+<tr>
+<th>Giai đoạn</th>
+<th>Thống kê dùng để chuẩn hóa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Training</td>
+<td><span class="arithmatex">\(\mu_B\)</span>, <span class="arithmatex">\(\sigma_B^2\)</span> của batch hiện tại; đồng thời cập nhật trung bình trượt (running mean, running variance)</td>
+</tr>
+<tr>
+<td>Inference</td>
+<td>Trung bình trượt đã tích lũy khi training, cố định; lớp trở thành một phép biến đổi tuyến tính</td>
+</tr>
+</tbody>
+</table>
+<p>Ở giai đoạn inference, đầu ra của một mẫu không được phụ thuộc vào các mẫu khác trong batch, nên không dùng thống kê của batch. Vì là phép biến đổi tuyến tính cố định, batch normalization khi inference có thể gộp vào weight của lớp tuyến tính đứng trước, một bước tối ưu thường làm khi chuyển model sang thiết bị nhúng. Nhược điểm của batch normalization là thống kê bị nhiễu khi batch nhỏ. Layer normalization chuẩn hóa trên các feature của từng mẫu thay vì trên batch, nên không phụ thuộc kích thước batch và hoạt động giống nhau ở hai giai đoạn; đây là dạng chuẩn hóa thường dùng trong Transformer.</p>
 <h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">¶</a></h2>
 <ul>
-<li><a href="../ml-basics/">Machine Learning cơ bản</a></li>
+<li><a href="../ml-basics/">Machine Learning cơ bản</a>: trang trước trong lộ trình đọc</li>
+<li><a href="../architectures/">Kiến trúc mạng: CNN, RNN, Transformer</a>: trang tiếp theo trong lộ trình đọc</li>
+<li><a href="../">Tổng quan về AI</a></li>
+<li><a href="../../math_physics/linear_algebra/">Linear Algebra</a> (Notes)</li>
+<li><a href="../../math_physics/calculus_fourier/">Calculus &amp; Fourier</a> (Notes)</li>
+<li><a href="../../lnx_es/edge_ai/">Tổng quan về Edge AI</a> (Embedded): chạy inference của neural network trên thiết bị nhúng</li>
+</ul>
+<h2 id="tai-lieu-tham-khao">Tài liệu tham khảo<a class="headerlink" href="#tai-lieu-tham-khao" title="Permanent link">¶</a></h2>
+<ul>
+<li>Rumelhart, D. E., Hinton, G. E., Williams, R. J., <a href="https://link.springer.com/article/10.1038/323533a0">Learning representations by back-propagating errors</a>, Nature 323, 533–536, 1986</li>
+<li>Glorot, X., Bengio, Y., <a href="https://proceedings.mlr.press/v9/glorot10a.html">Understanding the difficulty of training deep feedforward neural networks</a>, AISTATS 2010, PMLR 9:249–256</li>
+<li>He, K., Zhang, X., Ren, S., Sun, J., <a href="https://www.arxiv.org/abs/1502.01852">Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification</a>, arXiv:1502.01852, 2015</li>
+<li>Sutskever, I., Martens, J., Dahl, G., Hinton, G., <a href="https://proceedings.mlr.press/v28/sutskever13.html">On the importance of initialization and momentum in deep learning</a>, ICML 2013, PMLR 28(3):1139–1147</li>
+<li>Kingma, D. P., Ba, J., <a href="https://arxiv.org/abs/1412.6980">Adam: A Method for Stochastic Optimization</a>, ICLR 2015</li>
+<li>Srivastava, N., Hinton, G., Krizhevsky, A., Sutskever, I., Salakhutdinov, R., <a href="https://jmlr.org/papers/v15/srivastava14a.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>, JMLR 15(56):1929–1958, 2014</li>
+<li>Ioffe, S., Szegedy, C., <a href="https://arxiv.org/abs/1502.03167">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>, arXiv:1502.03167, 2015</li>
+<li>Dive into Deep Learning:<ul>
+<li><a href="https://d2l.ai/chapter_multilayer-perceptrons/mlp.html">Multilayer Perceptrons</a></li>
+<li><a href="https://d2l.ai/chapter_multilayer-perceptrons/backprop.html">Backpropagation</a></li>
+<li><a href="https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html">Numerical Stability and Initialization</a></li>
+<li><a href="https://d2l.ai/chapter_multilayer-perceptrons/dropout.html">Dropout</a></li>
+<li><a href="https://d2l.ai/chapter_convolutional-modern/batch-norm.html">Normalization Layers</a></li>
+<li><a href="https://www.d2l.ai/chapter_optimization/">Optimization Algorithms</a></li>
+<li><a href="https://d2l.ai/chapter_optimization/adam.html">Adam and AdamW</a></li>
+</ul>
+</li>
+<li>Google for Developers, Machine Learning Crash Course:<ul>
+<li><a href="https://developers.google.com/machine-learning/crash-course/neural-networks">Neural networks</a></li>
+<li><a href="https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers">Neural networks: Nodes and hidden layers</a></li>
+<li><a href="https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions">Neural networks: Activation functions</a></li>
+</ul>
+</li>
+<li>PyTorch documentation: <a href="https://docs.pytorch.org/docs/stable/generated/torch.optim.SGD.html">torch.optim.SGD</a>, <a href="https://docs.pytorch.org/docs/stable/generated/torch.optim.Adam.html">torch.optim.Adam</a></li>
 </ul>
 
 
@@ -15762,7 +17021,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 21, 2026 09:05:29 UTC">December 21, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 22:46:09 UTC">December 28, 2026</span>
   </span>
 
     

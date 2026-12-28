@@ -12954,7 +12954,7 @@
   <span class="md-ellipsis">
     
   
-    Neural Network (WIP)
+    Neural Network
   
 
     
@@ -16024,8 +16024,7 @@ dùng được các symbol <code>EXPORT_SYMBOL_GPL</code>.</p>
 <h3 id="compile-a-kernel-module">Compile a kernel module<a class="headerlink" href="#compile-a-kernel-module" title="Permanent link">¶</a></h3>
 <p>Để build một kernel module, Linux Kernel sử dụng một hệ thống gọi là
 kbuild. Với module nằm ngoài source tree (out-of-tree) như ví dụ trên,
-<code>obj-m</code> liệt kê các module cần build, và <code>make -C &lt;kernel build dir&gt;
-M=&lt;module dir&gt; modules</code> sẽ gọi kbuild của kernel để build chúng. Nếu
+<code>obj-m</code> liệt kê các module cần build, và <code>make -C &lt;kernel build dir&gt; M=&lt;module dir&gt; modules</code> sẽ gọi kbuild của kernel để build chúng. Nếu
 module gồm nhiều file source, dùng <code>&lt;tên&gt;-objs := a.o b.o</code>.</p>
 <p>Chi tiết xem trong Kernel Documentation:
 <code>Documentation/kbuild/modules.rst</code>.</p>

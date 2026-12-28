@@ -12965,7 +12965,7 @@
   <span class="md-ellipsis">
     
   
-    Neural Network (WIP)
+    Neural Network
   
 
     
@@ -16012,14 +16012,12 @@ sử dụng cho Major. Các macro sử dụng cho dev_t như <code>MKDEV, MAJOR,
 <h3 id="khai-bao-mot-character-device-file">Khai báo một Character Device File<a class="headerlink" href="#khai-bao-mot-character-device-file" title="Permanent link">¶</a></h3>
 <h4 id="cap-phat-device-number">Cấp phát Device Number<a class="headerlink" href="#cap-phat-device-number" title="Permanent link">¶</a></h4>
 <p>Hàm <code>register_chrdev_region()</code> được sử dụng để đăng ký device number.</p>
-<p><code>int register_chrdev_region(dev_t from, unsigned count, const char
-*name);</code></p>
+<p><code>int register_chrdev_region(dev_t from, unsigned count, const char *name);</code></p>
 <p>Quá trình này là cấp phát tĩnh dev_t, trong một số trường hợp yêu cầu
 cấp phát này không thành công do yêu cầu của driver không phù hợp với
 yêu cầu hiện tại của hệ thống. Trong trường hợp đó có thể sử dụng hàm
 <code>alloc_chrdev_region()</code>. Nguyên mẫu của hàm đó như sau:</p>
-<p><code>int alloc_chrdev_region(dev_t *dev, unsigned baseminor, unsigned
-count,*const char *name);</code></p>
+<p><code>int alloc_chrdev_region(dev_t *dev, unsigned baseminor, unsigned count,*const char *name);</code></p>
 <p>Kết quả của quá trình cấp phát device number là Major và một dải Minor
 mà driver có thể sử dụng.</p>
 <h4 id="ang-ky-character-device-file">Đăng ký Character Device File<a class="headerlink" href="#ang-ky-character-device-file" title="Permanent link">¶</a></h4>
@@ -16055,10 +16053,8 @@ thêm nó vào danh sách các thiết bị đã được khai báo trong hệ t
 <code>cdev_add</code> tiến hành thêm cdev vào hệ thống.</p>
 <p>Lưu ý nguyên mẫu hàm cdev_add như sau:</p>
 <p><code>int cdev_add(struct cdev *p, dev_t dev, unsigned count);</code></p>
-<p>Trong đó con trỏ p được trỏ đến biến cdev đã được khai báo, và <code>dev_t
-dev</code> là device number đầu tiên trong dãy các device number liên quan đến
-cdev này, count là số lượng các minor number liên tiếp sau <code>MINOR(dev_t
-dev)</code> liên quan đến device này.</p>
+<p>Trong đó con trỏ p được trỏ đến biến cdev đã được khai báo, và <code>dev_t dev</code> là device number đầu tiên trong dãy các device number liên quan đến
+cdev này, count là số lượng các minor number liên tiếp sau <code>MINOR(dev_t dev)</code> liên quan đến device này.</p>
 <p>Giả sử ta tiến hành thêm một cdev như sau:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>struct cdev mycdev;
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>dev_t mydevno = MKDEV(246, 0);

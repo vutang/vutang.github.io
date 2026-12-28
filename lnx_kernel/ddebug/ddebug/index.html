@@ -13000,7 +13000,7 @@
   <span class="md-ellipsis">
     
   
-    Neural Network (WIP)
+    Neural Network
   
 
     
@@ -16151,21 +16151,21 @@ against.  Possible keywords are:::
 <p>The meanings of each keyword are:</p>
 <h3 id="func">func<a class="headerlink" href="#func" title="Permanent link">¶</a></h3>
 <p>The given string is compared against the function name of each callsite.  Example::</p>
-<div class="highlight"><pre><span></span><code>func svc_tcp_accept
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>func svc_tcp_accept
 </code></pre></div>
 <h3 id="file">file<a class="headerlink" href="#file" title="Permanent link">¶</a></h3>
 <p>The given string is compared against either the full pathname, the src-root relative pathname, or the basename of the source file of each callsite.  Examples:</p>
-<div class="highlight"><pre><span></span><code>file svcsock.c
-file kernel/freezer.c
-file /usr/src/packages/BUILD/sgi-enhancednfs-1.4/default/net/sunrpc/svcsock.c
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>file svcsock.c
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>file kernel/freezer.c
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>file /usr/src/packages/BUILD/sgi-enhancednfs-1.4/default/net/sunrpc/svcsock.c
 </code></pre></div>
 <h3 id="module">module<a class="headerlink" href="#module" title="Permanent link">¶</a></h3>
 <p>The given string is compared against the module name
 of each callsite.  The module name is the string as
 seen in <code>lsmod</code>, i.e. without the directory or the <code>.ko</code>
 suffix and with <code>-</code> changed to <code>_</code>.  Examples:</p>
-<div class="highlight"><pre><span></span><code>module sunrpc
-module nfsd
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>module sunrpc
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>module nfsd
 </code></pre></div>
 <h3 id="format">format<a class="headerlink" href="#format" title="Permanent link">¶</a></h3>
 <p>The given string is searched for in the dynamic debug format
@@ -16176,11 +16176,11 @@ escape <code>\ooo</code> notation, e.g. the space character is <code>\040</code>
 Alternatively, the string can be enclosed in double quote
 characters (<code>"</code>) or single quote characters (<code>'</code>).
 Examples:</p>
-<div class="highlight"><pre><span></span><code>format svcrdma:         // many of the NFS/RDMA server pr_debugs
-format readahead        // some pr_debugs in the readahead cache
-format nfsd:\040SETATTR // one way to match a format with whitespace
-format "nfsd: SETATTR"  // a neater way to match a format with whitespace
-format 'nfsd: SETATTR'  // yet another way to match a format with whitespace
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>format svcrdma:         // many of the NFS/RDMA server pr_debugs
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>format readahead        // some pr_debugs in the readahead cache
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>format nfsd:\040SETATTR // one way to match a format with whitespace
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>format "nfsd: SETATTR"  // a neater way to match a format with whitespace
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>format 'nfsd: SETATTR'  // yet another way to match a format with whitespace
 </code></pre></div>
 <h3 id="line">line<a class="headerlink" href="#line" title="Permanent link">¶</a></h3>
 <p>The given line number or range of line numbers is compared
@@ -16190,10 +16190,10 @@ range of line numbers matches any callsite between the first
 and last line number inclusive.  An empty first number means
 the first line in the file, an empty last line number means the
 last line number in the file.  Examples:</p>
-<div class="highlight"><pre><span></span><code>line 1603           // exactly line 1603
-line 1600-1605      // the six lines from line 1600 to line 1605
-line -1605          // the 1605 lines from line 1 to line 1605
-line 1600-          // all lines from line 1600 to the end of the file
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>line 1603           // exactly line 1603
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>line 1600-1605      // the six lines from line 1600 to line 1605
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>line -1605          // the 1605 lines from line 1 to line 1605
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>line 1600-          // all lines from line 1600 to the end of the file
 </code></pre></div>
 <p>The flags specification comprises a change operation followed
 by one or more flag characters.  The change operation is one
