@@ -57,10 +57,6 @@
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://note.vutang.dev/articles/2026/12/28/ai-worker-github-workflow/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
          <loc>https://note.vutang.dev/articles/2026/11/08/amd-edf-petalinux/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
@@ -74,10 +70,6 @@
     </url>
     <url>
          <loc>https://note.vutang.dev/articles/2026/10/20/cpufreq-pstate-driver/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
-         <loc>https://note.vutang.dev/articles/2026/12/28/edge-ai-presence-detection-pi3b/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
@@ -1537,14 +1529,6 @@
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://note.vutang.dev/articles/category/ai/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
-         <loc>https://note.vutang.dev/articles/category/programming/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
          <loc>https://note.vutang.dev/articles/category/embedded/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
@@ -1558,6 +1542,10 @@
     </url>
     <url>
          <loc>https://note.vutang.dev/articles/category/chip--soc/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://note.vutang.dev/articles/category/programming/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
@@ -1597,10 +1585,6 @@
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://note.vutang.dev/articles/page/8/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
          <loc>https://note.vutang.dev/articles/archive/2026/page/2/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
@@ -1622,10 +1606,6 @@
     </url>
     <url>
          <loc>https://note.vutang.dev/articles/archive/2026/page/7/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
-         <loc>https://note.vutang.dev/articles/archive/2026/page/8/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
