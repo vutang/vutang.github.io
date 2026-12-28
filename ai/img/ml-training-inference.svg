@@ -1,0 +1,41 @@
+<svg role="img" viewBox="0 0 760 367" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans, sans-serif">
+  <title>Training loop and inference: during training the model predicts on labeled data, the loss compares predictions with labels and gradient descent updates the parameters; during inference the trained model with fixed parameters predicts on new inputs.</title>
+  <rect x="0" y="0" width="760" height="345" rx="8" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2c3a42"/></marker></defs>
+
+  <text x="20" y="26" font-size="15" font-weight="700" fill="#1f2d3d">Training (repeated many times)</text>
+  <rect x="20" y="55" width="150" height="64" rx="6" fill="#f3f5f7" stroke="#78909c"/>
+  <text x="95" y="82" font-size="13" text-anchor="middle" fill="#1f2d3d">Training data</text>
+  <text x="95" y="100" font-size="13" text-anchor="middle" fill="#2c3a42">features x, labels y</text>
+  <rect x="215" y="55" width="150" height="64" rx="6" fill="#e8eef8" stroke="#2f5d9e"/>
+  <text x="290" y="82" font-size="13" font-weight="700" text-anchor="middle" fill="#1f2d3d">Model</text>
+  <text x="290" y="100" font-size="13" text-anchor="middle" fill="#2c3a42">f(x; w, b)</text>
+  <rect x="410" y="55" width="150" height="64" rx="6" fill="#f3f5f7" stroke="#78909c"/>
+  <text x="485" y="82" font-size="13" text-anchor="middle" fill="#1f2d3d">Prediction ŷ</text>
+  <rect x="605" y="55" width="135" height="64" rx="6" fill="#fbf1e4" stroke="#b7791f"/>
+  <text x="672" y="82" font-size="13" font-weight="700" text-anchor="middle" fill="#1f2d3d">Loss</text>
+  <text x="672" y="100" font-size="13" text-anchor="middle" fill="#2c3a42">compare ŷ with y</text>
+  <line x1="170" y1="87" x2="213" y2="87" stroke="#2c3a42" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="365" y1="87" x2="408" y2="87" stroke="#2c3a42" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="560" y1="87" x2="603" y2="87" stroke="#2c3a42" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M672,119 L672,150 L290,150 L290,121" fill="none" stroke="#2e7d4f" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M95,55 L95,44 L640,44 L640,53" fill="none" stroke="#2c3a42" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <text x="470" y="38" font-size="12" text-anchor="middle" fill="#2c3a42">labels y</text>
+  <text x="481" y="172" font-size="13" text-anchor="middle" fill="#2e7d4f">gradient descent: update w, b to reduce loss</text>
+
+  <line x1="20" y1="205" x2="740" y2="205" stroke="#78909c" stroke-dasharray="5 4"/>
+
+  <text x="20" y="240" font-size="15" font-weight="700" fill="#1f2d3d">Inference</text>
+  <rect x="20" y="262" width="150" height="64" rx="6" fill="#f3f5f7" stroke="#78909c"/>
+  <text x="95" y="289" font-size="13" text-anchor="middle" fill="#1f2d3d">New input x</text>
+  <text x="95" y="307" font-size="13" text-anchor="middle" fill="#2c3a42">(no label)</text>
+  <rect x="215" y="262" width="150" height="64" rx="6" fill="#e8eef8" stroke="#2f5d9e"/>
+  <text x="290" y="289" font-size="13" font-weight="700" text-anchor="middle" fill="#1f2d3d">Trained model</text>
+  <text x="290" y="307" font-size="13" text-anchor="middle" fill="#2c3a42">w, b fixed</text>
+  <rect x="410" y="262" width="150" height="64" rx="6" fill="#f3f5f7" stroke="#78909c"/>
+  <text x="485" y="289" font-size="13" text-anchor="middle" fill="#1f2d3d">Prediction ŷ</text>
+  <text x="485" y="307" font-size="13" text-anchor="middle" fill="#2c3a42">used by application</text>
+  <line x1="170" y1="294" x2="213" y2="294" stroke="#2c3a42" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="365" y1="294" x2="408" y2="294" stroke="#2c3a42" stroke-width="1.5" marker-end="url(#a)"/>
+<text id="wm" x="751.2" y="360.4" text-anchor="end" font-size="11" font-family="DejaVu Sans, sans-serif" style="fill:#888;fill-opacity:0.55">note.vutang.dev</text>
+</svg>

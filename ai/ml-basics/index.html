@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Technical notes on embedded Linux, kernel drivers, FPGA and programming.">
+        <meta name="description" content="Các khái niệm nền tảng của machine learning: loại bài toán, dữ liệu và cách chia tập, model và tham số, hàm loss, gradient descent, overfitting, regularization và các chỉ số đánh giá, kèm ví dụ linear regression và logistic regression.">
       
       
         <meta name="author" content="Vu Tang">
@@ -26,7 +26,7 @@
     
     
       
-        <title>Machine Learning cơ bản (WIP) - Vu Tang's Docs</title>
+        <title>Machine Learning cơ bản - Vu Tang's Docs</title>
       
     
     
@@ -72,16 +72,16 @@
     
   
 <meta property="og:type" content="website">
-<meta property="og:title" content="Machine Learning cơ bản (WIP) - Vu Tang's Docs">
-<meta property="og:description" content="Technical notes on embedded Linux, kernel drivers, FPGA and programming.">
+<meta property="og:title" content="Machine Learning cơ bản - Vu Tang's Docs">
+<meta property="og:description" content="Các khái niệm nền tảng của machine learning: loại bài toán, dữ liệu và cách chia tập, model và tham số, hàm loss, gradient descent, overfitting, regularization và các chỉ số đánh giá, kèm ví dụ linear regression và logistic regression.">
 <meta property="og:image" content="https://note.vutang.dev/assets/images/social/ai/ml-basics.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://note.vutang.dev/ai/ml-basics/">
 <meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:title" content="Machine Learning cơ bản (WIP) - Vu Tang's Docs">
-<meta property="twitter:description" content="Technical notes on embedded Linux, kernel drivers, FPGA and programming.">
+<meta property="twitter:title" content="Machine Learning cơ bản - Vu Tang's Docs">
+<meta property="twitter:description" content="Các khái niệm nền tảng của machine learning: loại bài toán, dữ liệu và cách chia tập, model và tham số, hàm loss, gradient descent, overfitting, regularization và các chỉ số đánh giá, kèm ví dụ linear regression và logistic regression.">
 <meta property="twitter:image" content="https://note.vutang.dev/assets/images/social/ai/ml-basics.png">
 <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
@@ -145,7 +145,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Machine Learning cơ bản (WIP)
+              Machine Learning cơ bản
             
           </span>
         </div>
@@ -12768,7 +12768,7 @@
   <span class="md-ellipsis">
     
   
-    Machine Learning cơ bản (WIP)
+    Machine Learning cơ bản
   
 
     
@@ -12786,7 +12786,7 @@
   <span class="md-ellipsis">
     
   
-    Machine Learning cơ bản (WIP)
+    Machine Learning cơ bản
   
 
     
@@ -12812,10 +12812,321 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#inh-nghia-machine-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Định nghĩa machine learning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cac-loai-bai-toan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Các loại bài toán
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#du-lieu-feature-label-va-cach-chia-tap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dữ liệu: feature, label và cách chia tập
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dữ liệu: feature, label và cách chia tập">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#feature-va-label" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feature và label
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tap-train-validation-va-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tập train, validation và test
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-tham-so-va-hai-giai-oan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model, tham số và hai giai đoạn
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Model, tham số và hai giai đoạn">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#model-va-tham-so" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model và tham số
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#training-va-inference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Training và inference
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ham-loss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hàm loss
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hàm loss">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#loss-cho-regression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loss cho regression
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loss-cho-classification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loss cho classification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gradient-descent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gradient descent
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gradient descent">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#y-tuong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ý tưởng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#learning-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Learning rate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#batch-sgd-va-epoch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batch, SGD và epoch
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overfitting-underfitting-va-regularization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overfitting, underfitting và regularization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Overfitting, underfitting và regularization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hai-kieu-that-bai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hai kiểu thất bại
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regularization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regularization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anh-gia-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đánh giá model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Đánh giá model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#confusion-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confusion matrix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#accuracy-precision-recall-va-f1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accuracy, precision, recall và F1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chi-so-cho-regression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chỉ số cho regression
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-linear-regression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ: linear regression
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-logistic-regression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ: logistic regression
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
         Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tài liệu tham khảo
       
     </span>
   </a>
@@ -15678,10 +15989,321 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#inh-nghia-machine-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Định nghĩa machine learning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cac-loai-bai-toan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Các loại bài toán
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#du-lieu-feature-label-va-cach-chia-tap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dữ liệu: feature, label và cách chia tập
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dữ liệu: feature, label và cách chia tập">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#feature-va-label" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feature và label
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tap-train-validation-va-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tập train, validation và test
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-tham-so-va-hai-giai-oan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model, tham số và hai giai đoạn
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Model, tham số và hai giai đoạn">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#model-va-tham-so" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model và tham số
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#training-va-inference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Training và inference
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ham-loss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hàm loss
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hàm loss">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#loss-cho-regression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loss cho regression
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loss-cho-classification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loss cho classification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gradient-descent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gradient descent
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gradient descent">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#y-tuong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ý tưởng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#learning-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Learning rate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#batch-sgd-va-epoch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batch, SGD và epoch
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overfitting-underfitting-va-regularization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overfitting, underfitting và regularization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Overfitting, underfitting và regularization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hai-kieu-that-bai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hai kiểu thất bại
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regularization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regularization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anh-gia-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đánh giá model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Đánh giá model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#confusion-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confusion matrix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#accuracy-precision-recall-va-f1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accuracy, precision, recall và F1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chi-so-cho-regression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chỉ số cho regression
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-linear-regression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ: linear regression
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-logistic-regression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ: logistic regression
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
         Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tài liệu tham khảo
       
     </span>
   </a>
@@ -15720,27 +16342,600 @@
 
 
 <h1 id="machine-learning-co-ban">Machine Learning cơ bản<a class="headerlink" href="#machine-learning-co-ban" title="Permanent link">¶</a></h1>
-<p>Trang này trình bày các khái niệm cơ bản của học máy (machine learning, ML): cách một model học từ dữ liệu, hai giai đoạn training và inference, cách đo sai số bằng hàm loss và tối ưu bằng gradient descent, hiện tượng overfitting, và cách đánh giá một model.</p>
-<div class="admonition todo">
-<p class="admonition-title">Trang chưa hoàn thành</p>
-<p>Dàn ý dự kiến:</p>
+<p>Trang này trình bày các khái niệm cơ bản của học máy (machine learning, ML): cách một model học từ dữ liệu, hai giai đoạn training và inference, cách đo sai số bằng hàm loss và tối ưu bằng gradient descent, hiện tượng overfitting, và cách đánh giá một model. Thứ tự trình bày đi từ định nghĩa và các loại bài toán, qua dữ liệu và model, tới quá trình huấn luyện và đánh giá. Cuối trang là hai ví dụ tính tay: linear regression cho bài toán regression và logistic regression cho bài toán classification. Mỗi khái niệm được giải thích trực quan trước, công thức sau. Kiến thức toán cần dùng (vector, đạo hàm, xác suất) nằm ở các trang <a href="../../math_physics/linear_algebra/">Linear Algebra</a> và <a href="../../math_physics/probability/">Probability &amp; Statistics</a>.</p>
+<h2 id="inh-nghia-machine-learning">Định nghĩa machine learning<a class="headerlink" href="#inh-nghia-machine-learning" title="Permanent link">¶</a></h2>
+<p>Mitchell (1997) định nghĩa việc học của một chương trình theo ba thành phần: một lớp tác vụ T, một thước đo hiệu năng P, và kinh nghiệm E. Chương trình được coi là học từ E nếu hiệu năng của nó trên các tác vụ T, đo bằng P, tăng lên khi có thêm E. Ví dụ với bài toán lọc thư rác: T là phân loại một email là spam hay không, P là tỷ lệ email được phân loại đúng, E là tập email đã được người dùng gán nhãn.</p>
+<p>Điểm khác biệt so với lập trình thông thường nằm ở chỗ quy luật đến từ đâu. Trong lập trình bằng luật viết tay, kỹ sư phân tích bài toán và viết ra các điều kiện <code>if</code>/<code>else</code>. Trong machine learning, kỹ sư chọn dạng của model và cách đo sai số, còn giá trị cụ thể của các tham số trong model do thuật toán tìm ra từ dữ liệu.</p>
+<table>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Luật viết tay</th>
+<th>Machine learning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nguồn của quy luật</td>
+<td>Kỹ sư viết ra</td>
+<td>Thuật toán học từ dữ liệu</td>
+</tr>
+<tr>
+<td>Đầu vào khi xây dựng</td>
+<td>Hiểu biết về bài toán</td>
+<td>Dữ liệu (thường có nhãn) và dạng model</td>
+</tr>
+<tr>
+<td>Khi điều kiện thay đổi</td>
+<td>Sửa code</td>
+<td>Thu thập dữ liệu mới và huấn luyện lại</td>
+</tr>
+<tr>
+<td>Phù hợp khi</td>
+<td>Quy luật rõ ràng, ít ngoại lệ (giao thức, công thức vật lý)</td>
+<td>Quy luật khó mô tả bằng luật (nhận dạng ảnh, giọng nói, phân loại văn bản)</td>
+</tr>
+<tr>
+<td>Giải thích kết quả</td>
+<td>Đọc code</td>
+<td>Phụ thuộc loại model, nhiều model khó giải thích</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ trong embedded: phát hiện quạt sắp hỏng từ dữ liệu rung. Cách viết luật là đặt ngưỡng biên độ rung, ví dụ cảnh báo khi vượt một giá trị cố định. Cách dùng ML là thu thập dữ liệu rung của quạt tốt và quạt hỏng, rồi để model tự học ranh giới giữa hai loại, kể cả khi ranh giới đó phụ thuộc đồng thời vào nhiều đặc trưng như biên độ, tần số và nhiệt độ.</p>
+<h2 id="cac-loai-bai-toan">Các loại bài toán<a class="headerlink" href="#cac-loai-bai-toan" title="Permanent link">¶</a></h2>
+<p>Bài toán ML được chia theo dạng dữ liệu dùng để học và cách model nhận phản hồi:</p>
+<table>
+<thead>
+<tr>
+<th>Loại</th>
+<th>Dữ liệu huấn luyện</th>
+<th>Model học gì</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Supervised learning (học có giám sát)</td>
+<td>Cặp đầu vào và nhãn (label) đúng</td>
+<td>Ánh xạ từ đầu vào sang nhãn</td>
+<td>Phân loại ảnh linh kiện là tốt hay lỗi</td>
+</tr>
+<tr>
+<td>Unsupervised learning (học không giám sát)</td>
+<td>Chỉ có đầu vào, không có nhãn</td>
+<td>Cấu trúc trong dữ liệu: nhóm, biểu diễn rút gọn</td>
+<td>Gom nhóm các dòng log có dạng giống nhau</td>
+</tr>
+<tr>
+<td>Reinforcement learning (học tăng cường)</td>
+<td>Không có tập dữ liệu cố định; agent tương tác với môi trường và nhận phần thưởng (reward)</td>
+<td>Chính sách chọn hành động để tối đa tổng phần thưởng</td>
+<td>Điều khiển robot, chơi game</td>
+</tr>
+</tbody>
+</table>
+<p>Trong supervised learning, bài toán lại chia theo kiểu của nhãn:</p>
 <ul>
-<li>Định nghĩa machine learning, so sánh với lập trình bằng luật viết tay</li>
-<li>Các loại bài toán: supervised, unsupervised, reinforcement learning; classification và regression</li>
-<li>Dữ liệu: feature, label, tập train, validation và test</li>
-<li>Model và tham số (weight, bias); training và inference</li>
-<li>Hàm loss: mean squared error, cross-entropy</li>
-<li>Gradient descent, learning rate, batch và epoch</li>
-<li>Overfitting, underfitting và regularization</li>
-<li>Đánh giá model: accuracy, precision, recall, F1, confusion matrix</li>
-<li>Ví dụ minh họa: linear regression và logistic regression</li>
-<li>Tài liệu tham khảo</li>
+<li><strong>Regression:</strong> nhãn là một số liên tục, câu hỏi dạng "bao nhiêu". Ví dụ: dự đoán nhiệt độ SoC từ tải CPU, dự đoán thời gian còn lại của pin.</li>
+<li><strong>Classification:</strong> nhãn là một trong số hữu hạn lớp, câu hỏi dạng "thuộc loại nào". Model thường trả về xác suất cho từng lớp. Ví dụ: phân loại email spam, nhận dạng chữ số viết tay. Khi chỉ có hai lớp thì gọi là binary classification.</li>
 </ul>
-</div>
+<p>Phần lớn các khái niệm còn lại trên trang này được trình bày theo supervised learning, vì đây là dạng phổ biến nhất và là nền cho các trang sau trong tab.</p>
+<h2 id="du-lieu-feature-label-va-cach-chia-tap">Dữ liệu: feature, label và cách chia tập<a class="headerlink" href="#du-lieu-feature-label-va-cach-chia-tap" title="Permanent link">¶</a></h2>
+<h3 id="feature-va-label">Feature và label<a class="headerlink" href="#feature-va-label" title="Permanent link">¶</a></h3>
+<p>Mỗi mẫu dữ liệu (example) gồm các feature (đặc trưng đầu vào) và, với supervised learning, một label (nhãn, giá trị đúng cần dự đoán). Feature thường được gom thành một vector <span class="arithmatex">\(\mathbf{x} = (x_1, x_2, \ldots, x_n)\)</span>, label ký hiệu là <span class="arithmatex">\(y\)</span>, còn giá trị model dự đoán ký hiệu là <span class="arithmatex">\(\hat{y}\)</span>.</p>
+<p>Ví dụ bảng dữ liệu cho bài toán phát hiện board lỗi sau burn-in test:</p>
+<table>
+<thead>
+<tr>
+<th>Nhiệt độ cao nhất (°C)</th>
+<th>Dòng tiêu thụ (mA)</th>
+<th>Số lần reset</th>
+<th>Lỗi (label)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>72</td>
+<td>410</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>88</td>
+<td>530</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>75</td>
+<td>425</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Ba cột đầu là feature, cột cuối là label, mỗi hàng là một mẫu. Chất lượng model phụ thuộc trực tiếp vào việc feature có chứa thông tin liên quan tới label hay không, và nhãn có được gán đúng hay không.</p>
+<h3 id="tap-train-validation-va-test">Tập train, validation và test<a class="headerlink" href="#tap-train-validation-va-test" title="Permanent link">¶</a></h3>
+<p>Mục tiêu của ML là dự đoán đúng trên dữ liệu <strong>mới</strong>, chưa thấy khi huấn luyện. Vì vậy không thể đánh giá model trên chính dữ liệu đã dùng để huấn luyện nó. Dữ liệu ban đầu được chia thành ba tập rời nhau:</p>
+<table>
+<thead>
+<tr>
+<th>Tập</th>
+<th>Dùng để</th>
+<th>Tần suất sử dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Training set</td>
+<td>Huấn luyện, tức là tìm giá trị tham số</td>
+<td>Mỗi vòng huấn luyện</td>
+</tr>
+<tr>
+<td>Validation set</td>
+<td>Đánh giá trong quá trình phát triển, so sánh các lựa chọn (learning rate, feature, kiến trúc model)</td>
+<td>Sau mỗi lần thay đổi</td>
+</tr>
+<tr>
+<td>Test set</td>
+<td>Kiểm tra lần cuối sau khi đã chốt model</td>
+<td>Ít nhất có thể</td>
+</tr>
+</tbody>
+</table>
+<p>Khóa học Machine Learning Crash Course của Google minh họa một cách chia gồm 70% train, 15% validation và 15% test. Tỷ lệ cụ thể tùy kích thước dữ liệu; điều kiện quan trọng hơn là validation và test set đủ lớn để kết quả có ý nghĩa thống kê, và đại diện cho dữ liệu thực tế mà model sẽ gặp.</p>
+<p>Một số lỗi thường gặp khi chia dữ liệu:</p>
+<ul>
+<li><strong>Dùng test set để ra quyết định nhiều lần.</strong> Mỗi lần chỉnh model theo kết quả trên test set, model gián tiếp khớp với test set đó, và kết quả trên test set không còn phản ánh dữ liệu mới. Validation và test set bị "mòn" dần khi dùng lặp lại; cách khắc phục là bổ sung dữ liệu mới.</li>
+<li><strong>Mẫu trùng giữa các tập.</strong> Mẫu trong validation hoặc test set trùng với mẫu trong training set làm kết quả đánh giá cao hơn thực tế, nên cần loại bỏ.</li>
+<li><strong>Biến đổi dữ liệu không nhất quán.</strong> Mọi phép biến đổi feature áp dụng cho training set (ví dụ chuẩn hóa về cùng thang đo) phải được áp dụng y hệt cho validation set, test set và dữ liệu thực tế khi inference.</li>
+</ul>
+<h2 id="model-tham-so-va-hai-giai-oan">Model, tham số và hai giai đoạn<a class="headerlink" href="#model-tham-so-va-hai-giai-oan" title="Permanent link">¶</a></h2>
+<h3 id="model-va-tham-so">Model và tham số<a class="headerlink" href="#model-va-tham-so" title="Permanent link">¶</a></h3>
+<p>Model là một hàm <span class="arithmatex">\(f\)</span> nhận feature <span class="arithmatex">\(\mathbf{x}\)</span> và trả về dự đoán <span class="arithmatex">\(\hat{y}\)</span>. Dạng của hàm do kỹ sư chọn, còn hàm có các tham số (parameter) do thuật toán học. Với model tuyến tính, hai loại tham số là weight (trọng số) và bias (độ lệch):</p>
+<div class="arithmatex">\[
+\hat{y} = f(\mathbf{x}; \mathbf{w}, b) = w_1 x_1 + w_2 x_2 + \cdots + w_n x_n + b = \mathbf{w}^\top \mathbf{x} + b
+\]</div>
+<p>Weight <span class="arithmatex">\(w_i\)</span> cho biết feature <span class="arithmatex">\(x_i\)</span> ảnh hưởng tới dự đoán nhiều hay ít và theo chiều nào. Bias <span class="arithmatex">\(b\)</span> là giá trị dự đoán khi mọi feature bằng 0. Neural network (xem trang <a href="../neural-network/">Neural Network</a>) là sự ghép nối nhiều hàm dạng này với các hàm phi tuyến, nên có thể có từ hàng nghìn tới hàng tỷ tham số, nhưng nguyên lý học tham số vẫn giống trang này.</p>
+<p>Cần phân biệt tham số với hyperparameter (siêu tham số). Tham số do thuật toán tính ra trong quá trình huấn luyện. Hyperparameter là giá trị kỹ sư đặt trước khi huấn luyện để điều khiển quá trình đó, ví dụ learning rate, batch size, số epoch và hệ số regularization. Hyperparameter được chọn bằng cách thử nhiều giá trị và so sánh kết quả trên validation set.</p>
+<h3 id="training-va-inference">Training và inference<a class="headerlink" href="#training-va-inference" title="Permanent link">¶</a></h3>
+<p>Vòng đời của một model gồm hai giai đoạn:</p>
+<ul>
+<li><strong>Training (huấn luyện):</strong> model dự đoán trên dữ liệu có nhãn, hàm loss đo mức sai giữa dự đoán và nhãn, sau đó thuật toán tối ưu điều chỉnh tham số để giảm loss. Vòng lặp này chạy rất nhiều lần.</li>
+<li><strong>Inference (suy luận):</strong> model đã huấn luyện, với tham số cố định, nhận đầu vào mới không có nhãn và trả về dự đoán cho ứng dụng sử dụng.</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/ml-training-inference.svg" data-desc-position="bottom"><img alt="Training loop where the model predicts on labeled data, the loss compares predictions with labels and gradient descent updates parameters; inference where the trained model with fixed parameters predicts on new input" src="../img/ml-training-inference.svg"></a></p>
+<p>Hai giai đoạn có yêu cầu tài nguyên rất khác nhau. Training cần tính cả dự đoán lẫn gradient, lặp trên toàn bộ dữ liệu nhiều lần, nên thường chạy trên server có GPU. Inference chỉ cần tính dự đoán cho một hoặc vài mẫu, nên có thể chạy trên thiết bị nhúng. Việc đưa inference xuống thiết bị được trình bày ở tab Embedded, mục <a href="../../lnx_es/edge_ai/">Edge AI</a>.</p>
+<h2 id="ham-loss">Hàm loss<a class="headerlink" href="#ham-loss" title="Permanent link">¶</a></h2>
+<p>Hàm loss (hàm mất mát) là một con số đo mức sai của dự đoán so với nhãn. Loss bằng 0 khi dự đoán khớp hoàn toàn, và càng lớn khi dự đoán càng sai. Training thực chất là bài toán tìm tham số làm loss trung bình trên training set nhỏ nhất. Việc chọn hàm loss quyết định model "ưu tiên" tránh loại sai số nào.</p>
+<h3 id="loss-cho-regression">Loss cho regression<a class="headerlink" href="#loss-cho-regression" title="Permanent link">¶</a></h3>
+<p>Hai hàm loss thông dụng cho regression là mean squared error (MSE) và mean absolute error (MAE), với <span class="arithmatex">\(N\)</span> là số mẫu:</p>
+<div class="arithmatex">\[
+\text{MSE} = \frac{1}{N}\sum_{i=1}^{N}\left(y_i - \hat{y}_i\right)^2
+\qquad
+\text{MAE} = \frac{1}{N}\sum_{i=1}^{N}\left|y_i - \hat{y}_i\right|
+\]</div>
+<p>MSE bình phương sai số, nên một sai số lớn gấp đôi bị phạt gấp bốn lần. Hệ quả là model huấn luyện bằng MSE bị kéo về phía các điểm ngoại lai (outlier) nhiều hơn so với MAE. MSE phù hợp khi sai số lớn là đặc biệt nguy hiểm; MAE phù hợp khi dữ liệu có outlier không nên chi phối model. Căn bậc hai của MSE (RMSE) có cùng đơn vị với nhãn, nên thường được dùng để báo cáo kết quả.</p>
+<p>Ví dụ: nhãn là 50 °C, hai model dự đoán lần lượt 52 °C và 56 °C. Sai số bình phương là 4 và 36, sai số tuyệt đối là 2 và 6. Sai số gấp ba lần nhưng MSE gấp chín lần.</p>
+<h3 id="loss-cho-classification">Loss cho classification<a class="headerlink" href="#loss-cho-classification" title="Permanent link">¶</a></h3>
+<p>Với binary classification, model trả về xác suất <span class="arithmatex">\(\hat{y} \in (0, 1)\)</span> để mẫu thuộc lớp dương (nhãn <span class="arithmatex">\(y = 1\)</span>). Hàm loss thông dụng là cross-entropy, còn gọi là log loss:</p>
+<div class="arithmatex">\[
+L = -\frac{1}{N}\sum_{i=1}^{N}\Big[\, y_i \log \hat{y}_i + (1 - y_i)\log\left(1 - \hat{y}_i\right) \Big]
+\]</div>
+<p>Với mỗi mẫu, chỉ một trong hai số hạng khác 0. Nếu nhãn là 1, loss là <span class="arithmatex">\(-\log \hat{y}\)</span>: model dự đoán xác suất 0,99 thì loss xấp xỉ 0,01, dự đoán 0,01 thì loss xấp xỉ 4,6. Cross-entropy phạt rất nặng các dự đoán sai mà lại tự tin, điều mà MSE trên xác suất không làm được, vì sai số giữa hai xác suất luôn nằm trong khoảng 0 tới 1. Với nhiều lớp, công thức mở rộng thành tổng trên các lớp của <span class="arithmatex">\(-y_k \log \hat{y}_k\)</span>.</p>
+<h2 id="gradient-descent">Gradient descent<a class="headerlink" href="#gradient-descent" title="Permanent link">¶</a></h2>
+<h3 id="y-tuong">Ý tưởng<a class="headerlink" href="#y-tuong" title="Permanent link">¶</a></h3>
+<p>Coi loss là một hàm của các tham số. Với một tham số, đồ thị loss là một đường cong; với hai tham số, là một mặt cong như địa hình đồi núi. Gradient descent tìm điểm thấp của địa hình này theo cách của người đi xuống núi trong sương mù: tại vị trí hiện tại, xác định hướng dốc xuống nhất, bước một bước nhỏ theo hướng đó, rồi lặp lại.</p>
+<p>Các bước cụ thể:</p>
+<ol>
+<li>Khởi tạo tham số (với model tuyến tính có thể bắt đầu từ 0).</li>
+<li>Tính loss và gradient của loss theo từng tham số. Gradient là vector các đạo hàm riêng, chỉ hướng loss tăng nhanh nhất.</li>
+<li>Cập nhật mỗi tham số ngược hướng gradient, với độ dài bước tỷ lệ với learning rate.</li>
+<li>Lặp lại bước 2 và 3 cho tới khi loss không giảm thêm đáng kể. Khi đó model được coi là đã hội tụ (converge).</li>
+</ol>
+<p>Công thức cập nhật, với <span class="arithmatex">\(\eta\)</span> là learning rate:</p>
+<div class="arithmatex">\[
+w \leftarrow w - \eta \frac{\partial L}{\partial w}
+\qquad
+b \leftarrow b - \eta \frac{\partial L}{\partial b}
+\]</div>
+<p>Với model tuyến tính một feature và loss MSE, đạo hàm có dạng đơn giản:</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial w} = \frac{2}{N}\sum_{i=1}^{N}\left(\hat{y}_i - y_i\right)x_i
+\qquad
+\frac{\partial L}{\partial b} = \frac{2}{N}\sum_{i=1}^{N}\left(\hat{y}_i - y_i\right)
+\]</div>
+<p>Loss MSE của model tuyến tính là hàm lồi (convex), chỉ có một cực tiểu, nên gradient descent hội tụ về đúng cực tiểu toàn cục. Với neural network, mặt loss không lồi và có nhiều cực tiểu cục bộ; cách tính gradient cho mạng nhiều lớp (backpropagation) được trình bày ở trang <a href="../neural-network/">Neural Network</a>.</p>
+<h3 id="learning-rate">Learning rate<a class="headerlink" href="#learning-rate" title="Permanent link">¶</a></h3>
+<p>Learning rate quyết định độ dài mỗi bước. Learning rate quá nhỏ làm loss giảm rất chậm và cần rất nhiều vòng lặp. Learning rate quá lớn làm tham số nhảy qua lại quanh cực tiểu, hoặc vượt ra xa hơn sau mỗi bước khiến loss tăng mãi (phân kỳ). Bảng dưới là kết quả chạy gradient descent trên dữ liệu ở mục <a href="#vi-du-linear-regression">Ví dụ: linear regression</a> với ba giá trị learning rate:</p>
+<table>
+<thead>
+<tr>
+<th>Learning rate</th>
+<th>MSE sau 10 vòng</th>
+<th>MSE sau 100 vòng</th>
+<th>Nhận xét</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0,05</td>
+<td>196,25</td>
+<td>0,296</td>
+<td>Hội tụ chậm</td>
+</tr>
+<tr>
+<td>0,5</td>
+<td>0,288</td>
+<td>0,190</td>
+<td>Hội tụ nhanh, đạt cực tiểu 0,190</td>
+</tr>
+<tr>
+<td>1,0</td>
+<td>khoảng <span class="arithmatex">\(1{,}9 \times 10^{7}\)</span></td>
+<td>khoảng <span class="arithmatex">\(3{,}6 \times 10^{41}\)</span></td>
+<td>Phân kỳ</td>
+</tr>
+</tbody>
+</table>
+<p>Giá trị learning rate phù hợp phụ thuộc vào dữ liệu và thang đo của feature, nên là một hyperparameter cần thử nghiệm.</p>
+<h3 id="batch-sgd-va-epoch">Batch, SGD và epoch<a class="headerlink" href="#batch-sgd-va-epoch" title="Permanent link">¶</a></h3>
+<p>Tính gradient trên toàn bộ training set ở mỗi bước (full-batch gradient descent) cho hướng chính xác nhất, nhưng không khả thi khi dữ liệu có hàng trăm nghìn hay hàng triệu mẫu. Trong thực tế, mỗi bước cập nhật chỉ dùng một phần dữ liệu gọi là batch:</p>
+<table>
+<thead>
+<tr>
+<th>Cách làm</th>
+<th>Batch size</th>
+<th>Đặc điểm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full-batch gradient descent</td>
+<td>Toàn bộ <span class="arithmatex">\(N\)</span> mẫu</td>
+<td>Gradient chính xác, mỗi bước tốn kém</td>
+</tr>
+<tr>
+<td>Stochastic gradient descent (SGD)</td>
+<td>1 mẫu chọn ngẫu nhiên</td>
+<td>Mỗi bước rẻ, hướng đi rất nhiễu</td>
+</tr>
+<tr>
+<td>Mini-batch SGD</td>
+<td>Từ 2 tới <span class="arithmatex">\(N-1\)</span> mẫu</td>
+<td>Gradient là trung bình trên batch, cân bằng giữa hai cách trên; dùng phổ biến nhất</td>
+</tr>
+</tbody>
+</table>
+<p>Một epoch là một lượt đi qua toàn bộ training set. Với 1000 mẫu và batch size 100, mỗi epoch gồm 10 lần cập nhật tham số. Số epoch là hyperparameter: huấn luyện nhiều epoch hơn thường cho model tốt hơn trên training set, nhưng tốn thời gian hơn và có thể dẫn tới overfitting như mục sau. Các thuật toán tối ưu cải tiến từ SGD như momentum và Adam được trình bày ở trang <a href="../neural-network/">Neural Network</a>.</p>
+<h2 id="overfitting-underfitting-va-regularization">Overfitting, underfitting và regularization<a class="headerlink" href="#overfitting-underfitting-va-regularization" title="Permanent link">¶</a></h2>
+<h3 id="hai-kieu-that-bai">Hai kiểu thất bại<a class="headerlink" href="#hai-kieu-that-bai" title="Permanent link">¶</a></h3>
+<p>Model tốt là model khái quát hóa (generalize) được, tức là dự đoán đúng trên dữ liệu mới chứ không chỉ trên dữ liệu đã học. Có hai kiểu thất bại ngược nhau:</p>
+<ul>
+<li><strong>Underfitting:</strong> model quá đơn giản so với quy luật trong dữ liệu, nên sai nhiều ngay cả trên training set.</li>
+<li><strong>Overfitting:</strong> model quá phức tạp so với lượng dữ liệu, nên học thuộc cả nhiễu của training set. Loss trên training set rất thấp, nhưng loss trên validation set cao.</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/ml-fit-regimes.svg" data-desc-position="bottom"><img alt="Three models fitted to the same noisy data: a straight line that underfits, a smooth curve that fits the trend, and a high-degree polynomial that overfits by passing through every point" src="../img/ml-fit-regimes.svg"></a></p>
+<p>Hình trên là ba model cùng huấn luyện trên chín điểm dữ liệu có nhiễu. Đường thẳng không theo được dạng cong của dữ liệu. Đường bậc hai theo đúng xu hướng chung. Đa thức bậc tám đi qua đúng mọi điểm, loss trên training set bằng 0, nhưng dao động mạnh ở giữa và hai đầu, nên sẽ dự đoán sai cho điểm mới.</p>
+<p>Cách nhận biết trong thực tế là theo dõi đồng thời loss trên training set và validation set qua các epoch:</p>
+<table>
+<thead>
+<tr>
+<th>Hiện tượng</th>
+<th>Loss trên training set</th>
+<th>Loss trên validation set</th>
+<th>Hướng xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Underfitting</td>
+<td>Cao</td>
+<td>Cao</td>
+<td>Model phức tạp hơn, thêm feature, huấn luyện lâu hơn</td>
+</tr>
+<tr>
+<td>Vừa khớp</td>
+<td>Thấp</td>
+<td>Thấp, gần với training</td>
+<td>Giữ nguyên</td>
+</tr>
+<tr>
+<td>Overfitting</td>
+<td>Rất thấp</td>
+<td>Cao, hoặc bắt đầu tăng trong khi training vẫn giảm</td>
+<td>Thêm dữ liệu, model đơn giản hơn, regularization</td>
+</tr>
+</tbody>
+</table>
+<h3 id="regularization">Regularization<a class="headerlink" href="#regularization" title="Permanent link">¶</a></h3>
+<p>Regularization là nhóm kỹ thuật hạn chế overfitting bằng cách phạt độ phức tạp của model. Thay vì chỉ tối thiểu loss, quá trình huấn luyện tối thiểu loss cộng với một đại lượng đo độ phức tạp:</p>
+<div class="arithmatex">\[
+\text{minimize}\;\; L(\mathbf{w}, b) + \lambda \cdot \text{complexity}(\mathbf{w})
+\]</div>
+<p>Hệ số <span class="arithmatex">\(\lambda\)</span> (regularization rate) là hyperparameter điều chỉnh mức độ phạt. <span class="arithmatex">\(\lambda\)</span> lớn làm regularization mạnh, giảm nguy cơ overfitting nhưng có thể dẫn tới underfitting; <span class="arithmatex">\(\lambda = 0\)</span> tắt hoàn toàn regularization. Hai cách đo độ phức tạp thông dụng:</p>
+<ul>
+<li><strong>L2 regularization:</strong> độ phức tạp là tổng bình phương các weight, <span class="arithmatex">\(\sum_i w_i^2\)</span>. L2 đẩy các weight về gần 0, phạt nặng các weight lớn, nhưng không đẩy weight về đúng 0.</li>
+<li><strong>L1 regularization:</strong> độ phức tạp là tổng giá trị tuyệt đối các weight, <span class="arithmatex">\(\sum_i |w_i|\)</span>.</li>
+</ul>
+<p>Early stopping (dừng sớm) là một dạng regularization đơn giản: dừng huấn luyện khi loss trên validation set bắt đầu tăng, dù loss trên training set vẫn đang giảm. Cách này nhanh nhưng thường không cho kết quả tốt nhất. Ngoài các kỹ thuật trên, overfitting còn có thể giảm bằng cách thu thập thêm dữ liệu, hoặc chọn model đơn giản hơn và ít feature hơn. Các kỹ thuật riêng cho neural network như dropout được trình bày ở trang <a href="../neural-network/">Neural Network</a>.</p>
+<h2 id="anh-gia-model">Đánh giá model<a class="headerlink" href="#anh-gia-model" title="Permanent link">¶</a></h2>
+<p>Loss dùng để huấn luyện, nhưng không phải lúc nào cũng là thước đo dễ hiểu với người dùng. Đánh giá model dùng thêm các chỉ số (metric) gắn với ý nghĩa của bài toán, tính trên validation set hoặc test set.</p>
+<h3 id="confusion-matrix">Confusion matrix<a class="headerlink" href="#confusion-matrix" title="Permanent link">¶</a></h3>
+<p>Với binary classification, model trả về xác suất, sau đó so với một ngưỡng (classification threshold) để quyết định lớp: xác suất lớn hơn ngưỡng thì dự đoán là lớp dương (positive), ngược lại là lớp âm (negative). Kết quả trên một tập dữ liệu được tổng hợp thành confusion matrix gồm bốn ô:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Dự đoán dương</th>
+<th>Dự đoán âm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Thực tế dương</strong></td>
+<td>True positive (TP)</td>
+<td>False negative (FN)</td>
+</tr>
+<tr>
+<td><strong>Thực tế âm</strong></td>
+<td>False positive (FP)</td>
+<td>True negative (TN)</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ với bài toán phát hiện board lỗi, lớp dương là "lỗi": TP là board lỗi bị phát hiện, FN là board lỗi bị bỏ sót và xuất xưởng, FP là board tốt bị loại nhầm, TN là board tốt được cho qua. Bảng trên đặt hàng là giá trị thực tế và cột là dự đoán, giống quy ước của hàm <code>confusion_matrix</code> trong scikit-learn; một số tài liệu khác đặt ngược lại, nên cần đọc nhãn hàng và cột trước khi đọc số.</p>
+<h3 id="accuracy-precision-recall-va-f1">Accuracy, precision, recall và F1<a class="headerlink" href="#accuracy-precision-recall-va-f1" title="Permanent link">¶</a></h3>
+<p>Bốn chỉ số thông dụng được tính từ confusion matrix:</p>
+<table>
+<thead>
+<tr>
+<th>Chỉ số</th>
+<th>Công thức</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td><span class="arithmatex">\(\dfrac{TP + TN}{TP + TN + FP + FN}\)</span></td>
+<td>Tỷ lệ dự đoán đúng trên tổng số mẫu</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td><span class="arithmatex">\(\dfrac{TP}{TP + FP}\)</span></td>
+<td>Trong các mẫu model báo dương, bao nhiêu phần đúng là dương</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td><span class="arithmatex">\(\dfrac{TP}{TP + FN}\)</span></td>
+<td>Trong các mẫu thực sự dương, model phát hiện được bao nhiêu phần</td>
+</tr>
+<tr>
+<td>F1</td>
+<td><span class="arithmatex">\(2 \cdot \dfrac{\text{precision} \cdot \text{recall}}{\text{precision} + \text{recall}}\)</span></td>
+<td>Trung bình điều hòa của precision và recall</td>
+</tr>
+</tbody>
+</table>
+<p>Accuracy dễ gây hiểu sai khi dữ liệu mất cân bằng giữa các lớp (class-imbalanced). Xét 1000 board, trong đó 10 board lỗi:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>TP</th>
+<th>FN</th>
+<th>FP</th>
+<th>TN</th>
+<th>Accuracy</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A: luôn trả lời "không lỗi"</td>
+<td>0</td>
+<td>10</td>
+<td>0</td>
+<td>990</td>
+<td>99,0%</td>
+<td>không xác định</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>B: model đã huấn luyện</td>
+<td>8</td>
+<td>2</td>
+<td>20</td>
+<td>970</td>
+<td>97,8%</td>
+<td>28,6%</td>
+<td>80,0%</td>
+<td>42,1%</td>
+</tr>
+</tbody>
+</table>
+<p>Model A có accuracy cao hơn nhưng không phát hiện được board lỗi nào. Model B có accuracy thấp hơn nhưng phát hiện 8 trên 10 board lỗi, đổi lại loại nhầm 20 board tốt. Với dữ liệu mất cân bằng, precision, recall và F1 phản ánh chất lượng model tốt hơn accuracy.</p>
+<p>Precision và recall thường đánh đổi nhau thông qua ngưỡng. Tăng ngưỡng làm model chỉ báo dương khi rất chắc chắn, nên FP giảm (precision tăng) nhưng FN tăng (recall giảm); giảm ngưỡng thì ngược lại. Ngưỡng 0,5 không phải lúc nào cũng phù hợp. Chọn ngưỡng dựa trên chi phí của từng loại lỗi: với phát hiện board lỗi, bỏ sót một board lỗi (FN) thường tốn kém hơn loại nhầm một board tốt (FP), nên ưu tiên recall.</p>
+<h3 id="chi-so-cho-regression">Chỉ số cho regression<a class="headerlink" href="#chi-so-cho-regression" title="Permanent link">¶</a></h3>
+<p>Với regression, các chỉ số thông dụng là MAE và RMSE ở mục <a href="#ham-loss">Hàm loss</a>. Cả hai có cùng đơn vị với nhãn nên dễ diễn giải, ví dụ "sai số trung bình 1,2 °C". RMSE nhạy với sai số lớn hơn MAE, vì cùng lý do MSE nhạy với outlier.</p>
+<h2 id="vi-du-linear-regression">Ví dụ: linear regression<a class="headerlink" href="#vi-du-linear-regression" title="Permanent link">¶</a></h2>
+<p>Ví dụ này dự đoán nhiệt độ SoC từ tải CPU bằng một model tuyến tính một feature. Dữ liệu là số liệu giả lập để minh họa, không đo từ thiết bị thật:</p>
+<table>
+<thead>
+<tr>
+<th>Tải CPU (%)</th>
+<th>0</th>
+<th>20</th>
+<th>40</th>
+<th>60</th>
+<th>80</th>
+<th>100</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nhiệt độ (°C)</td>
+<td>41</td>
+<td>46</td>
+<td>52</td>
+<td>57</td>
+<td>61</td>
+<td>67</td>
+</tr>
+</tbody>
+</table>
+<p>Feature được đổi về thang 0 tới 1 (<span class="arithmatex">\(x\)</span> = tải CPU / 100) để learning rate dễ chọn hơn, đây là một dạng chuẩn hóa feature. Model là <span class="arithmatex">\(\hat{y} = w x + b\)</span>, loss là MSE, tham số khởi tạo <span class="arithmatex">\(w = b = 0\)</span>, learning rate <span class="arithmatex">\(\eta = 0{,}5\)</span>.</p>
+<p>Ở vòng lặp đầu tiên, mọi dự đoán bằng 0 nên MSE là 2993,3. Gradient tính theo công thức ở mục <a href="#gradient-descent">Gradient descent</a> là <span class="arithmatex">\(\partial L / \partial w = -60\)</span> và <span class="arithmatex">\(\partial L / \partial b = -108\)</span>. Sau khi cập nhật, <span class="arithmatex">\(w = 0 - 0{,}5 \times (-60) = 30\)</span> và <span class="arithmatex">\(b = 0 - 0{,}5 \times (-108) = 54\)</span>. Tiếp tục lặp:</p>
+<table>
+<thead>
+<tr>
+<th>Vòng lặp</th>
+<th><span class="arithmatex">\(w\)</span></th>
+<th><span class="arithmatex">\(b\)</span></th>
+<th>MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 (khởi tạo)</td>
+<td>0</td>
+<td>0</td>
+<td>2993,3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>30,0</td>
+<td>54,0</td>
+<td>227,3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>22,0</td>
+<td>39,0</td>
+<td>17,8</td>
+</tr>
+<tr>
+<td>3</td>
+<td>24,43</td>
+<td>43,0</td>
+<td>1,86</td>
+</tr>
+<tr>
+<td>10</td>
+<td>24,81</td>
+<td>41,64</td>
+<td>0,288</td>
+</tr>
+<tr>
+<td>100</td>
+<td>25,71</td>
+<td>41,14</td>
+<td>0,190</td>
+</tr>
+</tbody>
+</table>
+<p>Sau khoảng 100 vòng, tham số không còn thay đổi đáng kể và trùng với nghiệm tính trực tiếp bằng phương pháp bình phương tối thiểu (<span class="arithmatex">\(w \approx 25{,}71\)</span>, <span class="arithmatex">\(b \approx 41{,}14\)</span>). Diễn giải: khi tải CPU bằng 0, nhiệt độ dự đoán khoảng 41,1 °C, và mỗi 10% tải tăng thêm khoảng 2,6 °C. Ở giai đoạn inference, với tải 50% (<span class="arithmatex">\(x = 0{,}5\)</span>), model dự đoán <span class="arithmatex">\(\hat{y} = 25{,}71 \times 0{,}5 + 41{,}14 \approx 54{,}0\)</span> °C.</p>
+<p>Đoạn code Python dưới đây (dùng NumPy) cho ra các số trong bảng:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">100</span><span class="p">])</span> <span class="o">/</span> <span class="mf">100.0</span>   <span class="c1"># CPU load, scaled to 0..1</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">41</span><span class="p">,</span> <span class="mi">46</span><span class="p">,</span> <span class="mi">52</span><span class="p">,</span> <span class="mi">57</span><span class="p">,</span> <span class="mi">61</span><span class="p">,</span> <span class="mi">67</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">w</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">lr</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">101</span><span class="p">):</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">err</span> <span class="o">=</span> <span class="p">(</span><span class="n">w</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span> <span class="o">-</span> <span class="n">y</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">grad_w</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">err</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">grad_b</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">err</span><span class="p">)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">w</span> <span class="o">-=</span> <span class="n">lr</span> <span class="o">*</span> <span class="n">grad_w</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">b</span> <span class="o">-=</span> <span class="n">lr</span> <span class="o">*</span> <span class="n">grad_b</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">w</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">b</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span>   <span class="c1"># ~25.71 ~41.14 ~0.190</span>
+</code></pre></div>
+<p>Vì dữ liệu chỉ có 6 mẫu, mỗi vòng lặp ở đây dùng toàn bộ dữ liệu (full-batch), nên một vòng lặp cũng là một epoch.</p>
+<h2 id="vi-du-logistic-regression">Ví dụ: logistic regression<a class="headerlink" href="#vi-du-logistic-regression" title="Permanent link">¶</a></h2>
+<p>Logistic regression là model tuyến tính cho binary classification. Model tính một tổng có trọng số như linear regression, sau đó đưa qua hàm sigmoid để được một xác suất trong khoảng 0 tới 1:</p>
+<div class="arithmatex">\[
+z = \mathbf{w}^\top \mathbf{x} + b
+\qquad
+\hat{y} = \sigma(z) = \frac{1}{1 + e^{-z}}
+\]</div>
+<p>Hàm sigmoid ánh xạ <span class="arithmatex">\(z\)</span> rất âm về gần 0, <span class="arithmatex">\(z = 0\)</span> về đúng 0,5, và <span class="arithmatex">\(z\)</span> rất dương về gần 1. Logistic regression được huấn luyện bằng cross-entropy (log loss) ở mục <a href="#ham-loss">Hàm loss</a> và gradient descent, thường kèm regularization: không có regularization, khi có nhiều feature model có xu hướng đẩy weight lớn mãi để xác suất tiến sát 0 hoặc 1 trên training set.</p>
+<p>Xét bài toán dự đoán board có lỗi trong burn-in test từ nhiệt độ cao nhất <span class="arithmatex">\(T\)</span> (°C). Giả sử sau huấn luyện, model có <span class="arithmatex">\(w = 0{,}5\)</span> và <span class="arithmatex">\(b = -40\)</span> (số liệu giả lập), tức là <span class="arithmatex">\(z = 0{,}5\,T - 40\)</span>:</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(T\)</span> (°C)</th>
+<th><span class="arithmatex">\(z\)</span></th>
+<th>Xác suất lỗi <span class="arithmatex">\(\hat{y}\)</span></th>
+<th>Loss nếu nhãn thật là 1</th>
+<th>Loss nếu nhãn thật là 0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>70</td>
+<td>−5,0</td>
+<td>0,007</td>
+<td>5,007</td>
+<td>0,007</td>
+</tr>
+<tr>
+<td>80</td>
+<td>0</td>
+<td>0,500</td>
+<td>0,693</td>
+<td>0,693</td>
+</tr>
+<tr>
+<td>85</td>
+<td>2,5</td>
+<td>0,924</td>
+<td>0,079</td>
+<td>2,579</td>
+</tr>
+<tr>
+<td>90</td>
+<td>5,0</td>
+<td>0,993</td>
+<td>0,007</td>
+<td>5,007</td>
+</tr>
+</tbody>
+</table>
+<p>Với ngưỡng 0,5, model dự đoán board lỗi khi <span class="arithmatex">\(T &gt; 80\)</span> °C. Đường ranh giới <span class="arithmatex">\(z = 0\)</span> được gọi là decision boundary. Cột loss cho thấy tính chất của cross-entropy: ở <span class="arithmatex">\(T = 85\)</span> °C, nếu board thực tế không lỗi thì loss là 2,579, lớn hơn khoảng 33 lần so với loss 0,079 khi board thực tế lỗi, vì model đã dự đoán sai với độ tự tin 92,4%.</p>
+<p>Neuron nhân tạo trong neural network có cấu tạo giống hệt logistic regression: tổng có trọng số, cộng bias, rồi qua một hàm kích hoạt. Trang <a href="../neural-network/">Neural Network</a> bắt đầu từ điểm này.</p>
 <h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">¶</a></h2>
 <ul>
+<li><a href="../">Tổng quan về AI</a>: phân biệt AI, machine learning, deep learning và lộ trình đọc của tab</li>
+<li><a href="../neural-network/">Neural Network</a>: trang tiếp theo trong lộ trình đọc</li>
 <li><a href="../../math_physics/linear_algebra/">Linear Algebra</a> (Notes)</li>
 <li><a href="../../math_physics/probability/">Probability &amp; Statistics</a> (Notes)</li>
+<li><a href="../../lnx_es/edge_ai/">Tổng quan về Edge AI</a> (Embedded): chạy inference trên thiết bị nhúng</li>
+</ul>
+<h2 id="tai-lieu-tham-khao">Tài liệu tham khảo<a class="headerlink" href="#tai-lieu-tham-khao" title="Permanent link">¶</a></h2>
+<ul>
+<li>Mitchell, T. M., <a href="https://www.cs.cmu.edu/~tom/book.html">Machine Learning</a>, McGraw Hill, 1997</li>
+<li>Vidal, J. M., <a href="https://jmvidal.cse.sc.edu/talks/mlintro/learningprob.html">Learning means improving with experience</a>: slide trích định nghĩa học (E, T, P) của Mitchell</li>
+<li><a href="https://d2l.ai/chapter_introduction">Dive into Deep Learning: Introduction</a>: các loại bài toán học máy</li>
+<li>Google for Developers, Machine Learning Crash Course:<ul>
+<li><a href="https://developers.google.com/machine-learning/crash-course/linear-regression/loss">Linear regression: Loss</a></li>
+<li><a href="https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent">Linear regression: Gradient descent</a></li>
+<li><a href="https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters">Linear regression: Hyperparameters</a></li>
+<li><a href="https://developers.google.com/machine-learning/crash-course/logistic-regression/sigmoid-function">Logistic regression: Calculating a probability with the sigmoid function</a></li>
+<li><a href="https://developers.google.com/machine-learning/crash-course/logistic-regression/loss-regularization">Logistic regression: Loss and regularization</a></li>
+<li><a href="https://developers.google.com/machine-learning/crash-course/classification/thresholding">Classification: Thresholds and the confusion matrix</a></li>
+<li><a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall">Classification: Accuracy, recall, precision, and related metrics</a></li>
+<li><a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets">Datasets: Dividing the original dataset</a></li>
+<li><a href="https://developers.google.com/machine-learning/crash-course/overfitting/model-complexity">Overfitting: Model complexity</a></li>
+<li><a href="https://developers.google.com/machine-learning/crash-course/overfitting/regularization">Overfitting: L2 regularization</a></li>
+</ul>
+</li>
+<li>scikit-learn, <a href="https://scikit-learn.org/stable/modules/model_evaluation.html">Metrics and scoring: quantifying the quality of predictions</a>, scikit-learn 1.10.0</li>
 </ul>
 
 
@@ -15764,7 +16959,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 21, 2026 09:05:29 UTC">December 21, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 10:45:42 UTC">December 28, 2026</span>
   </span>
 
     
