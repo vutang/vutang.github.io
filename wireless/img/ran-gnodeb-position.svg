@@ -1,0 +1,77 @@
+<svg role="img" viewBox="0 0 760 462" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans, sans-serif">
+  <title>A gNodeB serves three cells with UEs over the NR-Uu radio interface and connects to the 5G Core over the NG interface; the core connects to a data network over N6</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="440" rx="8" fill="#ffffff"/>
+
+  <!-- RAN boundary -->
+  <rect x="16" y="16" width="440" height="408" rx="14" fill="none" stroke="#7d8fb3" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="32" y="44" font-size="15" font-weight="700" fill="#2f5d9e">RAN (radio access network)</text>
+
+  <!-- Cells -->
+  <polygon points="184,120 236,150 236,210 184,240 132,210 132,150" fill="#dbe7f7" stroke="#7d8fb3" stroke-width="1.5"/>
+  <polygon points="288,120 340,150 340,210 288,240 236,210 236,150" fill="#dff0e6" stroke="#7d8fb3" stroke-width="1.5"/>
+  <polygon points="236,210 288,240 288,300 236,330 184,300 184,240" fill="#f7e9d3" stroke="#7d8fb3" stroke-width="1.5"/>
+  <text x="162" y="204" font-size="13" font-weight="700" text-anchor="middle" fill="#2f5d9e">Cell 2</text>
+  <text x="310" y="204" font-size="13" font-weight="700" text-anchor="middle" fill="#2e7d4f">Cell 3</text>
+  <text x="209" y="272" font-size="13" font-weight="700" text-anchor="middle" fill="#6e4508">Cell 1</text>
+
+  <!-- NR-Uu links -->
+  <g stroke="#2f5d9e" stroke-width="2" stroke-dasharray="6 4">
+    <line x1="236" y1="210" x2="160" y2="148"/>
+    <line x1="236" y1="210" x2="312" y2="148"/>
+    <line x1="236" y1="210" x2="236" y2="296"/>
+  </g>
+
+  <!-- UEs -->
+  <g fill="#ffffff" stroke="#1f2d3d" stroke-width="1.5">
+    <rect x="150" y="128" width="14" height="22" rx="3"/>
+    <rect x="304" y="128" width="14" height="22" rx="3"/>
+    <rect x="229" y="296" width="14" height="22" rx="3"/>
+  </g>
+  <text x="130" y="140" font-size="13" fill="#1f2d3d">UE</text>
+  <text x="324" y="140" font-size="13" fill="#1f2d3d">UE</text>
+  <text x="248" y="312" font-size="13" fill="#1f2d3d">UE</text>
+
+  <!-- gNodeB -->
+  <rect x="198" y="194" width="76" height="32" rx="6" fill="#1f2d3d"/>
+  <text x="236" y="215" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">gNodeB</text>
+
+  <!-- NG link -->
+  <line x1="274" y1="210" x2="556" y2="210" stroke="#475569" stroke-width="3" marker-end="url(#arr)"/>
+  <text x="508" y="196" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2d3d">NG</text>
+  <text x="506" y="232" font-size="13" text-anchor="middle" fill="#2c3a42">gNodeB - 5GC</text>
+
+  <!-- 5G Core -->
+  <rect x="560" y="150" width="184" height="120" rx="12" fill="#fbe3c4" stroke="#b7791f" stroke-width="2"/>
+  <text x="652" y="180" font-size="15" font-weight="700" text-anchor="middle" fill="#6e4508">5G Core (5GC)</text>
+  <g fill="#ffffff" stroke="#b7791f" stroke-width="1">
+    <rect x="572" y="210" width="50" height="28" rx="6"/>
+    <rect x="628" y="210" width="50" height="28" rx="6"/>
+    <rect x="684" y="210" width="50" height="28" rx="6"/>
+  </g>
+  <g font-size="13" font-weight="700" text-anchor="middle" fill="#6e4508">
+    <text x="597" y="229">AMF</text>
+    <text x="653" y="229">SMF</text>
+    <text x="709" y="229">UPF</text>
+  </g>
+
+  <!-- Data network -->
+  <rect x="560" y="30" width="184" height="62" rx="12" fill="#e8eef8" stroke="#2f5d9e" stroke-width="2"/>
+  <text x="652" y="58" font-size="15" font-weight="700" text-anchor="middle" fill="#2f5d9e">Data network (DN)</text>
+  <text x="652" y="78" font-size="13" text-anchor="middle" fill="#2c3a42">e.g. Internet</text>
+  <line x1="652" y1="148" x2="652" y2="94" stroke="#475569" stroke-width="3" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="664" y="126" font-size="14" font-weight="700" fill="#1f2d3d">N6</text>
+
+  <!-- Legend -->
+  <line x1="500" y1="338" x2="548" y2="338" stroke="#2f5d9e" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="560" y="343" font-size="13" fill="#1f2d3d">NR-Uu (radio interface)</text>
+  <line x1="500" y1="368" x2="548" y2="368" stroke="#475569" stroke-width="3"/>
+  <text x="560" y="373" font-size="13" fill="#1f2d3d">NG (to 5G Core)</text>
+  <polygon points="524,388 536,395 536,409 524,416 512,409 512,395" fill="#dbe7f7" stroke="#7d8fb3" stroke-width="1.5"/>
+  <text x="560" y="407" font-size="13" fill="#1f2d3d">Cell (coverage area)</text>
+<text id="wm" x="751.2" y="455.4" text-anchor="end" font-size="11" font-family="DejaVu Sans, sans-serif" style="fill:#888;fill-opacity:0.55">note.vutang.dev</text>
+</svg>
