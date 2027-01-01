@@ -12,10 +12,10 @@
         <link rel="canonical" href="https://note.vutang.dev/ai/llm/">
       
       
-        <link rel="prev" href="../architectures/">
+        <link rel="prev" href="../">
       
       
-        <link rel="next" href="../concepts-to-usage/">
+        <link rel="next" href="../strengths-limits/">
       
       
         
@@ -26,7 +26,7 @@
     
     
       
-        <title>Large Language Model (WIP) - Vu Tang's Docs</title>
+        <title>Cơ chế hoạt động của LLM (WIP) - Vu Tang's Docs</title>
       
     
     
@@ -72,7 +72,7 @@
     
   
 <meta property="og:type" content="website">
-<meta property="og:title" content="Large Language Model (WIP) - Vu Tang's Docs">
+<meta property="og:title" content="Cơ chế hoạt động của LLM (WIP) - Vu Tang's Docs">
 <meta property="og:description" content="Technical notes on embedded Linux, kernel drivers, FPGA and programming.">
 <meta property="og:image" content="https://note.vutang.dev/assets/images/social/ai/llm.png">
 <meta property="og:image:type" content="image/png">
@@ -80,7 +80,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://note.vutang.dev/ai/llm/">
 <meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:title" content="Large Language Model (WIP) - Vu Tang's Docs">
+<meta property="twitter:title" content="Cơ chế hoạt động của LLM (WIP) - Vu Tang's Docs">
 <meta property="twitter:description" content="Technical notes on embedded Linux, kernel drivers, FPGA and programming.">
 <meta property="twitter:image" content="https://note.vutang.dev/assets/images/social/ai/llm.png">
 <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
@@ -112,7 +112,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#large-language-model" class="md-skip">
+        <a href="#co-che-hoat-ong-cua-llm" class="md-skip">
           Skip to content
         </a>
       
@@ -145,7 +145,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Large Language Model (WIP)
+              Cơ chế hoạt động của LLM (WIP)
             
           </span>
         </div>
@@ -12749,6 +12749,590 @@
                 
   
   
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_9_2" id="__nav_9_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hiểu LLM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Hiểu LLM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cơ chế hoạt động của LLM (WIP)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cơ chế hoạt động của LLM (WIP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strengths-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Điểm mạnh và điểm yếu của LLM (WIP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_3">
+        
+          
+          <label class="md-nav__link" for="__nav_9_3" id="__nav_9_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Làm việc với LLM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Làm việc với LLM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prompt-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prompt và context (WIP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rag-tools-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG, tool use, agent và MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verification-risks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kiểm chứng đầu ra và rủi ro (WIP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_4">
+        
+          
+          <label class="md-nav__link" for="__nav_9_4" id="__nav_9_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Áp dụng cho kỹ sư
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Áp dụng cho kỹ sư
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coding-with-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viết và review code với AI (WIP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs-debug-with-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Đọc tài liệu và debug với AI (WIP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../automation-with-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tự động hóa quy trình với AI (WIP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../choosing-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chọn công cụ AI (WIP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Thuật ngữ AI (WIP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_6">
+        
+          
+          <label class="md-nav__link" for="__nav_9_6" id="__nav_9_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nền tảng (tùy chọn)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Nền tảng (tùy chọn)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
   
   
     <li class="md-nav__item">
@@ -12801,171 +13385,9 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../architectures/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Kiến trúc mạng: CNN, RNN, Transformer (WIP)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
+          </ul>
+        </nav>
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Large Language Model (WIP)
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Large Language Model (WIP)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
-      
-        <li class="md-nav__item">
-  <a href="#lien-quan" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Liên quan
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../concepts-to-usage/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Từ khái niệm tới sử dụng
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../glossary/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Thuật ngữ AI (WIP)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -15719,30 +16141,30 @@
   
 
 
-<h1 id="large-language-model">Large Language Model<a class="headerlink" href="#large-language-model" title="Permanent link">¶</a></h1>
-<p>Trang này trình bày large language model (LLM): cách văn bản được chuyển thành token và embedding, cách model sinh văn bản từng token một, các giai đoạn huấn luyện từ pretraining tới fine-tuning và RLHF, các tham số khi sinh văn bản, và các giới hạn của LLM.</p>
+<h1 id="co-che-hoat-ong-cua-llm">Cơ chế hoạt động của LLM<a class="headerlink" href="#co-che-hoat-ong-cua-llm" title="Permanent link">¶</a></h1>
+<p>Trang này trình bày cơ chế hoạt động của large language model (LLM) ở mức đủ để giải thích các hành vi mà người dùng gặp hằng ngày, không đi vào cách huấn luyện model. Mỗi khái niệm được gắn với một hiện tượng cụ thể: giới hạn độ dài và chi phí, model quên phần đầu hội thoại dài, câu trả lời thay đổi giữa các lần hỏi, model không biết thông tin mới, và model trả lời sai với giọng chắc chắn.</p>
 <div class="admonition todo">
 <p class="admonition-title">Trang chưa hoàn thành</p>
 <p>Dàn ý dự kiến:</p>
 <ul>
-<li>Language model là gì: dự đoán token tiếp theo</li>
-<li>Tokenization: token, vocabulary, byte pair encoding</li>
-<li>Embedding và biểu diễn ngữ nghĩa bằng vector</li>
-<li>Context window và giới hạn độ dài đầu vào</li>
-<li>Pretraining trên dữ liệu lớn</li>
-<li>Fine-tuning và instruction tuning</li>
-<li>RLHF và các phương pháp căn chỉnh (alignment)</li>
-<li>Sinh văn bản: sampling, temperature, top-p</li>
-<li>Kích thước model: số tham số, quantization ở mức khái niệm</li>
-<li>Giới hạn: hallucination, kiến thức có mốc thời gian (knowledge cutoff), thiên lệch</li>
-<li>Model đa phương thức (multimodal)</li>
+<li>Dự đoán token tiếp theo: LLM sinh văn bản từng token, mỗi bước chọn theo phân bố xác suất</li>
+<li>Token và tokenization: đơn vị model đọc và tính phí, vì sao tiếng Việt và code tốn token khác tiếng Anh</li>
+<li>Context window: model chỉ thấy nội dung trong context của lần gọi hiện tại, không có trí nhớ giữa các lần gọi; hệ quả với hội thoại dài</li>
+<li>Sampling và temperature: vì sao cùng câu hỏi cho câu trả lời khác nhau</li>
+<li>Transformer và attention ở mức trực quan (một đoạn ngắn, không công thức)</li>
+<li>Quá trình tạo ra một LLM ở mức tổng quan: pretraining, instruction tuning, RLHF, và ảnh hưởng tới hành vi (giọng văn, xu hướng chiều người dùng)</li>
+<li>Knowledge cutoff: model không biết sự kiện sau thời điểm thu thập dữ liệu</li>
+<li>Hallucination: nguyên nhân từ cơ chế sinh văn bản</li>
+<li>Reasoning model: model suy luận nhiều bước trước khi trả lời, khi nào có lợi</li>
+<li>Model đa phương thức (multimodal): đọc ảnh, sơ đồ, ảnh chụp màn hình</li>
 <li>Tài liệu tham khảo</li>
 </ul>
 </div>
 <h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">¶</a></h2>
 <ul>
-<li><a href="../architectures/">Kiến trúc mạng: CNN, RNN, Transformer</a></li>
-<li><a href="../concepts-to-usage/">Từ khái niệm tới sử dụng</a></li>
+<li><a href="../prompt-context/">Prompt và context</a></li>
+<li><a href="../strengths-limits/">Điểm mạnh và điểm yếu của LLM</a></li>
+<li><a href="../neural-network/">Neural Network</a>: nền tảng cho ai muốn tìm hiểu sâu hơn</li>
 </ul>
 
 
@@ -15766,7 +16188,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 21, 2026 09:05:29 UTC">December 21, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 1, 2027 00:16:30 UTC">January 1, 2027</span>
   </span>
 
     
@@ -15815,7 +16237,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer">
         
           
-          <a href="../architectures/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Kiến trúc mạng: CNN, RNN, Transformer (WIP)">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -15825,20 +16247,20 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Kiến trúc mạng: CNN, RNN, Transformer (WIP)
+                Overview
               </div>
             </div>
           </a>
         
         
           
-          <a href="../concepts-to-usage/" class="md-footer__link md-footer__link--next" aria-label="Next: Từ khái niệm tới sử dụng">
+          <a href="../strengths-limits/" class="md-footer__link md-footer__link--next" aria-label="Next: Điểm mạnh và điểm yếu của LLM (WIP)">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Từ khái niệm tới sử dụng
+                Điểm mạnh và điểm yếu của LLM (WIP)
               </div>
             </div>
             <div class="md-footer__button md-icon">
