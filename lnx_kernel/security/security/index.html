@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Các cơ chế bảo mật trong Linux kernel: capabilities, Linux Security Module (LSM), SELinux, AppArmor và seccomp.">
+        <meta name="description" content="Các cơ chế bảo mật trong Linux kernel: credential của task, capabilities, khung Linux Security Module (LSM) và stacking, SELinux, AppArmor, Smack, Yama, Landlock, seccomp và các tùy chọn gia cố kernel.">
       
       
         <meta name="author" content="Vu Tang">
@@ -73,7 +73,7 @@
   
 <meta property="og:type" content="website">
 <meta property="og:title" content="Security Subsystem - Vu Tang's Docs">
-<meta property="og:description" content="Các cơ chế bảo mật trong Linux kernel: capabilities, Linux Security Module (LSM), SELinux, AppArmor và seccomp.">
+<meta property="og:description" content="Các cơ chế bảo mật trong Linux kernel: credential của task, capabilities, khung Linux Security Module (LSM) và stacking, SELinux, AppArmor, Smack, Yama, Landlock, seccomp và các tùy chọn gia cố kernel.">
 <meta property="og:image" content="https://note.vutang.dev/assets/images/social/lnx_kernel/security/security.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -81,7 +81,7 @@
 <meta property="og:url" content="https://note.vutang.dev/lnx_kernel/security/security/">
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:title" content="Security Subsystem - Vu Tang's Docs">
-<meta property="twitter:description" content="Các cơ chế bảo mật trong Linux kernel: capabilities, Linux Security Module (LSM), SELinux, AppArmor và seccomp.">
+<meta property="twitter:description" content="Các cơ chế bảo mật trong Linux kernel: credential của task, capabilities, khung Linux Security Module (LSM) và stacking, SELinux, AppArmor, Smack, Yama, Landlock, seccomp và các tùy chọn gia cố kernel.">
 <meta property="twitter:image" content="https://note.vutang.dev/assets/images/social/lnx_kernel/security/security.png">
 <link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
@@ -6429,7 +6429,7 @@
   <span class="md-ellipsis">
     
   
-    Security Subsystem (WIP)
+    Security Subsystem
   
 
     
@@ -6447,7 +6447,7 @@
   <span class="md-ellipsis">
     
   
-    Security Subsystem (WIP)
+    Security Subsystem
   
 
     
@@ -6473,10 +6473,282 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#cac-lop-kiem-tra-quyen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Các lớp kiểm tra quyền
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#credential-cua-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Credential của task
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Credential của task">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cau-truc-struct-cred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cấu trúc struct cred
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quy-tac-thay-oi-credential" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quy tắc thay đổi credential
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capabilities
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Capabilities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tach-quyen-root" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tách quyền root
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nam-tap-capability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Năm tập capability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bien-oi-khi-execve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Biến đổi khi execve()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kiem-tra-capability-trong-kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra capability trong kernel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#khung-linux-security-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khung Linux Security Module
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Khung Linux Security Module">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hook-va-security-blob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hook và security blob
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stacking-va-thu-tu-khoi-tao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stacking và thứ tự khởi tạo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cac-lsm-thuong-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Các LSM thường gặp
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seccomp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seccomp
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Seccomp">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mode-strict-va-mode-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mode strict và mode filter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cac-action-tra-ve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Các action trả về
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vi-du-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ filter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gia-co-kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gia cố kernel
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gia cố kernel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cac-nhom-bien-phap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Các nhóm biện pháp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tuy-chon-kconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tùy chọn Kconfig
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sysctl-va-tham-so-boot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sysctl và tham số boot
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
         Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tài liệu tham khảo
       
     </span>
   </a>
@@ -16112,10 +16384,282 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#cac-lop-kiem-tra-quyen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Các lớp kiểm tra quyền
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#credential-cua-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Credential của task
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Credential của task">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cau-truc-struct-cred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cấu trúc struct cred
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quy-tac-thay-oi-credential" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quy tắc thay đổi credential
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capabilities
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Capabilities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tach-quyen-root" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tách quyền root
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nam-tap-capability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Năm tập capability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bien-oi-khi-execve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Biến đổi khi execve()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kiem-tra-capability-trong-kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra capability trong kernel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#khung-linux-security-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khung Linux Security Module
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Khung Linux Security Module">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hook-va-security-blob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hook và security blob
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stacking-va-thu-tu-khoi-tao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stacking và thứ tự khởi tạo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cac-lsm-thuong-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Các LSM thường gặp
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seccomp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seccomp
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Seccomp">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mode-strict-va-mode-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mode strict và mode filter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cac-action-tra-ve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Các action trả về
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vi-du-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ filter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gia-co-kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gia cố kernel
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gia cố kernel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cac-nhom-bien-phap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Các nhóm biện pháp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tuy-chon-kconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tùy chọn Kconfig
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sysctl-va-tham-so-boot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sysctl và tham số boot
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
         Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tài liệu tham khảo
       
     </span>
   </a>
@@ -16168,16 +16712,668 @@
 
 
 <h1 id="security-subsystem">Security Subsystem<a class="headerlink" href="#security-subsystem" title="Permanent link">¶</a></h1>
-<p>Trang này trình bày các cơ chế bảo mật xét như subsystem của kernel.</p>
-<div class="admonition todo">
-<p class="admonition-title">Trang chưa hoàn thành</p>
-<p>Các phần còn thiếu: credential của task và capabilities, khung Linux Security Module (LSM) và các hook, các LSM thường gặp (SELinux, AppArmor, Smack, Yama, Landlock), seccomp và seccomp-bpf, các tùy chọn gia cố kernel (kernel hardening).</p>
-</div>
+<p>Trang này trình bày các cơ chế bảo mật xét như subsystem của kernel, theo thứ tự: các lớp kiểm tra quyền trên đường đi của một system call, credential của task (<code>struct cred</code>), capabilities, khung Linux Security Module (LSM) với cơ chế hook và stacking, các LSM thường gặp, seccomp và seccomp-bpf, cuối cùng là các tùy chọn gia cố kernel (kernel hardening) thường dùng trên thiết bị nhúng. Mã nguồn tham chiếu Linux 6.18. Cách dùng capabilities và seccomp để cô lập container nằm ở <a href="../../../virtualization/container/internals/">Container Internals</a>; secure boot và TrustZone nằm ở tab Security.</p>
+<h2 id="cac-lop-kiem-tra-quyen">Các lớp kiểm tra quyền<a class="headerlink" href="#cac-lop-kiem-tra-quyen" title="Permanent link">¶</a></h2>
+<p>Khi một process yêu cầu kernel làm việc gì đó, quyết định cho phép hay từ chối không do một cơ chế duy nhất đưa ra. Kernel xếp nhiều lớp kiểm tra nối tiếp nhau, và chỉ cần một lớp từ chối là system call thất bại.</p>
+<table>
+<thead>
+<tr>
+<th>Lớp</th>
+<th>Câu hỏi được trả lời</th>
+<th>Chính sách do ai đặt</th>
+<th>Vị trí trong kernel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discretionary Access Control (DAC)</td>
+<td>UID, GID của process có khớp với chủ sở hữu và bit quyền của đối tượng không</td>
+<td>Chủ sở hữu file (<code>chmod</code>, <code>chown</code>)</td>
+<td><code>generic_permission()</code> trong <code>fs/namei.c</code></td>
+</tr>
+<tr>
+<td>Capabilities</td>
+<td>Process có giữ quyền đặc biệt cần cho thao tác này không (<code>CAP_NET_ADMIN</code>, <code>CAP_DAC_OVERRIDE</code>)</td>
+<td>Quản trị hệ thống, file capability, quy tắc của <code>execve()</code></td>
+<td><code>capable()</code>, <code>ns_capable()</code> trong <code>kernel/capability.c</code></td>
+</tr>
+<tr>
+<td>Linux Security Module (LSM)</td>
+<td>Chính sách bảo mật bổ sung (MAC, sandbox, hạn chế ptrace) có cho phép không</td>
+<td>Chính sách nạp vào kernel (SELinux, AppArmor) hoặc chính process (Landlock)</td>
+<td>Các hàm <code>security_*()</code> trong <code>security/security.c</code></td>
+</tr>
+<tr>
+<td>seccomp</td>
+<td>Process có được phép gọi system call này với các đối số này không</td>
+<td>Chính process, trước khi chạy phần code không tin cậy</td>
+<td><code>kernel/seccomp.c</code>, gọi ở lối vào system call</td>
+</tr>
+</tbody>
+</table>
+<p>Hình dưới lấy ví dụ <code>openat()</code>: seccomp lọc ngay ở lối vào system call, trước khi handler chạy; sau đó VFS tra cứu đường dẫn và kiểm tra DAC, trong đó capabilities có thể vượt qua bit quyền; cuối cùng các hook LSM được gọi, lần lượt qua từng LSM đang bật.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/security-syscall-checks.svg" data-desc-position="bottom"><img alt="Flow of an openat() system call through four checks: seccomp filter at syscall entry, path lookup and DAC check with capability override, the LSM hook security_inode_permission, and the LSM hook security_file_open; any of them can deny the call. A side panel shows that one LSM hook calls the enabled modules in order and stops at the first non-zero return." src="../img/security-syscall-checks.svg"></a></p>
+<figcaption>Các lớp kiểm tra trên đường đi của <code>openat()</code>.</figcaption>
+</figure>
+<p>Thứ tự này có hệ quả thực tế: hook LSM ở <code>inode_permission()</code> chỉ được gọi khi kiểm tra DAC đã cho phép, nên phần lớn LSM chỉ thu hẹp quyền mà DAC đã cấp chứ không cấp thêm quyền. Đoạn cuối của <code>inode_permission()</code> trong Linux 6.18 thể hiện điều đó:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">retval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">do_inode_permission</span><span class="p">(</span><span class="n">idmap</span><span class="p">,</span><span class="w"> </span><span class="n">inode</span><span class="p">,</span><span class="w"> </span><span class="n">mask</span><span class="p">);</span><span class="w">   </span><span class="cm">/* DAC, ACL, capabilities */</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">unlikely</span><span class="p">(</span><span class="n">retval</span><span class="p">))</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">retval</span><span class="p">;</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">retval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">devcgroup_inode_permission</span><span class="p">(</span><span class="n">inode</span><span class="p">,</span><span class="w"> </span><span class="n">mask</span><span class="p">);</span><span class="w">   </span><span class="cm">/* device cgroup */</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">unlikely</span><span class="p">(</span><span class="n">retval</span><span class="p">))</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">retval</span><span class="p">;</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">return</span><span class="w"> </span><span class="n">security_inode_permission</span><span class="p">(</span><span class="n">inode</span><span class="p">,</span><span class="w"> </span><span class="n">mask</span><span class="p">);</span><span class="w">      </span><span class="cm">/* LSM hook */</span>
+</code></pre></div>
+<h2 id="credential-cua-task">Credential của task<a class="headerlink" href="#credential-cua-task" title="Permanent link">¶</a></h2>
+<h3 id="cau-truc-struct-cred">Cấu trúc struct cred<a class="headerlink" href="#cau-truc-struct-cred" title="Permanent link">¶</a></h3>
+<p>Mọi thông tin dùng để quyết định quyền của một task được gom vào <code>struct cred</code> (<code>include/linux/cred.h</code>). <code>task_struct</code> giữ hai con trỏ tới credential: <code>real_cred</code> là credential khách quan (objective), dùng khi task khác tác động lên task này (ví dụ gửi signal, ptrace); <code>cred</code> là credential chủ quan (subjective), dùng khi task này tác động lên đối tượng khác. Hai con trỏ thường trỏ tới cùng một <code>struct cred</code>, và chỉ khác nhau khi kernel tạm thay credential chủ quan bằng <code>override_creds()</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Nhóm trường</th>
+<th>Trường trong <code>struct cred</code></th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UID, GID</td>
+<td><code>uid</code>, <code>gid</code> (real), <code>euid</code>, <code>egid</code> (effective), <code>suid</code>, <code>sgid</code> (saved)</td>
+<td>Định danh của task theo mô hình UNIX</td>
+</tr>
+<tr>
+<td>UID, GID cho file system</td>
+<td><code>fsuid</code>, <code>fsgid</code></td>
+<td>Dùng khi kiểm tra quyền truy cập file, thường bằng <code>euid</code>, <code>egid</code></td>
+</tr>
+<tr>
+<td>Nhóm phụ</td>
+<td><code>group_info</code></td>
+<td>Danh sách supplementary group</td>
+</tr>
+<tr>
+<td>Capabilities</td>
+<td><code>cap_inheritable</code>, <code>cap_permitted</code>, <code>cap_effective</code>, <code>cap_bset</code>, <code>cap_ambient</code>, <code>securebits</code></td>
+<td>Năm tập capability và cờ điều khiển cách chúng biến đổi</td>
+</tr>
+<tr>
+<td>Keyring</td>
+<td><code>session_keyring</code>, <code>process_keyring</code>, <code>thread_keyring</code> (khi bật <code>CONFIG_KEYS</code>)</td>
+<td>Khóa mật mã gắn với task, dùng bởi keyring subsystem</td>
+</tr>
+<tr>
+<td>LSM</td>
+<td><code>security</code> (khi bật <code>CONFIG_SECURITY</code>)</td>
+<td>Vùng dữ liệu (blob) riêng của các LSM, ví dụ security context của SELinux</td>
+</tr>
+<tr>
+<td>Namespace</td>
+<td><code>user_ns</code></td>
+<td>User namespace mà capabilities và keyring có hiệu lực</td>
+</tr>
+</tbody>
+</table>
+<p>Khi mở file, kernel lưu lại credential chủ quan của task vào <code>file-&gt;f_cred</code>. Các thao tác sau đó trên file, như ghi lên file system mạng, dùng credential đã lưu này thay vì credential của task đang gọi <code>read()</code> hay <code>write()</code>.</p>
+<h3 id="quy-tac-thay-oi-credential">Quy tắc thay đổi credential<a class="headerlink" href="#quy-tac-thay-oi-credential" title="Permanent link">¶</a></h3>
+<p>Sau khi đã công bố (ví dụ qua <code>commit_creds()</code>), một <code>struct cred</code> được coi là bất biến (immutable): chỉ bộ đếm tham chiếu và nội dung của keyring được phép thay đổi. Vì vậy task không sửa trực tiếp credential đang dùng mà tạo một bản sao, sửa bản sao, rồi thay thế cả cấu trúc. Chỉ task mới được thay credential của chính nó, nên việc đọc credential của <code>current</code> không cần khóa.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">cred</span><span class="w"> </span><span class="o">*</span><span class="n">new</span><span class="p">;</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">new</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">prepare_creds</span><span class="p">();</span><span class="w">          </span><span class="cm">/* bản sao credential hiện tại */</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">new</span><span class="p">)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="o">-</span><span class="n">ENOMEM</span><span class="p">;</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">new</span><span class="o">-&gt;</span><span class="n">fsuid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uid</span><span class="p">;</span><span class="w">               </span><span class="cm">/* sửa trên bản sao */</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">error_condition</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">        </span><span class="n">abort_creds</span><span class="p">(</span><span class="n">new</span><span class="p">);</span><span class="w">       </span><span class="cm">/* hủy nếu không dùng */</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="o">-</span><span class="n">EPERM</span><span class="p">;</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="p">}</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="k">return</span><span class="w"> </span><span class="n">commit_creds</span><span class="p">(</span><span class="n">new</span><span class="p">);</span><span class="w">       </span><span class="cm">/* thay credential của current */</span>
+</code></pre></div>
+<p>Các system call như <code>setuid()</code>, <code>capset()</code> và <code>execve()</code> đều đi theo trình tự này. <code>commit_creds()</code> còn xử lý các việc phụ: khi <code>euid</code>, <code>egid</code>, <code>fsuid</code>, <code>fsgid</code> thay đổi hoặc tập capability mới không nằm trong tập cũ, kernel đặt lại trạng thái dumpable của process theo sysctl <code>fs.suid_dumpable</code> để process vừa đổi đặc quyền không bị đọc bộ nhớ qua core dump hoặc ptrace.</p>
+<h2 id="capabilities">Capabilities<a class="headerlink" href="#capabilities" title="Permanent link">¶</a></h2>
+<h3 id="tach-quyen-root">Tách quyền root<a class="headerlink" href="#tach-quyen-root" title="Permanent link">¶</a></h3>
+<p>Từ Linux 2.2, quyền của superuser được chia thành các đơn vị nhỏ gọi là capability, gắn với từng thread. Thay vì kiểm tra "UID có bằng 0 không", code kernel kiểm tra một capability cụ thể, ví dụ cấu hình interface mạng cần <code>CAP_NET_ADMIN</code>, nạp module cần <code>CAP_SYS_MODULE</code>. Trong Linux 6.18, capability cuối cùng là <code>CAP_CHECKPOINT_RESTORE</code> với giá trị 40, tức có 41 capability. <code>CAP_SYS_ADMIN</code> bao trùm rất nhiều thao tác không liên quan tới nhau, và trang man <code>capabilities(7)</code> ghi rõ capability này bị "overloaded", khuyến nghị code mới dùng capability riêng khi có thể.</p>
+<h3 id="nam-tap-capability">Năm tập capability<a class="headerlink" href="#nam-tap-capability" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tập</th>
+<th>Trường trong <code>struct cred</code></th>
+<th>Vai trò</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Permitted</td>
+<td><code>cap_permitted</code></td>
+<td>Giới hạn trên của các capability mà thread có thể đưa vào tập effective</td>
+</tr>
+<tr>
+<td>Effective</td>
+<td><code>cap_effective</code></td>
+<td>Tập kernel thực sự kiểm tra khi thread thực hiện thao tác cần quyền</td>
+</tr>
+<tr>
+<td>Inheritable</td>
+<td><code>cap_inheritable</code></td>
+<td>Được giữ qua <code>execve()</code>, chỉ thành permitted khi file chương trình cũng đánh dấu inheritable</td>
+</tr>
+<tr>
+<td>Bounding</td>
+<td><code>cap_bset</code></td>
+<td>Giới hạn các capability có thể nhận được qua <code>execve()</code></td>
+</tr>
+<tr>
+<td>Ambient (từ Linux 4.3)</td>
+<td><code>cap_ambient</code></td>
+<td>Được giữ qua <code>execve()</code> của chương trình không có đặc quyền; phải nằm trong cả permitted và inheritable</td>
+</tr>
+</tbody>
+</table>
+<p>Trạng thái capability của một process đọc được trong <code>/proc/&lt;pid&gt;/status</code> (các dòng <code>CapInh</code>, <code>CapPrm</code>, <code>CapEff</code>, <code>CapBnd</code>, <code>CapAmb</code>, dạng bitmask hex) và giải mã bằng <code>capsh --decode=&lt;mask&gt;</code> hoặc <code>getpcaps &lt;pid&gt;</code>.</p>
+<h3 id="bien-oi-khi-execve">Biến đổi khi execve()<a class="headerlink" href="#bien-oi-khi-execve" title="Permanent link">¶</a></h3>
+<p>Khi chạy chương trình mới, kernel tính lại các tập capability từ tập hiện tại của thread (P) và capability gắn với file chương trình (F). Công thức trong <code>capabilities(7)</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>P'(ambient)     = (file có đặc quyền) ? 0 : P(ambient)
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>P'(permitted)   = (P(inheritable) &amp; F(inheritable)) |
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>                  (F(permitted) &amp; P(bounding)) | P'(ambient)
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>P'(effective)   = F(effective) ? P'(permitted) : P'(ambient)
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>P'(inheritable) = P(inheritable)
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>P'(bounding)    = P(bounding)
+</code></pre></div>
+<p>File capability được lưu trong extended attribute <code>security.capability</code> của file chương trình, đặt bằng <code>setcap</code> (cần <code>CAP_SETFCAP</code>). Nhờ đó một chương trình chỉ cần một capability cụ thể (ví dụ <code>setcap cap_net_bind_service+ep &lt;file&gt;</code> để bind cổng dưới 1024) thay vì phải là set-user-ID root. Cờ <code>securebits</code> (ví dụ <code>SECBIT_NOROOT</code>, <code>SECBIT_KEEP_CAPS</code>) cho phép tắt cách xử lý đặc biệt dành cho UID 0 để hệ thống chỉ dựa vào capabilities.</p>
+<h3 id="kiem-tra-capability-trong-kernel">Kiểm tra capability trong kernel<a class="headerlink" href="#kiem-tra-capability-trong-kernel" title="Permanent link">¶</a></h3>
+<p>Code kernel gọi <code>capable(CAP_X)</code> cho namespace gốc hoặc <code>ns_capable(ns, CAP_X)</code> cho một user namespace cụ thể. Cả hai đi qua <code>security_capable()</code>, tức là một hook LSM. Module <code>capability</code> (<code>security/commoncap.c</code>) luôn được gọi đầu tiên trong hook này và kiểm tra <code>cap_effective</code> của credential, có tính tới quan hệ giữa các user namespace; các LSM khác như SELinux có thể từ chối thêm dù capability đã có. Khi kiểm tra thành công, kernel đặt cờ <code>PF_SUPERPRIV</code> trên task để ghi nhận task đã dùng đặc quyền.</p>
+<p>Capability có hiệu lực tương đối theo user namespace: process có <code>CAP_SYS_ADMIN</code> trong một user namespace con chỉ có quyền đó đối với tài nguyên thuộc namespace con. Đây là nền tảng của container không cần root (rootless container), trình bày ở <a href="../../../virtualization/container/internals/">Container Internals</a>.</p>
+<h2 id="khung-linux-security-module">Khung Linux Security Module<a class="headerlink" href="#khung-linux-security-module" title="Permanent link">¶</a></h2>
+<h3 id="hook-va-security-blob">Hook và security blob<a class="headerlink" href="#hook-va-security-blob" title="Permanent link">¶</a></h3>
+<p>Linux Security Module (LSM) là khung cho phép thêm chính sách bảo mật vào kernel mà không vá trực tiếp vào từng subsystem. Khung này gồm hai thành phần: các lời gọi hook đặt tại những điểm quan trọng trong kernel (mở file, tạo socket, <code>execve()</code>, gửi signal, nạp module), và các trường <code>security</code> dạng <code>void *</code> (security blob) trong các cấu trúc dữ liệu như <code>cred</code>, <code>inode</code>, <code>file</code>, <code>sk_buff</code> để LSM lưu thuộc tính bảo mật. Bản thân khung LSM không thêm chính sách nào; tên "module" cũng dễ gây hiểu nhầm vì LSM được chọn khi build kernel, không phải loadable module.</p>
+<p>Danh sách hook được định nghĩa tập trung trong <code>include/linux/lsm_hook_defs.h</code> (273 dòng <code>LSM_HOOK</code> trong Linux 6.18). Mỗi hook có một hàm bao trong <code>security/security.c</code>, ví dụ:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">security_file_open</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">file</span><span class="w"> </span><span class="o">*</span><span class="n">file</span><span class="p">)</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="p">{</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">call_int_hook</span><span class="p">(</span><span class="n">file_open</span><span class="p">,</span><span class="w"> </span><span class="n">file</span><span class="p">);</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">}</span>
+</code></pre></div>
+<p><code>call_int_hook()</code> gọi lần lượt hàm hook của từng LSM đang bật có cài đặt hook đó, theo thứ tự khởi tạo. Khi một LSM trả về giá trị khác giá trị mặc định (thường là 0), vòng lặp dừng và giá trị đó được trả về cho caller, nên LSM đầu tiên từ chối sẽ quyết định kết quả. Trong Linux 6.18, các lời gọi này dùng static call và static key thay cho danh sách con trỏ hàm, để hook không có LSM nào cài đặt gần như không tốn chi phí.</p>
+<p>Mỗi LSM được khai báo bằng macro <code>DEFINE_LSM()</code>, gồm tên, các cờ, thứ tự và hàm khởi tạo. Trong hàm khởi tạo, LSM đăng ký bảng hook và kích thước blob cần dùng; khung LSM cấp phát blob cho mọi LSM cùng lúc và chia vùng cho từng LSM.</p>
+<h3 id="stacking-va-thu-tu-khoi-tao">Stacking và thứ tự khởi tạo<a class="headerlink" href="#stacking-va-thu-tu-khoi-tao" title="Permanent link">¶</a></h3>
+<p>Nhiều LSM có thể cùng bật trên một kernel (LSM stacking). Thứ tự khởi tạo, cũng là thứ tự gọi hook, được quyết định như sau:</p>
+<ul>
+<li><code>CONFIG_LSM</code> là danh sách LSM theo thứ tự, đặt khi build. Giá trị mặc định trong Linux 6.18 (khi không chọn LSM mặc định nào) là <code>landlock,lockdown,yama,loadpin,safesetid,selinux,smack,tomoyo,apparmor,ipe,bpf</code>.</li>
+<li>Tham số boot <code>lsm=lsm1,...,lsmN</code> ghi đè <code>CONFIG_LSM</code>. Tham số cũ <code>security=</code> chỉ chọn một LSM "major" và đã bị thay bằng <code>lsm=</code>.</li>
+<li>Module <code>capability</code> có thứ tự <code>LSM_ORDER_FIRST</code>, luôn bật và luôn đứng đầu, không phụ thuộc danh sách trên.</li>
+<li>SELinux, Smack và AppArmor mang cờ <code>LSM_FLAG_EXCLUSIVE</code>: mỗi kernel chỉ khởi tạo được một trong ba LSM này; LSM exclusive đầu tiên trong danh sách được chọn, các LSM exclusive sau bị bỏ qua. Các LSM còn lại như Landlock, Yama, Lockdown, LoadPin, TOMOYO và BPF LSM có thể xếp chồng cùng một LSM exclusive.</li>
+</ul>
+<p>Danh sách LSM đang hoạt động đọc được từ <code>/sys/kernel/security/lsm</code> (khi securityfs đã mount), theo đúng thứ tự gọi hook. Thuộc tính của process do LSM quản lý, như security context của SELinux, đọc và ghi qua các file trong <code>/proc/&lt;pid&gt;/attr/</code>. Linux 6.18 còn có ba system call <code>lsm_list_modules()</code>, <code>lsm_get_self_attr()</code> và <code>lsm_set_self_attr()</code> để user space lấy danh sách LSM và thuộc tính của chính nó mà không phải phân tích các file trong <code>/proc</code>.</p>
+<h2 id="cac-lsm-thuong-gap">Các LSM thường gặp<a class="headerlink" href="#cac-lsm-thuong-gap" title="Permanent link">¶</a></h2>
+<p>Các LSM trong mainline chia thành hai nhóm. Nhóm Mandatory Access Control (MAC) áp một chính sách toàn hệ thống do quản trị viên nạp vào, process không tự thoát ra được. Nhóm còn lại giải quyết một vấn đề hẹp, như hạn chế ptrace hoặc cho process tự giới hạn quyền của chính nó.</p>
+<table>
+<thead>
+<tr>
+<th>LSM</th>
+<th>Mô hình</th>
+<th>Chính sách gắn với</th>
+<th>Exclusive</th>
+<th>Cách cấu hình</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SELinux</td>
+<td>MAC theo nhãn: type enforcement, role, MLS</td>
+<td>Nhãn (security context) của process và đối tượng; nhãn file lưu trong xattr <code>security.selinux</code></td>
+<td>Có</td>
+<td>Nạp policy đã biên dịch từ user space, bật bằng <code>CONFIG_SECURITY_SELINUX</code></td>
+</tr>
+<tr>
+<td>AppArmor</td>
+<td>MAC hướng process, theo đường dẫn</td>
+<td>Profile gắn với chương trình; process không có profile chạy ở trạng thái unconfined, tương đương DAC thuần</td>
+<td>Có</td>
+<td>Nạp profile từ user space (<code>apparmor_parser</code>), <code>CONFIG_SECURITY_APPARMOR</code></td>
+</tr>
+<tr>
+<td>Smack</td>
+<td>MAC theo nhãn, thiết kế đơn giản</td>
+<td>Nhãn dạng chuỗi ngắn; nhãn file lưu trong xattr <code>SMACK64</code> thuộc namespace <code>security</code></td>
+<td>Có</td>
+<td>Nạp quy tắc qua smackfs, <code>CONFIG_SECURITY_SMACK</code></td>
+</tr>
+<tr>
+<td>TOMOYO</td>
+<td>MAC theo tên (đường dẫn)</td>
+<td>Tên đường dẫn của chương trình và tài nguyên</td>
+<td>Không</td>
+<td>Công cụ user space của TOMOYO, <code>CONFIG_SECURITY_TOMOYO</code></td>
+</tr>
+<tr>
+<td>Yama</td>
+<td>Hạn chế ptrace toàn hệ thống</td>
+<td>Quan hệ giữa process gọi <code>ptrace()</code> và process bị theo dõi</td>
+<td>Không</td>
+<td>sysctl <code>kernel.yama.ptrace_scope</code>, <code>CONFIG_SECURITY_YAMA</code></td>
+</tr>
+<tr>
+<td>Landlock</td>
+<td>Sandbox không cần đặc quyền</td>
+<td>Tập quy tắc do chính process tạo rồi áp lên bản thân và process con</td>
+<td>Không</td>
+<td>System call <code>landlock_*()</code>, <code>CONFIG_SECURITY_LANDLOCK</code>, có từ Linux 5.13</td>
+</tr>
+</tbody>
+</table>
+<p>Giá trị của <code>kernel.yama.ptrace_scope</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Giá trị</th>
+<th>Chế độ</th>
+<th>Hành vi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Classic</td>
+<td>Process được <code>PTRACE_ATTACH</code> vào mọi process cùng UID còn dumpable</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Restricted</td>
+<td>Chỉ attach vào process con cháu, hoặc process đã chỉ định debugger bằng <code>prctl(PR_SET_PTRACER, ...)</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Admin-only</td>
+<td>Chỉ process có <code>CAP_SYS_PTRACE</code> mới dùng được ptrace</td>
+</tr>
+<tr>
+<td>3</td>
+<td>No attach</td>
+<td>Không process nào attach được; đã đặt thì không đổi lại được cho tới khi khởi động lại</td>
+</tr>
+</tbody>
+</table>
+<p>Landlock khác các LSM MAC ở chỗ process thường, không có đặc quyền, tự giới hạn quyền truy cập file system và mạng của chính nó. Trình tự gồm ba system call: <code>landlock_create_ruleset()</code> khai báo các loại quyền sẽ bị kiểm soát, <code>landlock_add_rule()</code> thêm các ngoại lệ được phép (ví dụ đọc thư mục <code>/usr</code>), và <code>landlock_restrict_self()</code> áp tập quy tắc lên thread hiện tại. Giống seccomp, thread phải đặt <code>no_new_privs</code> trước khi áp quy tắc (hoặc có <code>CAP_SYS_ADMIN</code> trong namespace của nó). Tính năng của Landlock tăng theo số phiên bản ABI, đọc được bằng <code>landlock_create_ruleset()</code> với cờ <code>LANDLOCK_CREATE_RULESET_VERSION</code>:</p>
+<table>
+<thead>
+<tr>
+<th>ABI</th>
+<th>Tính năng bổ sung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Kiểm soát truy cập file system cơ bản (đọc, ghi, thực thi, tạo, xóa)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Đổi tên và tạo link sang thư mục khác (<code>LANDLOCK_ACCESS_FS_REFER</code>)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Cắt ngắn file (<code>LANDLOCK_ACCESS_FS_TRUNCATE</code>)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Bind và connect TCP</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>ioctl</code> trên device file (<code>LANDLOCK_ACCESS_FS_IOCTL_DEV</code>)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Giới hạn phạm vi abstract UNIX socket và signal (<code>LANDLOCK_SCOPE_*</code>)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Điều khiển việc ghi log khi bị từ chối</td>
+</tr>
+</tbody>
+</table>
+<p>Chương trình dùng Landlock nên đọc ABI lúc chạy và chỉ yêu cầu các quyền mà kernel hỗ trợ, để vẫn chạy được trên kernel cũ hơn.</p>
+<p>Ngoài các LSM trong bảng, mainline còn có một số LSM chuyên biệt:</p>
+<ul>
+<li>Lockdown: chặn các tính năng cho phép user space, kể cả root, sửa kernel đang chạy (mức <code>integrity</code>) hoặc trích xuất thông tin bí mật từ kernel (mức <code>confidentiality</code>), bật bằng <code>CONFIG_SECURITY_LOCKDOWN_LSM</code> và tham số <code>lockdown=</code>.</li>
+<li>LoadPin: chỉ cho nạp module, firmware và các file khác do kernel nạp từ cùng một file system, thường nằm trên thiết bị chỉ đọc như dm-verity, nên không cần ký từng file.</li>
+<li>SafeSetID: giới hạn các chuyển đổi UID, GID qua họ system call <code>setid</code> theo một danh sách cho phép toàn hệ thống.</li>
+<li>Integrity Policy Enforcement (IPE): quyết định dựa trên thuộc tính bất biến của file, như nguồn gốc của file (ví dụ file nằm trong initramfs hoặc trên thiết bị dm-verity), thay vì nhãn hay đường dẫn.</li>
+<li>BPF LSM: cho phép gắn chương trình eBPF vào các hook LSM để viết chính sách bằng BPF, bật bằng <code>CONFIG_BPF_LSM</code>.</li>
+</ul>
+<h2 id="seccomp">Seccomp<a class="headerlink" href="#seccomp" title="Permanent link">¶</a></h2>
+<h3 id="mode-strict-va-mode-filter">Mode strict và mode filter<a class="headerlink" href="#mode-strict-va-mode-filter" title="Permanent link">¶</a></h3>
+<p>seccomp (secure computing) giới hạn các system call mà một process được phép gọi, nhằm thu nhỏ bề mặt kernel lộ ra cho code không tin cậy. Kernel hỗ trợ hai mode:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Hằng số</th>
+<th>Hành vi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strict</td>
+<td><code>SECCOMP_MODE_STRICT</code></td>
+<td>Chỉ cho phép <code>read()</code>, <code>write()</code>, <code>_exit()</code> (không gồm <code>exit_group()</code>) và <code>sigreturn()</code>; system call khác làm thread bị kết thúc bằng <code>SIGKILL</code></td>
+</tr>
+<tr>
+<td>Filter (seccomp-bpf)</td>
+<td><code>SECCOMP_MODE_FILTER</code></td>
+<td>Một chương trình classic BPF quyết định hành động cho từng system call, dựa trên số hiệu và đối số</td>
+</tr>
+</tbody>
+</table>
+<p>Mode được bật qua <code>prctl(PR_SET_SECCOMP, ...)</code> hoặc system call <code>seccomp()</code> (có từ Linux 3.17). Chương trình filter chạy trên <code>struct seccomp_data</code>, gồm số hiệu system call (<code>nr</code>), kiến trúc gọi (<code>arch</code>, giá trị <code>AUDIT_ARCH_*</code>), địa chỉ lệnh và tối đa sáu đối số 64 bit. BPF không được đọc qua con trỏ, nên filter chỉ so sánh được giá trị đối số, không đọc được chuỗi mà đối số trỏ tới (ví dụ đường dẫn của <code>openat()</code>); kiểm tra theo đường dẫn là việc của LSM.</p>
+<p>Để cài filter, task phải đặt <code>prctl(PR_SET_NO_NEW_PRIVS, 1)</code> trước, hoặc có <code>CAP_SYS_ADMIN</code> trong user namespace của nó; nếu không, kernel trả về <code>EACCES</code>. Điều kiện này ngăn một process không có đặc quyền cài filter rồi <code>execve()</code> một chương trình set-user-ID để lừa chương trình đó chạy trong môi trường bất thường. Filter được kế thừa qua <code>fork()</code>, <code>clone()</code> và <code>execve()</code>, và không gỡ được; process chỉ có thể xếp thêm filter mới lên trên.</p>
+<h3 id="cac-action-tra-ve">Các action trả về<a class="headerlink" href="#cac-action-tra-ve" title="Permanent link">¶</a></h3>
+<p>Giá trị trả về của filter gồm 16 bit cao là action và 16 bit thấp là dữ liệu đi kèm (<code>SECCOMP_RET_DATA</code>). Khi có nhiều filter, kernel chạy tất cả và chọn action có độ ưu tiên cao nhất, tức là hạn chế nhất. Thứ tự ưu tiên từ cao xuống thấp:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Hành vi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SECCOMP_RET_KILL_PROCESS</code></td>
+<td>Kết thúc cả process, không thực hiện system call; trạng thái thoát là <code>SIGSYS</code></td>
+</tr>
+<tr>
+<td><code>SECCOMP_RET_KILL_THREAD</code></td>
+<td>Kết thúc thread gọi, không thực hiện system call</td>
+</tr>
+<tr>
+<td><code>SECCOMP_RET_TRAP</code></td>
+<td>Gửi <code>SIGSYS</code> tới thread, signal handler biết system call nào bị chặn</td>
+</tr>
+<tr>
+<td><code>SECCOMP_RET_ERRNO</code></td>
+<td>Không thực hiện system call, trả về errno lấy từ 16 bit dữ liệu</td>
+</tr>
+<tr>
+<td><code>SECCOMP_RET_USER_NOTIF</code></td>
+<td>Gửi thông báo tới một process giám sát ở user space qua file descriptor, process đó quyết định kết quả</td>
+</tr>
+<tr>
+<td><code>SECCOMP_RET_TRACE</code></td>
+<td>Thông báo cho tracer dùng ptrace; không có tracer thì trả về <code>ENOSYS</code></td>
+</tr>
+<tr>
+<td><code>SECCOMP_RET_LOG</code></td>
+<td>Cho phép system call và ghi log</td>
+</tr>
+<tr>
+<td><code>SECCOMP_RET_ALLOW</code></td>
+<td>Cho phép system call</td>
+</tr>
+</tbody>
+</table>
+<p><code>SECCOMP_RET_LOG</code> hữu ích khi xây dựng danh sách system call cần cho ứng dụng. <code>SECCOMP_RET_TRACE</code> không an toàn nếu sandbox cho phép ptrace, vì tracer có thể đổi system call sau khi seccomp đã kiểm tra.</p>
+<h3 id="vi-du-filter">Ví dụ filter<a class="headerlink" href="#vi-du-filter" title="Permanent link">¶</a></h3>
+<p>Chương trình dưới cài một filter làm <code>uname()</code> thất bại với <code>EPERM</code> và cho phép mọi system call khác. Filter kiểm tra trường <code>arch</code> trước tiên: cùng một số hiệu system call có thể mang ý nghĩa khác trên ABI khác (ví dụ x86-64 và i386), nên filter bỏ qua bước này có thể bị vượt qua bằng cách gọi theo ABI khác.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;errno.h&gt;</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stddef.h&gt;</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;sys/prctl.h&gt;</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;sys/syscall.h&gt;</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;sys/utsname.h&gt;</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;linux/audit.h&gt;</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;linux/filter.h&gt;</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;linux/seccomp.h&gt;</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="p">{</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">sock_filter</span><span class="w"> </span><span class="n">filter</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="w">        </span><span class="cm">/* Load the architecture; kill the process if it is not x86-64 */</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="w">        </span><span class="n">BPF_STMT</span><span class="p">(</span><span class="n">BPF_LD</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">BPF_W</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">BPF_ABS</span><span class="p">,</span><span class="w"> </span><span class="n">offsetof</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">seccomp_data</span><span class="p">,</span><span class="w"> </span><span class="n">arch</span><span class="p">)),</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="w">        </span><span class="n">BPF_JUMP</span><span class="p">(</span><span class="n">BPF_JMP</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">BPF_JEQ</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">BPF_K</span><span class="p">,</span><span class="w"> </span><span class="n">AUDIT_ARCH_X86_64</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="w">        </span><span class="n">BPF_STMT</span><span class="p">(</span><span class="n">BPF_RET</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">BPF_K</span><span class="p">,</span><span class="w"> </span><span class="n">SECCOMP_RET_KILL_PROCESS</span><span class="p">),</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="w">        </span><span class="cm">/* Load the system call number */</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="w">        </span><span class="n">BPF_STMT</span><span class="p">(</span><span class="n">BPF_LD</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">BPF_W</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">BPF_ABS</span><span class="p">,</span><span class="w"> </span><span class="n">offsetof</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">seccomp_data</span><span class="p">,</span><span class="w"> </span><span class="n">nr</span><span class="p">)),</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="w">        </span><span class="cm">/* uname() fails with EPERM, everything else is allowed */</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="w">        </span><span class="n">BPF_JUMP</span><span class="p">(</span><span class="n">BPF_JMP</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">BPF_JEQ</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">BPF_K</span><span class="p">,</span><span class="w"> </span><span class="n">__NR_uname</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="w">        </span><span class="n">BPF_STMT</span><span class="p">(</span><span class="n">BPF_RET</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">BPF_K</span><span class="p">,</span><span class="w"> </span><span class="n">SECCOMP_RET_ERRNO</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="p">(</span><span class="n">EPERM</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">SECCOMP_RET_DATA</span><span class="p">)),</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="w">        </span><span class="n">BPF_STMT</span><span class="p">(</span><span class="n">BPF_RET</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">BPF_K</span><span class="p">,</span><span class="w"> </span><span class="n">SECCOMP_RET_ALLOW</span><span class="p">),</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="w">    </span><span class="p">};</span>
+<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">sock_fprog</span><span class="w"> </span><span class="n">prog</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="w">        </span><span class="p">.</span><span class="n">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">filter</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">filter</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a><span class="w">        </span><span class="p">.</span><span class="n">filter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">filter</span><span class="p">,</span>
+<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a><span class="w">    </span><span class="p">};</span>
+<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">utsname</span><span class="w"> </span><span class="n">u</span><span class="p">;</span>
+<a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a>
+<a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">prctl</span><span class="p">(</span><span class="n">PR_SET_NO_NEW_PRIVS</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a><span class="w">        </span><span class="n">perror</span><span class="p">(</span><span class="s">"PR_SET_NO_NEW_PRIVS"</span><span class="p">);</span>
+<a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">prctl</span><span class="p">(</span><span class="n">PR_SET_SECCOMP</span><span class="p">,</span><span class="w"> </span><span class="n">SECCOMP_MODE_FILTER</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">prog</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a><span class="w">        </span><span class="n">perror</span><span class="p">(</span><span class="s">"PR_SET_SECCOMP"</span><span class="p">);</span>
+<a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-4-38" name="__codelineno-4-38" href="#__codelineno-4-38"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-4-39" name="__codelineno-4-39" href="#__codelineno-4-39"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">uname</span><span class="p">(</span><span class="o">&amp;</span><span class="n">u</span><span class="p">))</span>
+<a id="__codelineno-4-40" name="__codelineno-4-40" href="#__codelineno-4-40"></a><span class="w">        </span><span class="n">perror</span><span class="p">(</span><span class="s">"uname"</span><span class="p">);</span>
+<a id="__codelineno-4-41" name="__codelineno-4-41" href="#__codelineno-4-41"></a><span class="w">    </span><span class="k">else</span>
+<a id="__codelineno-4-42" name="__codelineno-4-42" href="#__codelineno-4-42"></a><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"uname: %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="n">sysname</span><span class="p">);</span>
+<a id="__codelineno-4-43" name="__codelineno-4-43" href="#__codelineno-4-43"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-4-44" name="__codelineno-4-44" href="#__codelineno-4-44"></a><span class="p">}</span>
+</code></pre></div>
+<p>Biên dịch bằng <code>gcc -o deny_uname deny_uname.c</code> và chạy trên x86-64 (Linux 6.18) cho kết quả <code>uname: Operation not permitted</code>. Ví dụ dùng danh sách chặn (deny-list) cho ngắn gọn; trang man <code>seccomp(2)</code> khuyến nghị dùng danh sách cho phép (allow-list) cho sandbox thực tế, vì kernel mới có thể thêm system call mà deny-list không biết tới. Trên x86-64, filter nghiêm ngặt còn cần xử lý ABI x32, vốn dùng chung giá trị <code>AUDIT_ARCH_X86_64</code> và phân biệt bằng bit <code>__X32_SYSCALL_BIT</code> trong số hiệu system call. Trong ứng dụng thực tế, thư viện libseccomp sinh chương trình BPF từ danh sách quy tắc và xử lý các chi tiết kiến trúc này.</p>
+<p>Trạng thái seccomp của một process đọc được ở các dòng <code>Seccomp</code> (0: tắt, 1: strict, 2: filter) và <code>Seccomp_filters</code> trong <code>/proc/&lt;pid&gt;/status</code>.</p>
+<h2 id="gia-co-kernel">Gia cố kernel<a class="headerlink" href="#gia-co-kernel" title="Permanent link">¶</a></h2>
+<h3 id="cac-nhom-bien-phap">Các nhóm biện pháp<a class="headerlink" href="#cac-nhom-bien-phap" title="Permanent link">¶</a></h3>
+<p>Gia cố kernel (kernel hardening, hay kernel self-protection) là các biện pháp giúp kernel chống lại việc bị khai thác khi có lỗi, khác với các cơ chế ở trên vốn kiểm soát quyền của user space. Tài liệu Kernel Self-Protection của kernel chia các biện pháp thành bốn nhóm:</p>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Mục tiêu</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thu nhỏ bề mặt tấn công</td>
+<td>Giảm các vùng kernel có thể bị lợi dụng để chuyển hướng thực thi</td>
+<td>Vùng code chỉ đọc và vùng dữ liệu không thực thi, hạn chế system call, hạn chế nạp module</td>
+</tr>
+<tr>
+<td>Toàn vẹn bộ nhớ</td>
+<td>Phát hiện ghi đè ngoài giới hạn</td>
+<td>Stack canary, kiểm tra tràn stack, kiểm tra heap, bộ đếm chống tràn</td>
+</tr>
+<tr>
+<td>Phòng thủ xác suất</td>
+<td>Làm kẻ tấn công khó đoán vị trí và cấu trúc</td>
+<td>KASLR, ngẫu nhiên hóa stack, heap, bố cục struct</td>
+</tr>
+<tr>
+<td>Ngăn lộ thông tin</td>
+<td>Không để lộ địa chỉ và nội dung bộ nhớ kernel</td>
+<td>Ẩn con trỏ khi in log, khởi tạo bộ nhớ về 0, xóa bộ nhớ khi giải phóng</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tuy-chon-kconfig">Tùy chọn Kconfig<a class="headerlink" href="#tuy-chon-kconfig" title="Permanent link">¶</a></h3>
+<p>Kernel Self Protection Project (KSPP) duy trì danh sách cấu hình khuyến nghị. Bảng dưới chọn các tùy chọn thường gặp, giá trị theo danh sách của KSPP:</p>
+<table>
+<thead>
+<tr>
+<th>Tùy chọn</th>
+<th>KSPP</th>
+<th>Tác dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CONFIG_STACKPROTECTOR_STRONG</code></td>
+<td><code>y</code></td>
+<td>Stack canary cho các hàm có mảng hoặc biến cục bộ bị lấy địa chỉ</td>
+</tr>
+<tr>
+<td><code>CONFIG_STRICT_KERNEL_RWX</code>, <code>CONFIG_STRICT_MODULE_RWX</code></td>
+<td><code>y</code></td>
+<td>Code của kernel và module chỉ đọc, dữ liệu không thực thi</td>
+</tr>
+<tr>
+<td><code>CONFIG_RANDOMIZE_BASE</code></td>
+<td><code>y</code> (trong danh sách x86_64, arm64, x86_32)</td>
+<td>KASLR: nạp kernel ở địa chỉ ngẫu nhiên</td>
+</tr>
+<tr>
+<td><code>CONFIG_SLAB_FREELIST_RANDOM</code>, <code>CONFIG_SLAB_FREELIST_HARDENED</code></td>
+<td><code>y</code></td>
+<td>Ngẫu nhiên hóa và bảo vệ metadata của slab allocator</td>
+</tr>
+<tr>
+<td><code>CONFIG_HARDENED_USERCOPY</code></td>
+<td><code>y</code></td>
+<td>Kiểm tra kích thước vùng nhớ khi chép giữa kernel và user space</td>
+</tr>
+<tr>
+<td><code>CONFIG_FORTIFY_SOURCE</code></td>
+<td><code>y</code></td>
+<td>Kiểm tra tràn bộ đệm ở các hàm chuỗi và bộ nhớ (<code>memcpy</code>, <code>strcpy</code>)</td>
+</tr>
+<tr>
+<td><code>CONFIG_INIT_STACK_ALL_ZERO</code></td>
+<td><code>y</code></td>
+<td>Khởi tạo biến cục bộ trên stack về 0</td>
+</tr>
+<tr>
+<td><code>CONFIG_INIT_ON_ALLOC_DEFAULT_ON</code>, <code>CONFIG_INIT_ON_FREE_DEFAULT_ON</code></td>
+<td><code>y</code></td>
+<td>Xóa bộ nhớ heap khi cấp phát hoặc khi giải phóng</td>
+</tr>
+<tr>
+<td><code>CONFIG_LIST_HARDENED</code>, <code>CONFIG_BUG_ON_DATA_CORRUPTION</code></td>
+<td><code>y</code></td>
+<td>Kiểm tra tính toàn vẹn của danh sách liên kết, dừng khi phát hiện hỏng dữ liệu</td>
+</tr>
+<tr>
+<td><code>CONFIG_MODULE_SIG_FORCE</code></td>
+<td><code>y</code></td>
+<td>Chỉ nạp module có chữ ký hợp lệ</td>
+</tr>
+<tr>
+<td><code>CONFIG_SECURITY_LOCKDOWN_LSM</code></td>
+<td><code>y</code></td>
+<td>Bật Lockdown LSM</td>
+</tr>
+<tr>
+<td><code>CONFIG_SECURITY_DMESG_RESTRICT</code></td>
+<td><code>y</code></td>
+<td>Chỉ process có đặc quyền mới đọc được <code>dmesg</code></td>
+</tr>
+<tr>
+<td><code>CONFIG_SECCOMP_FILTER</code>, <code>CONFIG_SECURITY_YAMA</code></td>
+<td><code>y</code></td>
+<td>Bật seccomp-bpf và Yama</td>
+</tr>
+<tr>
+<td><code>CONFIG_STRICT_DEVMEM</code>, <code>CONFIG_IO_STRICT_DEVMEM</code></td>
+<td><code>y</code></td>
+<td>Hạn chế vùng nhớ truy cập được qua <code>/dev/mem</code></td>
+</tr>
+<tr>
+<td><code>CONFIG_DEVMEM</code>, <code>CONFIG_PROC_KCORE</code>, <code>CONFIG_KEXEC</code>, <code>CONFIG_HIBERNATION</code></td>
+<td>không đặt</td>
+<td>Bỏ các giao diện cho phép đọc hoặc thay bộ nhớ kernel</td>
+</tr>
+<tr>
+<td><code>CONFIG_STATIC_USERMODEHELPER</code></td>
+<td><code>y</code></td>
+<td>Mọi lời gọi chương trình user space từ kernel đi qua một helper cố định; cần user space hỗ trợ</td>
+</tr>
+</tbody>
+</table>
+<p>Các tùy chọn có chi phí hiệu năng cần đo trên tải thực tế của thiết bị. Theo help text trong Linux 6.18, <code>init_on_alloc</code> thường tốn dưới 1%, có tải tổng hợp tới 7%; <code>init_on_free</code> thường tốn 3 đến 5%, có tải tới 8%; <code>CONFIG_KSTACK_ERASE</code> (xóa stack kernel trước khi trở về user space) làm chậm khoảng 1% khi biên dịch kernel trên một CPU. Một số tùy chọn "không đặt" như <code>CONFIG_KEXEC</code> xung đột với tính năng mà thiết bị có thể cần (kdump dùng kexec), nên việc chọn phụ thuộc yêu cầu của sản phẩm.</p>
+<h3 id="sysctl-va-tham-so-boot">sysctl và tham số boot<a class="headerlink" href="#sysctl-va-tham-so-boot" title="Permanent link">¶</a></h3>
+<p>Một số biện pháp điều khiển lúc chạy qua sysctl. Giá trị dưới theo danh sách của KSPP:</p>
+<table>
+<thead>
+<tr>
+<th>sysctl</th>
+<th>Giá trị KSPP</th>
+<th>Tác dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kernel.kptr_restrict</code></td>
+<td>2</td>
+<td>Con trỏ in bằng <code>%pK</code> được thay bằng 0 với mọi user, kể cả có đặc quyền</td>
+</tr>
+<tr>
+<td><code>kernel.dmesg_restrict</code></td>
+<td>1</td>
+<td>Chỉ process có <code>CAP_SYSLOG</code> đọc được <code>dmesg</code></td>
+</tr>
+<tr>
+<td><code>kernel.unprivileged_bpf_disabled</code></td>
+<td>1</td>
+<td>Cấm gọi <code>bpf()</code> khi không có <code>CAP_SYS_ADMIN</code> hoặc <code>CAP_BPF</code>; đã đặt 1 thì không xóa được khi kernel đang chạy</td>
+</tr>
+<tr>
+<td><code>kernel.yama.ptrace_scope</code></td>
+<td>3</td>
+<td>Cấm hoàn toàn ptrace attach (xem bảng Yama ở trên)</td>
+</tr>
+<tr>
+<td><code>kernel.perf_event_paranoid</code></td>
+<td>3</td>
+<td>Hạn chế perf event với user không có <code>CAP_PERFMON</code>; tài liệu mainline mô tả tới mức "từ 2 trở lên" (chặn profiling kernel), mặc định là 2</td>
+</tr>
+<tr>
+<td><code>kernel.kexec_load_disabled</code></td>
+<td>1</td>
+<td>Tắt <code>kexec_load()</code> và <code>kexec_file_load()</code>; đã đặt thì không đổi lại được</td>
+</tr>
+<tr>
+<td><code>fs.protected_symlinks</code>, <code>fs.protected_hardlinks</code></td>
+<td>1</td>
+<td>Chặn race dạng time-of-check-time-of-use qua symlink, hard link trong thư mục ghi chung như <code>/tmp</code></td>
+</tr>
+<tr>
+<td><code>fs.protected_fifos</code>, <code>fs.protected_regular</code></td>
+<td>2</td>
+<td>Không cho mở với <code>O_CREAT</code> FIFO hoặc file thường của user khác trong thư mục sticky ghi được bởi mọi người hoặc bởi nhóm</td>
+</tr>
+<tr>
+<td><code>fs.suid_dumpable</code></td>
+<td>0</td>
+<td>Process đã đổi mức đặc quyền hoặc chạy chương trình chỉ cho thực thi thì không tạo core dump (giá trị mặc định)</td>
+</tr>
+</tbody>
+</table>
+<p>Các tham số boot tương ứng trong danh sách KSPP gồm <code>init_on_alloc=1</code>, <code>init_on_free=1</code>, <code>hardened_usercopy=1</code>, <code>randomize_kstack_offset=on</code>, <code>slab_nomerge</code> và <code>page_alloc.shuffle=1</code>. Trên thiết bị nhúng, các giá trị sysctl thường được đặt trong rootfs (<code>/etc/sysctl.d/</code>) hoặc cố định bằng Kconfig tương ứng khi có, còn tham số boot nằm trong command line do bootloader truyền vào.</p>
 <h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../../kernel_user_space/abi_security/">ABI, bảo mật và độ ổn định</a>: kiểm tra input từ user space.</li>
+<li><a href="../../process/process/">Process và thread trong kernel</a>: <code>task_struct</code> với hai con trỏ <code>cred</code>, <code>real_cred</code> và namespace của task.</li>
 <li><a href="../../../virtualization/container/internals/">Container Internals</a> (Virtualization): seccomp và capabilities trong container.</li>
+<li><a href="../../../lnx_es/linux_system/users-packages/">User, quyền và package</a> (Embedded): user, nhóm và quyền file ở user space.</li>
+<li><a href="../../../embedded_security/iot/iot-security/">IoT Security</a> (Security): yêu cầu bảo mật cho thiết bị IoT.</li>
 <li><a href="../../../embedded_security/secure_boot/secure-boot-trustzone/">Secure boot và TrustZone</a> (Security): bảo mật ở mức boot và phần cứng.</li>
+</ul>
+<h2 id="tai-lieu-tham-khao">Tài liệu tham khảo<a class="headerlink" href="#tai-lieu-tham-khao" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="https://docs.kernel.org/security/credentials.html">Kernel docs: Credentials in Linux (<code>Documentation/security/credentials.rst</code>)</a></li>
+<li><a href="https://docs.kernel.org/6.18/security/lsm-development.html">Kernel docs: Linux Security Module Development (Linux 6.18)</a></li>
+<li><a href="https://docs.kernel.org/admin-guide/LSM/">Kernel docs: Linux Security Module Usage (<code>Documentation/admin-guide/LSM/</code>)</a>, <a href="https://docs.kernel.org/admin-guide/LSM/Yama.html">Yama</a></li>
+<li><a href="https://docs.kernel.org/userspace-api/landlock.html">Kernel docs: Landlock: unprivileged access control</a> (các phiên bản ABI, mốc Linux 5.13)</li>
+<li><a href="https://docs.kernel.org/userspace-api/seccomp_filter.html">Kernel docs: Seccomp BPF (SECure COMPuting with filters)</a></li>
+<li><a href="https://www.kernel.org/doc/html/v7.4-rc2/security/self-protection.html">Kernel docs: Kernel Self-Protection</a></li>
+<li><a href="https://man7.org/linux/man-pages/man7/capabilities.7.html">capabilities(7)</a> (Linux 2.2, ambient từ Linux 4.3, công thức <code>execve()</code>), <a href="https://www.man7.org/linux/man-pages/man2/seccomp.2.html">seccomp(2)</a> (system call <code>seccomp()</code> từ Linux 3.17, mode strict, kiểm tra <code>arch</code>)</li>
+<li><a href="https://kspp.github.io/Recommended_Settings">Kernel Self Protection Project: Recommended Settings</a></li>
+<li><a href="https://docs.kernel.org/admin-guide/sysctl/kernel.html">Kernel docs: Documentation for /proc/sys/kernel/</a>, <a href="https://docs.kernel.org/6.10/admin-guide/sysctl/fs.html">Documentation for /proc/sys/fs/</a></li>
+<li>Mã nguồn Linux 6.18: <a href="https://github.com/torvalds/linux/blob/v6.18/include/linux/cred.h"><code>include/linux/cred.h</code></a>, <a href="https://github.com/torvalds/linux/blob/v6.18/include/uapi/linux/capability.h"><code>include/uapi/linux/capability.h</code></a> (<code>CAP_LAST_CAP</code>), <a href="https://github.com/torvalds/linux/blob/v6.18/kernel/capability.c"><code>kernel/capability.c</code></a>, <a href="https://github.com/torvalds/linux/blob/v6.18/security/commoncap.c"><code>security/commoncap.c</code></a>, <a href="https://github.com/torvalds/linux/blob/v6.18/security/security.c"><code>security/security.c</code></a> (<code>call_int_hook()</code>, thứ tự và cờ exclusive), <a href="https://github.com/torvalds/linux/blob/v6.18/include/linux/lsm_hook_defs.h"><code>include/linux/lsm_hook_defs.h</code></a>, <a href="https://github.com/torvalds/linux/blob/v6.18/security/Kconfig"><code>security/Kconfig</code></a> (<code>CONFIG_LSM</code>), <a href="https://github.com/torvalds/linux/blob/v6.18/security/Kconfig.hardening"><code>security/Kconfig.hardening</code></a>, <a href="https://github.com/torvalds/linux/blob/v6.18/security/lsm_syscalls.c"><code>security/lsm_syscalls.c</code></a>, <a href="https://github.com/torvalds/linux/blob/v6.18/fs/namei.c"><code>fs/namei.c</code></a> (<code>inode_permission()</code>), <a href="https://github.com/torvalds/linux/blob/v6.18/include/uapi/linux/seccomp.h"><code>include/uapi/linux/seccomp.h</code></a>, <a href="https://github.com/torvalds/linux/blob/v6.18/kernel/seccomp.c"><code>kernel/seccomp.c</code></a></li>
 </ul>
 
 
@@ -16201,7 +17397,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 17, 2026 07:01:44 UTC">November 17, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 1, 2027 00:33:20 UTC">January 1, 2027</span>
   </span>
 
     

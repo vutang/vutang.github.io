@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 562" role="img" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13">
+<rect x="0" y="0" width="760" height="540" rx="8" fill="#ffffff"/>
+<title>Checks on the path of an openat() system call: the seccomp filter at syscall entry, the DAC check with capability override during path lookup, then the LSM hooks security_inode_permission and security_file_open; any check can deny the call, and each LSM hook calls the enabled security modules in order until one returns non-zero.</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs>
+<text x="380" y="30" text-anchor="middle" font-weight="bold" fill="#1f2d3d" font-size="16">Security checks on the path of openat()</text>
+
+<rect x="30" y="52" width="380" height="54" rx="6" fill="#eceff1" stroke="#78909c" stroke-width="1.4"/>
+<text x="220" y="75" text-anchor="middle" fill="#1f2d3d" font-weight="bold">Process calls openat()</text>
+<text x="220" y="95" text-anchor="middle" fill="#2c3a42">credentials: current-&gt;cred (uid, caps, LSM blob)</text>
+
+<rect x="30" y="130" width="380" height="54" rx="6" fill="#f6e8f0" stroke="#a23b72" stroke-width="1.4"/>
+<text x="220" y="153" text-anchor="middle" fill="#1f2d3d" font-weight="bold">1. seccomp filter (syscall entry)</text>
+<text x="220" y="173" text-anchor="middle" fill="#2c3a42">BPF over syscall number and arguments</text>
+
+<rect x="30" y="208" width="380" height="54" rx="6" fill="#e8eef8" stroke="#2f5d9e" stroke-width="1.4"/>
+<text x="220" y="231" text-anchor="middle" fill="#1f2d3d" font-weight="bold">2. Path lookup and DAC check</text>
+<text x="220" y="251" text-anchor="middle" fill="#2c3a42">mode bits, owner, ACL; override by capable()</text>
+
+<rect x="30" y="286" width="380" height="54" rx="6" fill="#e9f5ee" stroke="#2e7d4f" stroke-width="1.4"/>
+<text x="220" y="309" text-anchor="middle" fill="#1f2d3d" font-weight="bold">3. LSM hook: security_inode_permission()</text>
+<text x="220" y="329" text-anchor="middle" fill="#2c3a42">called at the end of inode_permission()</text>
+
+<rect x="30" y="364" width="380" height="54" rx="6" fill="#e9f5ee" stroke="#2e7d4f" stroke-width="1.4"/>
+<text x="220" y="387" text-anchor="middle" fill="#1f2d3d" font-weight="bold">4. LSM hook: security_file_open()</text>
+<text x="220" y="407" text-anchor="middle" fill="#2c3a42">called from do_dentry_open()</text>
+
+<rect x="30" y="442" width="380" height="54" rx="6" fill="#eceff1" stroke="#78909c" stroke-width="1.4"/>
+<text x="220" y="465" text-anchor="middle" fill="#1f2d3d" font-weight="bold">File opened</text>
+<text x="220" y="485" text-anchor="middle" fill="#2c3a42">file descriptor returned to user space</text>
+
+<line x1="220" y1="106" x2="220" y2="128" stroke="#455a64" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="220" y1="184" x2="220" y2="206" stroke="#455a64" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="220" y1="262" x2="220" y2="284" stroke="#455a64" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="220" y1="340" x2="220" y2="362" stroke="#455a64" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="220" y1="418" x2="220" y2="440" stroke="#455a64" stroke-width="1.5" marker-end="url(#a)"/>
+
+<rect x="490" y="130" width="250" height="84" rx="6" fill="#fdecea" stroke="#c0392b" stroke-width="1.4"/>
+<text x="615" y="156" text-anchor="middle" fill="#c0392b" font-weight="bold">Denied</text>
+<text x="615" y="177" text-anchor="middle" fill="#1f2d3d">error to user space</text>
+<text x="615" y="197" text-anchor="middle" fill="#1f2d3d">(-EPERM, -EACCES) or SIGSYS</text>
+
+
+<line x1="410" y1="157" x2="430" y2="157" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="5 3"/>
+<line x1="410" y1="235" x2="430" y2="235" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="5 3"/>
+<line x1="410" y1="313" x2="430" y2="313" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="5 3"/>
+<line x1="410" y1="391" x2="430" y2="391" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="5 3"/>
+<line x1="430" y1="157" x2="430" y2="391" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="5 3"/>
+<line x1="430" y1="172" x2="488" y2="172" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#a)"/>
+<rect x="450" y="262" width="290" height="234" rx="6" fill="#f7f9fa" stroke="#2e7d4f" stroke-width="1.4"/>
+<text x="595" y="288" text-anchor="middle" fill="#1f2d3d" font-weight="bold">Inside one LSM hook</text>
+<text x="466" y="312" fill="#1f2d3d">Modules that implement the hook,</text>
+<text x="466" y="330" fill="#1f2d3d">in CONFIG_LSM or lsm= order,</text>
+<text x="466" y="348" fill="#1f2d3d">for example:</text>
+<text x="476" y="372" fill="#2e7d4f" font-family="DejaVu Sans Mono, monospace">capability (always first)</text>
+<text x="476" y="392" fill="#2e7d4f" font-family="DejaVu Sans Mono, monospace">landlock, lockdown, yama</text>
+<text x="476" y="412" fill="#2e7d4f" font-family="DejaVu Sans Mono, monospace">selinux | smack | apparmor</text>
+<text x="476" y="432" fill="#2e7d4f" font-family="DejaVu Sans Mono, monospace">bpf</text>
+<text x="466" y="456" fill="#c0392b">Stops at the first module that</text>
+<text x="466" y="476" fill="#c0392b">returns non-zero (deny).</text>
+<text id="wm" x="751.2" y="555.4" text-anchor="end" font-size="11" font-family="DejaVu Sans, sans-serif" style="fill:#888;fill-opacity:0.55">note.vutang.dev</text>
+</svg>
