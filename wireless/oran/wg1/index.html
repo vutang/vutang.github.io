@@ -16494,12 +16494,17 @@
 </ol>
 <p>Ví dụ, use case tiết kiệm năng lượng (network energy saving, NES) bắt đầu từ WG1, sau đó trở thành yêu cầu cho A1 (WG2), service model của E2 (WG3), điều khiển nhánh thu phát trên M-plane (WG4) và test case (WG4). Một use case khác là Shared O-RU, một O-RU dùng chung cho nhiều O-DU hoặc nhiều nhà mạng, được bổ sung các use case con trong Use Cases Detailed Specification và kéo theo thay đổi trong CUS và M-plane của WG4.</p>
 <h2 id="bo-tai-lieu">Bộ tài liệu<a class="headerlink" href="#bo-tai-lieu" title="Permanent link">¶</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Về số liệu</p>
+<p>Phiên bản trong mục này được đối chiếu tới train tháng 3/2026 (danh sách công bố 07/2026) theo các nguồn ở cuối trang, tổng hợp tới 01/2027. Train tháng 7/2026 dự kiến công bố khoảng 10/2026, nên kiểm tra lại trên <a href="https://specifications.o-ran.org">specifications.o-ran.org</a> trước khi trích dẫn.</p>
+</div>
 <table>
 <thead>
 <tr>
 <th>Tài liệu</th>
 <th>Loại</th>
 <th>Nội dung</th>
+<th>Phiên bản (train 03/2026)</th>
 </tr>
 </thead>
 <tbody>
@@ -16507,34 +16512,37 @@
 <td>O-RAN Architecture Description (OAD)</td>
 <td>TS</td>
 <td>Các thành phần, giao diện, vòng điều khiển, định danh UE, kiến trúc bảo mật ở mức tổng thể</td>
+<td>v17.0</td>
 </tr>
 <tr>
 <td>Use Cases Analysis Report</td>
 <td>TR</td>
 <td>Danh sách và phân tích use case</td>
+<td>v20.00</td>
 </tr>
 <tr>
 <td>Use Cases Detailed Specification</td>
 <td>TS</td>
 <td>Mô tả chi tiết các use case được chọn</td>
+<td>v20.00</td>
+</tr>
+<tr>
+<td>SMO Architecture</td>
+<td></td>
+<td>Kiến trúc SMO theo hướng dịch vụ (SMO service), phần exposure dịch vụ SMO ra bên ngoài</td>
+<td>v3.00</td>
 </tr>
 <tr>
 <td>Slicing Architecture</td>
 <td>TS</td>
 <td>Kiến trúc network slicing trong O-RAN, gồm việc cung cấp khả năng quản lý slice cho trường hợp nhiều nhà mạng</td>
-</tr>
-<tr>
-<td>Decoupled SMO Architecture</td>
-<td>TR</td>
-<td>Nghiên cứu tách SMO thành các dịch vụ độc lập</td>
+<td>Không có trong danh sách các train 2025 và 2026</td>
 </tr>
 </tbody>
 </table>
-<p>OAD được ETSI công bố lại dưới mã ETSI TS 103 982. Mỗi phiên bản OAD bổ sung các thành phần mới của kiến trúc; ví dụ v11.00 thêm giao diện R1 và API của Near-RT RIC, và mô tả O1 dưới dạng management service để thống nhất với WG10.</p>
-<div class="admonition todo">
-<p class="admonition-title">Todo</p>
-<p>Kiểm chứng phiên bản hiện hành của OAD và các tài liệu use case trên <a href="https://specifications.o-ran.org">specifications.o-ran.org</a>, và đối chiếu thang thời gian của các vòng điều khiển với chính văn OAD.</p>
-</div>
+<p>Train tháng 3/2026 bổ sung vào Use Cases Analysis Report ba use case (Resiliency, NTN Connected Mode Mobility, Anomaly Management), và thêm vào OAD các nguyên tắc của kiến trúc SMO theo hướng dịch vụ. Nghiên cứu về tách SMO thành các dịch vụ độc lập (Study on Impact of Decoupled SMO on Non-RT RIC Architecture and Interfaces) được xếp vào WG2, không phải WG1.</p>
+<p>OAD được ETSI công bố lại dưới mã ETSI TS 103 982. Bản ETSI TS 103 982 V14.0.0 (03/2026) tương ứng tài liệu O-RAN <code>O-RAN.WG1.TS.OAD-R004-v14.00</code>, nên bản ETSI thường chậm hơn bản của O-RAN vài phiên bản. Mỗi phiên bản OAD bổ sung các thành phần mới của kiến trúc; ví dụ v11.00 thêm giao diện R1 và API của Near-RT RIC, và mô tả O1 dưới dạng management service để thống nhất với WG10; v14.00 thêm giao diện D2 giữa hai O-DU (xem <a href="../wg11/#cac-huong-nghien-cuu">WG11: Security</a>).</p>
+<p>Thang thời gian của các vòng điều khiển trong mục <a href="#vong-ieu-khien-theo-thang-thoi-gian">Vòng điều khiển theo thang thời gian</a> khớp với mục 5.2 của OAD (bản ETSI V14.0.0): vòng Non-RT từ 1 s trở lên, vòng Near-RT từ khoảng 10 ms trở lên, và vòng điều khiển trong E2 node (ví dụ lập lịch vô tuyến trong O-DU) có thể dưới 10 ms. Mục 5.3.2 của OAD ghi khoảng cụ thể hơn cho Near-RT RIC là 10 ms tới 1 s.</p>
 <h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../../architecture/ric/">RAN Intelligent Controller</a>: nguyên lý hoạt động của Non-RT RIC, Near-RT RIC, xApp và rApp.</li>
@@ -16548,6 +16556,11 @@
 <li><a href="https://www.o-ran.org/technical-groups/wg1">O-RAN Alliance: WG1 Use Cases and Overall Architecture</a>, trang charter của nhóm.</li>
 <li><a href="https://www.scribd.com/document/700186191/O-RAN-WG1-OAD-R003-v10-00">O-RAN.WG1.OAD-R003-v10.00: O-RAN Architecture Description</a>, bản chia sẻ lại của tài liệu OAD.</li>
 <li><a href="https://www.etsi.org/deliver/etsi_ts/103900_103999/103982/08.00.00_60/ts_103982v080000p.pdf">ETSI TS 103 982 V8.0.0 (2024-01)</a>, O-RAN Architecture Description do ETSI công bố.</li>
+<li><a href="https://www.etsi.org/deliver/etsi_ts/103900_103999/103982/14.00.00_60/ts_103982v140000p.pdf">ETSI TS 103 982 V14.0.0 (2026-03)</a>, tương ứng O-RAN.WG1.TS.OAD-R004-v14.00: mục 5.2 và 5.3.2 về thang thời gian của vòng điều khiển, mục 5.4.22 về giao diện D2; đối chiếu 01/2027.</li>
+<li><a href="https://www.o-ran.org/blog/76-new-or-updated-o-ran-technical-documents-released-since-july-2025">76 New or Updated O-RAN Technical Documents Released since July 2025</a>, O-RAN Alliance, train tháng 7/2025: SMO Architecture v1.00, Use Cases v18.00; đối chiếu 01/2027.</li>
+<li><a href="https://www.o-ran.org/blog/71-new-or-updated-o-ran-technical-documents-released-since-november-2025">71 New or Updated O-RAN Technical Documents Released since November 2025</a>, O-RAN Alliance, train tháng 11/2025: OAD v16.0, Use Cases v19.00; đối chiếu 01/2027.</li>
+<li><a href="https://www.o-ran.org/blog/59-new-or-updated-o-ran-technical-documents-released-since-march-2026">59 New or Updated O-RAN Technical Documents Released since March 2026</a>, O-RAN Alliance, train tháng 3/2026: OAD v17.0, Use Cases v20.00, SMO Architecture v3.00; đối chiếu 01/2027.</li>
+<li><a href="https://www.o-ran.org/blog/inside-o-ran-specification-development-publication-trains">Inside O-RAN specification development: publication trains</a>, O-RAN Alliance, 08/2026: quy trình duyệt train và lịch công bố train tháng 7/2026.</li>
 <li><a href="https://www.o-ran.org/blog/57-new-or-updated-o-ran-specifications-released-since-march-2023">57 new or updated O-RAN specifications released since March 2023</a>, thay đổi của OAD, Use Cases và Slicing Architecture.</li>
 <li><a href="https://www.o-ran.org/blog/69-new-or-updated-o-ran-technical-documents-released-since-november-2023">69 New or Updated O-RAN Technical Documents Released since November 2023</a>, O-RAN Alliance.</li>
 <li><a href="https://arxiv.org/pdf/2202.01032">Understanding O-RAN: Architecture, Interfaces, Algorithms, Security, and Research Challenges</a>, arXiv, tổng quan kiến trúc và thang thời gian của các vòng điều khiển.</li>
@@ -16574,7 +16587,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 7, 2026 02:12:24 UTC">November 7, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 2, 2027 02:04:04 UTC">January 2, 2027</span>
   </span>
 
     

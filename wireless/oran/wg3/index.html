@@ -16387,16 +16387,64 @@
 <td>Các use case near-real-time và yêu cầu đối với E2</td>
 </tr>
 <tr>
-<td>API của Near-RT RIC</td>
+<td>Near-RT RIC APIs</td>
 <td></td>
 <td>Dịch vụ của nền tảng cho xApp</td>
 </tr>
 </tbody>
 </table>
-<p>Ví dụ về phiên bản đang được dùng trong công cụ kiểm thử thương mại: E2AP, E2GAP, E2SM và E2SM-KPM bản R003 v05.00, E2SM-RC bản R003 v06.00.</p>
+<p>Phiên bản gần nhất có trong danh sách công bố của các train 2025 và 2026 (tổng hợp tới 01/2027):</p>
+<table>
+<thead>
+<tr>
+<th>Tài liệu</th>
+<th>Phiên bản</th>
+<th>Train</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E2GAP, E2AP</td>
+<td>v8.00</td>
+<td>07/2025</td>
+</tr>
+<tr>
+<td>Near-RT RIC Architecture</td>
+<td>v8.00</td>
+<td>11/2025</td>
+</tr>
+<tr>
+<td>Near-RT RIC APIs</td>
+<td>v3.00</td>
+<td>11/2025</td>
+</tr>
+<tr>
+<td>E2SM-KPM</td>
+<td>v8.00</td>
+<td>03/2026</td>
+</tr>
+<tr>
+<td>E2SM-RC</td>
+<td>v10.00</td>
+<td>03/2026</td>
+</tr>
+<tr>
+<td>E2SM-CCC</td>
+<td>v7.00</td>
+<td>03/2026</td>
+</tr>
+<tr>
+<td>Use Cases and Requirements</td>
+<td>v11.00</td>
+<td>03/2026</td>
+</tr>
+</tbody>
+</table>
+<p>E2AP v8.00 thêm báo cáo trạng thái tài nguyên E2 (E2 resource status reporting). Near-RT RIC APIs v3.00 thêm API cho AI/ML, truy vấn E2 và sửa subscription E2, đồng thời bỏ hỗ trợ SCTP ở phía API. Trong danh mục tham chiếu của OAD bản ETSI V14.0.0, kiến trúc Near-RT RIC và E2GAP mang mã <code>O-RAN.WG3.TS.RICARCH-R004</code> và <code>O-RAN.WG3.TS.E2GAP-R004</code>. Danh mục này cũng cho thấy WG3 phụ trách đặc tả nguyên tắc chung của giao diện Y1 (<code>O-RAN.WG3.Y1GAP-R004</code>).</p>
+<p>Công cụ kiểm thử thương mại không nhất thiết theo bản mới nhất: ví dụ bộ kiểm thử E2 node của Black Duck Defensics dùng E2AP, E2GAP, E2SM và E2SM-KPM bản R003 v05.00, E2SM-RC bản R003 v06.00. Bản ETSI của E2AP và E2GAP (ETSI TS 104 039 V4.0.0 và TS 104 038 V4.1.0, 10/2024) tương ứng <code>O-RAN.WG3.E2AP-R003-v04.00</code> và <code>O-RAN.WG3.E2GAP-R003-v04.01</code>.</p>
 <div class="admonition todo">
-<p class="admonition-title">Todo</p>
-<p>Kiểm chứng mã tài liệu của đặc tả API cho xApp, đặc tả lớp truyền tải E2 và các đặc tả kiểm thử của WG3, cùng phiên bản hiện hành của từng tài liệu trên <a href="https://specifications.o-ran.org">specifications.o-ran.org</a>.</p>
+<p class="admonition-title">Chưa kiểm chứng</p>
+<p>Mã tài liệu của Near-RT RIC APIs, của đặc tả lớp truyền tải E2 và các đặc tả kiểm thử của WG3, cùng phiên bản hiện hành của E2SM-NI: các tài liệu này không có trong danh sách công bố của các train 2025 và 2026 đã đọc, và danh mục trên <a href="https://specifications.o-ran.org">specifications.o-ran.org</a> chưa truy cập được khi đối chiếu.</p>
 </div>
 <h2 id="ten-tai-lieu-va-phien-ban">Tên tài liệu và phiên bản<a class="headerlink" href="#ten-tai-lieu-va-phien-ban" title="Permanent link">¶</a></h2>
 <p>Tài liệu của WG3 theo cùng quy ước đặt tên với các working group khác, ví dụ <code>O-RAN.WG3.E2AP-R003-v05.00</code>: tên nhóm, mã viết tắt, Specification Release và phiên bản. Quy ước chi tiết và lịch các publication train được giải thích ở <a href="../wg4/#ten-tai-lieu-va-phien-ban">WG4: Tên tài liệu và phiên bản</a>.</p>
@@ -16422,6 +16470,12 @@
 <ul>
 <li><a href="https://www.o-ran.org/">O-RAN Alliance: technical groups</a>: phạm vi các working group.</li>
 <li><a href="https://specifications.o-ran.org/">O-RAN Alliance specifications</a>: danh mục đặc tả của WG3.</li>
+<li><a href="https://www.etsi.org/deliver/etsi_ts/103900_103999/103982/14.00.00_60/ts_103982v140000p.pdf">ETSI TS 103 982 V14.0.0 (2026-03)</a>: danh mục tham chiếu của OAD, mã RICARCH, E2GAP, Y1GAP; đối chiếu 01/2027.</li>
+<li><a href="https://etsi.org/deliver/etsi_ts/104000_104099/104039/04.00.00_60/ts_104039v040000p.pdf">ETSI TS 104 039 V4.0.0 (2024-10)</a>: E2AP, O-RAN.WG3.E2AP-R003-v04.00.</li>
+<li><a href="https://www.etsi.org/deliver/etsi_TS/104000_104099/104038/04.01.00_60/ts_104038v040100p.pdf">ETSI TS 104 038 V4.1.0 (2024-10)</a>: E2GAP, O-RAN.WG3.E2GAP-R003-v04.01.</li>
+<li><a href="https://www.o-ran.org/blog/76-new-or-updated-o-ran-technical-documents-released-since-july-2025">76 New or Updated O-RAN Technical Documents Released since July 2025</a>, O-RAN Alliance: E2GAP v8.00, E2AP v8.00; đối chiếu 01/2027.</li>
+<li><a href="https://www.o-ran.org/blog/71-new-or-updated-o-ran-technical-documents-released-since-november-2025">71 New or Updated O-RAN Technical Documents Released since November 2025</a>, O-RAN Alliance: Near-RT RIC Architecture v8.00, Near-RT RIC APIs v3.00; đối chiếu 01/2027.</li>
+<li><a href="https://www.o-ran.org/blog/59-new-or-updated-o-ran-technical-documents-released-since-march-2026">59 New or Updated O-RAN Technical Documents Released since March 2026</a>, O-RAN Alliance: E2SM-KPM v8.00, E2SM-RC v10.00, E2SM-CCC v7.00, UCR v11.00; đối chiếu 01/2027.</li>
 <li><a href="https://www.parallelwireless.com/blog/o-ran-alliance-workgroup-2-and-workgroup-3-specifications-and-other-deliverables/">Parallel Wireless: O-RAN Alliance Workgroup 2 and Workgroup 3, Specifications and Other Deliverables</a>: tóm tắt E2GAP, E2AP, E2SM-KPM, E2SM-RC.</li>
 <li><a href="https://www.blackduck.com/fuzz-testing/defensics/protocols/e2ap-e2-node.html">Black Duck Defensics: O-RAN E2AP E2 Node test suite</a>: các phiên bản E2AP, E2GAP, E2SM, E2SM-KPM, E2SM-RC được kiểm thử; E2 trên SCTP.</li>
 <li><a href="https://note-on-clouds.blogspot.com/2024/03/oran-e2sm-ccc-1.html">Note on Clouds: E2 Service Model, Cell Configuration and Control</a>: tóm tắt phạm vi REPORT và CONTROL của E2SM-CCC.</li>
@@ -16449,7 +16503,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 7, 2026 06:19:10 UTC">November 7, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 2, 2027 02:04:04 UTC">January 2, 2027</span>
   </span>
 
     

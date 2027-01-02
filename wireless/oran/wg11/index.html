@@ -16499,11 +16499,8 @@
 </tr>
 </tbody>
 </table>
-<p>Theo các nghiên cứu học thuật năm 2026, công việc PQC của WG11 mới ở giai đoạn đầu, chưa có profile thuật toán bắt buộc. Các đề xuất tập trung vào xác thực thiết bị và trao đổi khóa trên M-plane trước, sau đó tới IPsec và MACsec, và lưu ý giới hạn tài nguyên của O-RU khi tăng kích thước khóa và chữ ký.</p>
-<div class="admonition todo">
-<p class="admonition-title">Todo</p>
-<p>Kiểm chứng phạm vi và chức năng của giao diện D2, và trạng thái hiện hành của tài liệu PQC của WG11 trên <a href="https://specifications.o-ran.org">specifications.o-ran.org</a>.</p>
-</div>
+<p>Giao diện D2 nối hai O-DU cùng kết nối tới một O-CU-CP, để hỗ trợ carrier aggregation NR giữa các cell thuộc hai O-DU khác nhau (inter O-DU carrier aggregation). D2 gồm hai phần D2-c (điều khiển: thiết lập D2, thêm, sửa, xóa UE) và D2-u (truyền dữ liệu người dùng giữa hai O-DU). Bản thân giao diện do WG5 đặc tả (D2 General Aspects and Principles, D2 Application Protocol, O&amp;M Requirements, D2 IOT) và được thêm vào OAD từ v14.00. Phần của WG11 là báo cáo Study on D2 Interface Security v1.00 ở train tháng 3/2026; cùng train đó SRCS v15.00 bổ sung biện pháp kiểm soát cho D2 và Threat Modeling v9.00 bổ sung các mối đe dọa liên quan tới D2.</p>
+<p>Tài liệu PQC của WG11 là báo cáo nghiên cứu Study on Post-Quantum Cryptography: v1.00 ra ở train tháng 7/2025 với bảng kiểm kê (cryptographic inventory) các thuật toán mật mã dùng trong đặc tả O-RAN, v2.00 ở train tháng 11/2025 mở rộng bảng kiểm kê sang CMPv2, RADIUS, LDAP và các thao tác mật mã trong mục 5 của SPS. Đây là báo cáo kỹ thuật, chưa phải đặc tả bắt buộc. Theo các nghiên cứu học thuật năm 2026, chưa có profile thuật toán PQC bắt buộc; các đề xuất tập trung vào xác thực thiết bị và trao đổi khóa trên M-plane trước, sau đó tới IPsec và MACsec, và lưu ý giới hạn tài nguyên của O-RU khi tăng kích thước khóa và chữ ký.</p>
 <h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../../../embedded_security/compliance/telecom/">Chứng nhận bảo mật cho thiết bị viễn thông và RAN</a>: giao thức bảo vệ từng giao diện O-RAN, 3GPP SCAS, GSMA NESAS và cách đánh giá O-RU, O-DU (Security).</li>
@@ -16521,7 +16518,10 @@
 <li><a href="https://www.o-ran.org/blog/o-ran-alliance-security-update-2025">O-RAN ALLIANCE Security Update 2025</a>, O-RAN Alliance, về việc ETSI và ATIS công bố bốn tài liệu bảo mật chính và danh sách giao thức trong SPS.</li>
 <li><a href="https://www.o-ran.org/blog/the-o-ran-alliance-security-working-group-continues-to-advance-o-ran-security">The O-RAN ALLIANCE Security Working Group continues to advance O-RAN security</a>, về việc SFG trở thành WG11 năm 2022 và phương pháp STRIDE.</li>
 <li><a href="https://www.o-ran.org/blog/the-o-ran-alliance-security-work-group-continues-defining-o-ran-security-solutions">The O-RAN ALLIANCE Security Work Group continues defining O-RAN security solutions</a>, O-RAN Alliance.</li>
-<li><a href="https://www.o-ran.org/blog/59-new-or-updated-o-ran-technical-documents-released-since-march-2026">59 New or Updated O-RAN Technical Documents Released since March 2026</a>, về ZTA và nghiên cứu bảo mật giao diện D2.</li>
+<li><a href="https://www.o-ran.org/blog/59-new-or-updated-o-ran-technical-documents-released-since-march-2026">59 New or Updated O-RAN Technical Documents Released since March 2026</a>, về ZTA, Study on D2 Interface Security v1.00, SRCS v15.00 và các tài liệu D2 của WG5; đối chiếu 01/2027.</li>
+<li><a href="https://www.o-ran.org/blog/71-new-or-updated-o-ran-technical-documents-released-since-november-2025">71 New or Updated O-RAN Technical Documents Released since November 2025</a>, O-RAN Alliance, Study on Post-Quantum Cryptography v2.00 và D2 General Aspects and Principles v3.00 (D2-c, D2-u); đối chiếu 01/2027.</li>
+<li><a href="https://www.o-ran.org/blog/76-new-or-updated-o-ran-technical-documents-released-since-july-2025">76 New or Updated O-RAN Technical Documents Released since July 2025</a>, O-RAN Alliance, Study on Post-Quantum Cryptography v1.00; đối chiếu 01/2027.</li>
+<li><a href="https://www.etsi.org/deliver/etsi_ts/103900_103999/103982/14.00.00_60/ts_103982v140000p.pdf">ETSI TS 103 982 V14.0.0 (2026-03)</a>, O-RAN Architecture Description, mục 5.3.5 và 5.4.22 về giao diện D2.</li>
 <li><a href="https://www.fujitsu.com/global/documents/products/network/Whitepaper-A-Brief-Look-at-O-RAN-Security.pdf">Fujitsu: A Brief Look at O-RAN Security</a>, whitepaper, mốc 06/2022 của WG11.</li>
 <li><a href="https://zenodo.org/records/12771582">Attacking O-RAN Interfaces: Threat Modeling, Analysis and Practical Experimentation</a>, IEEE Open Journal of the Communications Society, 2024, tấn công DoS trên A1, E2, F1.</li>
 <li><a href="https://arxiv.org/pdf/2403.08600">Evaluation of Control/User-Plane Denial-of-Service Attack on O-RAN Fronthaul Interface</a>, arXiv.</li>
@@ -16549,7 +16549,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 5, 2026 06:39:05 UTC">November 5, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 2, 2027 02:04:04 UTC">January 2, 2027</span>
   </span>
 
     

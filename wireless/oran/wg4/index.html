@@ -16403,7 +16403,7 @@
 </tr>
 <tr>
 <td><code>R004</code></td>
-<td>Specification Release mà tài liệu thuộc về</td>
+<td>Specification Release (O-RAN release) mà tài liệu thuộc về</td>
 </tr>
 <tr>
 <td><code>v16.01</code></td>
@@ -16411,12 +16411,15 @@
 </tr>
 </tbody>
 </table>
-<p>O-RAN Alliance công bố tài liệu theo các publication train, mỗi năm ba train (tháng 3, tháng 7, tháng 11), và các train được gom thành Specification Release. CUS, MP và YANG thường cùng tăng số phiên bản chính ở mỗi train. CONF và IOT có dãy số riêng, không trùng với số phiên bản của CUS và MP. Do đó khi một hợp đồng hoặc yêu cầu kỹ thuật ghi "tuân thủ O-RAN WG4", cần ghi rõ phiên bản của từng tài liệu: CUS, MP và YANG, CONF, IOT.</p>
-<p>Phiên bản cụ thể của từng tài liệu qua các train 2025 và 2026 xem bài <a href="../../../articles/2026/10/21/oran-three-trains-2026/">Ba train, ba mạch chính</a>.</p>
+<p>O-RAN Alliance công bố tài liệu ba lần mỗi năm theo các publication train; các train gần đây là tháng 11/2025, tháng 3/2026 và tháng 7/2026. Mỗi train qua các bước duyệt của nhóm, của Technical Steering Committee (TSC), 60 ngày rà soát IPR và duyệt của Board trước khi công bố, nên danh sách tài liệu của một train thường được công bố vài tháng sau tháng đặt tên: train tháng 3/2026 có danh sách công bố 07/2026, train tháng 7/2026 dự kiến công bố 10/2026.</p>
+<p>Tài liệu của nhiều train hợp thành một O-RAN release, tức một tập tính năng được đặc tả đủ để triển khai thương mại. Hậu tố <code>R00x</code> trong tên tài liệu là số hiệu release đó: từ release R003 (công bố 03/2023), tên tài liệu được thêm hậu tố <code>-R003</code> để chỉ release. Release R005 bắt đầu từ 07/2024 và hoàn tất với train tháng 11/2025; R006 đang được xây dựng, và O-RAN Alliance cho biết sẽ căn thời điểm các release sau theo 3GPP. Một tài liệu có thể đổi hậu tố release khi sang release mới trong khi số phiên bản vẫn tăng liên tục, ví dụ O&amp;M Architecture của WG10 ở train 11/2025 ghi chú đổi release từ R004 sang R005.</p>
+<p>Dấu loại tài liệu <code>TS</code> hoặc <code>TR</code> được thêm vào tên trong thời gian của release R004, nên cùng release R004 có cả tên không có dấu loại (<code>O-RAN.WG4.CUS.0-R004-v16.01</code>) và tên có dấu loại. Danh mục tham chiếu của OAD bản ETSI V14.0.0 ghi <code>O-RAN.WG4.TS.CUS.0-R004</code> và <code>O-RAN.WG4.TS.MP.0-R004</code>, chương trình badging của TIFG (Test and Integration Focus Group) ghi <code>O-RAN.WG4.TS.IOT.0-R004-v13.00</code>. Các tài liệu chưa sang R004 vẫn giữ tên cũ, ví dụ <code>O-RAN.WG4.CTI-TCP.0-R003</code> và <code>O-RAN.WG4.CTI-TMP.0-R003</code> trong cùng danh mục.</p>
 <div class="admonition todo">
-<p class="admonition-title">Todo</p>
-<p>Kiểm chứng ý nghĩa chính xác của hậu tố <code>R00x</code> và mốc phiên bản WG4 bắt đầu thêm <code>TS</code> vào tên tài liệu, bằng cách đối chiếu trang danh mục trên <a href="https://specifications.o-ran.org">specifications.o-ran.org</a>.</p>
+<p class="admonition-title">Chưa kiểm chứng</p>
+<p>Theo tổng hợp của NXGConnect, CUS bắt đầu mang <code>TS</code> từ v17.01. Chưa tìm thấy nguồn chính thức của O-RAN Alliance xác nhận phiên bản và train đầu tiên có dấu loại tài liệu, vì danh mục trên <a href="https://specifications.o-ran.org">specifications.o-ran.org</a> chưa truy cập được khi đối chiếu.</p>
 </div>
+<p>CUS, MP và YANG thường cùng tăng số phiên bản chính ở mỗi train. CONF và IOT có dãy số riêng, không trùng với số phiên bản của CUS và MP. Ở train tháng 3/2026, CUS và MP (kèm YANG) ở v21.00, CONF và IOT ở v16.00. Do đó khi một hợp đồng hoặc yêu cầu kỹ thuật ghi "tuân thủ O-RAN WG4", cần ghi rõ phiên bản của từng tài liệu: CUS, MP và YANG, CONF, IOT.</p>
+<p>Phiên bản cụ thể của từng tài liệu qua các train 2025 và 2026 xem bài <a href="../../../articles/2026/10/21/oran-three-trains-2026/">Ba train, ba mạch chính</a>.</p>
 <h2 id="xu-huong-thay-oi-qua-cac-phien-ban">Xu hướng thay đổi qua các phiên bản<a class="headerlink" href="#xu-huong-thay-oi-qua-cac-phien-ban" title="Permanent link">¶</a></h2>
 <p>Phần lớn thay đổi của CUS qua các phiên bản là bổ sung tính năng ở C-plane, theo hai hướng chính:</p>
 <ul>
@@ -16478,7 +16481,13 @@
 <li><a href="https://www.o-ran.org/blog/o-ran-alliance-introduces-53-new-specifications-released-since-july-2022">O-RAN Alliance introduces 53 new specifications released since July 2022</a>, danh sách tính năng mới của CUS v10 (Shared O-RU, ACK/NACK cho C-plane).</li>
 <li><a href="https://www.o-ran.org/blog/o-ran-alliance-introduces-33-new-specifications-released-since-march-2021">O-RAN Alliance introduces 33 new specifications released since March 2021</a>, mô tả CTI.</li>
 <li><a href="https://www.nxgconnect.com/post/o-ran-wg4-open-fronthaul-specifications-cus-and-m-plane-v2-0-to-v17-01">NXGConnect: O-RAN WG4 Open Fronthaul Specifications (CUS and M-Plane) v2.0 to v17.01</a>, lịch sử phiên bản và thay đổi cách đặt tên.</li>
-<li><a href="https://www.o-ran.org/blog/inside-o-ran-specification-development-publication-trains">Inside O-RAN specification development: publication trains</a>, chu kỳ ba train mỗi năm.</li>
+<li><a href="https://www.o-ran.org/blog/inside-o-ran-specification-development-publication-trains">Inside O-RAN specification development: publication trains</a>, O-RAN Alliance, 08/2026: chu kỳ ba train mỗi năm, quy trình duyệt, quan hệ giữa train và release.</li>
+<li><a href="https://www.o-ran.org/blog/o-ran-alliance-completed-its-specification-release-5-o-ran-r005">O-RAN ALLIANCE completed its Specification Release 5 (O-RAN-R005)</a>, O-RAN Alliance, 06/2026: định nghĩa release, thời gian của R005, căn release theo 3GPP.</li>
+<li><a href="https://www.o-ran.org/blog/o-ran-release-3-implements-features-with-58-new-or-updated-technical-documents">O-RAN Release 3 implements features with 58 new or updated technical documents</a>, O-RAN Alliance, 03/2023: thêm hậu tố release vào tên tài liệu.</li>
+<li><a href="https://www.etsi.org/deliver/etsi_ts/103900_103999/103982/14.00.00_60/ts_103982v140000p.pdf">ETSI TS 103 982 V14.0.0 (2026-03)</a>, danh mục tham chiếu với mã CUS, MP, CTI-TCP, CTI-TMP; đối chiếu 01/2027.</li>
+<li><a href="https://www.o-ran.org/blog/71-new-or-updated-o-ran-technical-documents-released-since-november-2025">71 New or Updated O-RAN Technical Documents Released since November 2025</a>, O-RAN Alliance, ghi chú đổi release R004 sang R005 của O&amp;M Architecture.</li>
+<li><a href="https://www.o-ran.org/blog/76-new-or-updated-o-ran-technical-documents-released-since-july-2025">76 New or Updated O-RAN Technical Documents Released since July 2025</a>, O-RAN Alliance, mã O-RAN.WG4.TS.IOT.0-R004-v13.00 trong mục TIFG.</li>
+<li><a href="https://www.o-ran.org/blog/59-new-or-updated-o-ran-technical-documents-released-since-march-2026">59 New or Updated O-RAN Technical Documents Released since March 2026</a>, O-RAN Alliance, phiên bản CUS, MP v21.00 và CONF, IOT v16.00; đối chiếu 01/2027.</li>
 <li><a href="https://arxiv.org/html/2410.04427v1">Consistent and Repeatable Testing of mMIMO O-RU across labs</a>, arXiv, ví dụ áp dụng conformance test của WG4 giữa các phòng lab.</li>
 </ul>
 
@@ -16503,7 +16512,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 11, 2026 04:17:07 UTC">November 11, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 2, 2027 02:04:04 UTC">January 2, 2027</span>
   </span>
 
     

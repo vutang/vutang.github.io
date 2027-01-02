@@ -16332,56 +16332,100 @@
 </ul>
 <p>WG2 không đặc tả bản thân SMO (phần quản lý chung liên quan tới WG1, WG6 và WG10) và không đặc tả thuật toán bên trong rApp.</p>
 <h2 id="bo-ac-ta">Bộ đặc tả<a class="headerlink" href="#bo-ac-ta" title="Permanent link">¶</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Về số liệu</p>
+<p>Mã tài liệu lấy từ danh mục tham chiếu của các bản ETSI nêu ở cuối trang; phiên bản lấy từ danh sách công bố của các train 07/2025, 11/2025 và 03/2026. Tổng hợp tới 01/2027, nên kiểm tra lại trên <a href="https://specifications.o-ran.org">specifications.o-ran.org</a> trước khi trích dẫn.</p>
+</div>
 <table>
 <thead>
 <tr>
 <th>Nhóm tài liệu</th>
+<th>Mã</th>
 <th>Nội dung</th>
+<th>Phiên bản gần nhất đã đối chiếu</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Use case và yêu cầu</td>
-<td>Các use case của Non-RT RIC và yêu cầu đối với A1, R1</td>
+<td></td>
+<td>Use case của Non-RT RIC và yêu cầu đối với A1, R1 (tài liệu chung và hai tài liệu riêng cho A1, R1)</td>
+<td>Non-RT RIC &amp; A1/R1 UCR v11.00, A1 UCR v5.00 (11/2025); R1 UCR v13.00 (03/2026)</td>
 </tr>
 <tr>
 <td>Kiến trúc Non-RT RIC</td>
+<td>Non-RT-RIC-ARCH</td>
 <td>Các chức năng của framework, dịch vụ cung cấp cho rApp, quan hệ với SMO</td>
+<td>Chưa có trong danh sách các train 2025 và 2026</td>
 </tr>
 <tr>
-<td>A1 General Aspects and Principles (A1GAP)</td>
+<td>A1 General Aspects and Principles</td>
+<td>A1GAP</td>
 <td>Nguyên tắc chung, các dịch vụ A1-P, A1-EI, A1-ML, quy trình</td>
+<td>v5.02 (11/2025)</td>
 </tr>
 <tr>
-<td>A1 Application Protocol (A1AP)</td>
-<td>Giao thức ứng dụng của A1: các thao tác REST, mã trả về</td>
+<td>A1 Application Protocol</td>
+<td>A1AP</td>
+<td>Giao thức ứng dụng của A1: các thao tác REST, mã trả về; v6.00 định nghĩa A1-ML/v1</td>
+<td>v6.00 (11/2025)</td>
 </tr>
 <tr>
-<td>A1 Type Definitions (A1TD)</td>
+<td>A1 Type Definitions</td>
+<td>A1TD</td>
 <td>Định nghĩa các policy type và kiểu dữ liệu chuẩn dùng trong A1</td>
+<td>v12.00 (03/2026)</td>
 </tr>
 <tr>
 <td>A1 Transport Protocol</td>
+<td></td>
 <td>Lớp truyền tải của A1 (HTTP, bảo mật kết nối)</td>
+<td>3.05 (07/2025)</td>
 </tr>
 <tr>
-<td>R1 General Aspects and Principles, R1 API</td>
-<td>Các nhóm dịch vụ của R1 và đặc tả API</td>
+<td>R1 General Aspects and Principles</td>
+<td>R1GAP</td>
+<td>Các nhóm dịch vụ của R1</td>
+<td>v14.00 (03/2026)</td>
+</tr>
+<tr>
+<td>Application Protocols for R1 Services</td>
+<td>R1AP</td>
+<td>Đặc tả API của các dịch vụ R1</td>
+<td>v11.00 (03/2026)</td>
+</tr>
+<tr>
+<td>Type Definitions for R1 Services</td>
+<td></td>
+<td>Kiểu dữ liệu dùng trong các API R1</td>
+<td>v5.00 (03/2026)</td>
+</tr>
+<tr>
+<td>Transport Protocols for R1 Services</td>
+<td>R1TP</td>
+<td>Lớp truyền tải của R1</td>
+<td>v4.03 (bản ETSI 02/2026)</td>
 </tr>
 <tr>
 <td>AI/ML workflow description (báo cáo kỹ thuật)</td>
+<td></td>
 <td>Thuật ngữ, quy trình và yêu cầu cho vòng đời model AI/ML trong RAN</td>
+<td>Chưa có trong danh sách các train 2025 và 2026</td>
 </tr>
 <tr>
 <td>Đặc tả kiểm thử</td>
-<td>Kiểm thử tương thích A1 và R1</td>
+<td></td>
+<td>A1 interface Test Specification và R1 interface Test Specification: kiểm thử tương thích A1 và R1</td>
+<td>A1 5.00, R1 v5.00 (11/2025)</td>
 </tr>
 </tbody>
 </table>
+<p>Tên đầy đủ của tài liệu ghép mã với tên nhóm, loại tài liệu và release, ví dụ <code>O-RAN.WG2.TS.A1GAP-R004</code>, <code>O-RAN.WG2.TS.Non-RT-RIC-ARCH-R004</code>, <code>O-RAN.WG2.TS.R1GAP-R004</code>, <code>O-RAN.WG2.TS.R1AP-R004</code> trong danh mục tham chiếu của OAD bản ETSI V14.0.0 và của R1TP. Bản ETSI của R1GAP (ETSI TS 104 228 V11.0.0) mang mã <code>O-RAN.WG2.TS.R1GAP-R004-v11.00</code>, bản ETSI của R1TP (ETSI TS 104 233 V4.3.0) mang mã <code>O-RAN.WG2.R1TP-R004-v4.03</code>.</p>
 <p>A1AP và A1TD phải ở phiên bản tương thích giữa Non-RT RIC và Near-RT RIC khi hai bên đến từ hai nhà cung cấp khác nhau, vì policy type mà một bên tạo phải được bên kia hiểu.</p>
+<p>Ngoài các tài liệu trên, WG2 có các báo cáo nghiên cứu về tác động của việc tách SMO thành dịch vụ độc lập lên kiến trúc Non-RT RIC, A1 và R1 (Study on Impact of Decoupled SMO on Non-RT RIC Architecture and Interfaces, v2.0 ở train 11/2025), về giảm xung đột chính sách A1 (Study on A1 policy conflict mitigation, v2.00 ở train 03/2026) và về quản lý xung đột giữa các dịch vụ R1 (R1 Services Conflict Management, v01.00 ở train 03/2026).</p>
 <div class="admonition todo">
-<p class="admonition-title">Todo</p>
-<p>Kiểm chứng mã tài liệu chính xác của từng nhóm (ví dụ A1TP, R1GAP, R1AP, mã của tài liệu kiến trúc Non-RT RIC và đặc tả kiểm thử) và phiên bản hiện hành trên <a href="https://specifications.o-ran.org">specifications.o-ran.org</a>.</p>
+<p class="admonition-title">Chưa kiểm chứng</p>
+<p>Mã viết tắt chính thức của A1 Transport Protocol, Type Definitions for R1 Services và hai đặc tả kiểm thử A1, R1, cùng phiên bản hiện hành của tài liệu kiến trúc Non-RT RIC và báo cáo AI/ML workflow: các nguồn đã đọc chỉ ghi tên tài liệu, không ghi mã, và danh mục trên <a href="https://specifications.o-ran.org">specifications.o-ran.org</a> chưa truy cập được khi đối chiếu.</p>
 </div>
 <h2 id="ten-tai-lieu-va-phien-ban">Tên tài liệu và phiên bản<a class="headerlink" href="#ten-tai-lieu-va-phien-ban" title="Permanent link">¶</a></h2>
 <p>Tài liệu của WG2 theo cùng quy ước đặt tên với các working group khác: tên nhóm, loại tài liệu, mã viết tắt, Specification Release và phiên bản, ví dụ dạng <code>O-RAN.WG2.A1AP-R003-vXX.YY</code>. Quy ước chi tiết và lịch các publication train được giải thích ở <a href="../wg4/#ten-tai-lieu-va-phien-ban">WG4: Tên tài liệu và phiên bản</a>.</p>
@@ -16406,6 +16450,12 @@
 <ul>
 <li><a href="https://www.o-ran.org/technical-groups/wg2">O-RAN Alliance: WG2</a>: phạm vi và danh mục sản phẩm của WG2.</li>
 <li><a href="https://specifications.o-ran.org/">O-RAN Alliance specifications</a>: danh mục đặc tả của WG2.</li>
+<li><a href="https://www.etsi.org/deliver/etsi_ts/103900_103999/103982/14.00.00_60/ts_103982v140000p.pdf">ETSI TS 103 982 V14.0.0 (2026-03)</a>: danh mục tham chiếu của OAD, mã A1GAP, Non-RT-RIC-ARCH, R1GAP; đối chiếu 01/2027.</li>
+<li><a href="https://etsi.org/deliver/etsi_ts/104200_104299/104228/11.00.00_60/ts_104228v110000p.pdf">ETSI TS 104 228 V11.0.0 (2026-02)</a>: R1GAP, O-RAN.WG2.TS.R1GAP-R004-v11.00; đối chiếu 01/2027.</li>
+<li><a href="https://www.etsi.org/deliver/etsi_ts/104200_104299/104233/04.03.00_60/ts_104233v040300p.pdf">ETSI TS 104 233 V4.3.0 (2026-02)</a>: Transport Protocols for R1 Services, O-RAN.WG2.R1TP-R004-v4.03, tham chiếu tới R1AP; đối chiếu 01/2027.</li>
+<li><a href="https://www.o-ran.org/blog/76-new-or-updated-o-ran-technical-documents-released-since-july-2025">76 New or Updated O-RAN Technical Documents Released since July 2025</a>, O-RAN Alliance: phiên bản A1 Transport Protocol và các tài liệu A1, R1 ở train 07/2025.</li>
+<li><a href="https://www.o-ran.org/blog/71-new-or-updated-o-ran-technical-documents-released-since-november-2025">71 New or Updated O-RAN Technical Documents Released since November 2025</a>, O-RAN Alliance: phiên bản A1GAP, A1AP, đặc tả kiểm thử A1 và R1 ở train 11/2025.</li>
+<li><a href="https://www.o-ran.org/blog/59-new-or-updated-o-ran-technical-documents-released-since-march-2026">59 New or Updated O-RAN Technical Documents Released since March 2026</a>, O-RAN Alliance: phiên bản A1TD, R1GAP, R1AP và các báo cáo nghiên cứu ở train 03/2026.</li>
 <li><a href="https://www.parallelwireless.com/blog/o-ran-alliance-workgroup-2-and-workgroup-3-specifications-and-other-deliverables/">Parallel Wireless: O-RAN Alliance Workgroup 2 and Workgroup 3, Specifications and Other Deliverables</a>: tóm tắt các đặc tả A1, kiến trúc Non-RT RIC và AI/ML workflow.</li>
 <li><a href="https://arxiv.org/pdf/2202.01032">M. Polese et al., Understanding O-RAN: Architecture, Interfaces, Algorithms, Security, and Research Challenges</a>: A1, Non-RT RIC và vòng đời AI/ML.</li>
 <li><a href="https://docs.o-ran-sc.org/projects/o-ran-sc-nonrtric-plt-a1policymanagementservice/en/m-release/_sources/overview.rst.txt">O-RAN SC: A1 Policy Management Service</a>: hiện thực tham chiếu quản lý chính sách A1.</li>
@@ -16432,7 +16482,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 7, 2026 06:19:10 UTC">November 7, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 2, 2027 02:04:04 UTC">January 2, 2027</span>
   </span>
 
     
